@@ -10,7 +10,7 @@ A single-file personal planner web app, Persian (RTL, Jalali calendar), built wi
 - The owner is Persian-speaking: answer in Persian unless they write in another language.
 
 ## 2. How to continue in a new Claude chat
-1. Upload this zip (or `focus.html` + this file).
+1. Upload these files (`index.html` + this file), or point Claude at this repository.
 2. Tell Claude: "Read HANDOFF.md, then continue working on index.html." For best results use Claude with file creation / artifacts enabled so it can edit and publish the page.
 3. Restore your real data (see section 3).
 
