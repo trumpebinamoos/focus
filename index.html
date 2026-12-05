@@ -844,6 +844,24 @@ html[data-theme=dark] .cdot,html[data-theme=dark] .dot{filter:brightness(1.55) s
 .block.xxs small{display:none}
 .block.free.xs{border-width:2px}
 html[data-theme=dark] .wk-bar i,html[data-theme=dark] .wk-row .trk i{background:color-mix(in srgb,var(--bi) 50%,#171d2d);box-shadow:none}
+/* ورود / ثبت‌نام (نسخه وب با Supabase) */
+.auth-back{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.auth-card{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px 22px 20px}
+.auth-brand{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:18px;text-align:center}
+.auth-brand h1{font-family:'Noto Kufi Arabic','Reem Kufi',Vazirmatn,Tahoma,sans-serif;font-size:22px;margin:0;font-weight:800}
+.auth-brand small{color:var(--muted);font-size:12px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:13px;padding:4px;margin-bottom:16px}
+.auth-tabs button{background:none;border-radius:10px;padding:8px;font-weight:700;color:var(--muted)}
+.auth-tabs button.on{background:var(--surface);color:var(--blue);box-shadow:0 2px 8px rgba(36,49,79,.08)}
+.auth-card .field input{direction:ltr;text-align:left}
+.auth-card .btn.primary{width:100%;justify-content:center;padding:11px}
+.auth-msg{min-height:20px;font-size:12px;line-height:1.8;margin:4px 0 10px;color:var(--muted)}
+.auth-msg.err{color:#c93b47}.auth-msg.ok{color:#2f9a62}
+.auth-links{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:14px}
+.auth-links button{background:none;color:var(--muted);font-size:12px;padding:2px}
+.auth-links button:hover{color:var(--blue)}
+.sync.click{cursor:pointer}
+html[data-theme=dark] .field input{color:var(--ink)}
 </style>
 </head>
 
@@ -860,7 +878,7 @@ html[data-theme=dark] .wk-bar i,html[data-theme=dark] .wk-row .trk i{background:
   </div>
 
   <div class="top-actions">
-    <span id="syncBadge" class="sync"><i></i><span>محلی</span></span>
+    <span id="syncBadge" class="sync click" onclick="openMenu()" title="داده‌ها و همگام‌سازی"><i></i><span>محلی</span></span>
     <button class="iconbtn ibtn" onclick="exportData()" title="خروجی پشتیبان" aria-label="خروجی پشتیبان"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></button>
     <button class="iconbtn ibtn" onclick="document.getElementById('importFile').click()" title="بازیابی از پشتیبان" aria-label="بازیابی از پشتیبان"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v3h16v-3"/></svg></button>
     <input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)">
@@ -1074,6 +1092,30 @@ html[data-theme=dark] .wk-bar i,html[data-theme=dark] .wk-row .trk i{background:
   <button data-page="files" onclick="showPage('files')"><i><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i><span>پرونده‌ها</span></button>
   <button data-page="archive" onclick="showPage('archive')"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg></i><span>بایگانی</span></button>
 </nav>
+
+<div class="auth-back hidden" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <svg width="54" height="54" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#185FA5"/><circle cx="60" cy="60" r="34" fill="none" stroke="#B5D4F4" stroke-opacity=".35" stroke-width="8"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="150 64" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="10" fill="#FAC775"/></svg>
+      <h1>فوکوس</h1>
+      <small>برای دیدن برنامه‌هایت روی همه دستگاه‌ها وارد شو</small>
+    </div>
+    <div class="auth-tabs" id="authTabs">
+      <button type="button" data-m="in" class="on" onclick="authMode('in')">ورود</button>
+      <button type="button" data-m="up" onclick="authMode('up')">ثبت‌نام</button>
+    </div>
+    <form onsubmit="authSubmit(event)">
+      <div class="field"><label>ایمیل</label><input id="authEmail" type="email" autocomplete="email" required></div>
+      <div class="field" id="authPassWrap"><label>رمز عبور</label><input id="authPass" type="password" autocomplete="current-password" minlength="6"></div>
+      <div class="auth-msg" id="authMsg"></div>
+      <button class="btn primary" id="authBtn" type="submit">ورود</button>
+    </form>
+    <div class="auth-links">
+      <button type="button" id="authForgot" onclick="authMode('reset')">رمز را فراموش کرده‌ام</button>
+      <button type="button" onclick="authSkip()">فعلاً بدون حساب (فقط روی همین دستگاه)</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
   <div class="modal">
@@ -3374,11 +3416,19 @@ function toggleTheme(){
   applyTheme(t);
 }
 function openMenu(){
+  let acc='';
+  if(sb){
+    acc=sbUser
+      ?`<p style="margin:0 0 10px;font-size:12px;color:var(--muted)">حساب: <b dir="ltr" style="color:var(--ink)">${esc(sbUser.email||'')}</b></p>`
+      :`<p style="margin:0 0 10px;font-size:12px;color:var(--muted)">وارد حساب نشده‌ای؛ داده‌ها فقط روی همین دستگاه است.</p>`;
+  }
   modal('داده‌ها و همگام‌سازی',`
-    <p style="margin:0 0 14px;color:#4e586e;line-height:1.9;font-size:12px">${esc(SYNC_TXT[syncMode])}</p>
+    ${acc}
+    <p style="margin:0 0 14px;color:var(--muted);line-height:1.9;font-size:12px">${esc(SYNC_TXT[syncMode])}</p>
     <div class="modal-actions" style="margin-top:0">
       <button class="btn" onclick="closeModal();exportData()">خروجی پشتیبان ↓</button>
       <button class="btn" onclick="closeModal();document.getElementById('importFile').click()">بازیابی ↑</button>
+      ${sb?(sbUser?'<button class="btn danger" onclick="sbLogout()">خروج از حساب</button>':'<button class="btn primary" onclick="closeModal();showAuth()">ورود / ثبت‌نام</button>'):''}
     </div>`);
 }
 function cacheLocal(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
@@ -3413,6 +3463,7 @@ function fromRemote(){
 }
 
 function queueSync(){
+  if(sb){sbQueue();return;}
   if(!syncReady)return;
   setSync('busy');
   chain=chain.then(async()=>{
@@ -3434,8 +3485,9 @@ function queueSync(){
 }
 
 async function connectSync(){
+  // داخل Claude: همان پایگاه داده‌ی آرتیفکت. بیرون از Claude (سایت): Supabase
+  if(!window.claude||!claude.use){connectSupabase();return;}
   try{
-    if(!window.claude||!claude.use)return;
     const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
     const uid=user&&await user.id();
     if(!db||!uid)return;
@@ -3463,6 +3515,199 @@ async function connectSync(){
       },()=>setSync('err'));
     });
   }catch(e){setSync('local')}
+}
+
+/* ===== همگام‌سازی آنلاین با Supabase (فقط نسخه سایت؛ داخل Claude استفاده نمی‌شود) ===== */
+const SB_URL='https://rrfgscgpmerispfsaspj.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJyZmdzY2dwbWVyaXNwZnNhc3BqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0ODkxNTcsImV4cCI6MjExMjA2NTE1N30.rDAKqGH3NYP5y4YyMTOtVm-rtT_yP6Kfmjzy_ba8h0g';
+const SB_TABLE='focus_state';
+const SB_META='focus_sync_meta'; // {uid, at, dirty}
+let sb=null,sbUser=null,sbTimer=null,sbBusy=false,sbAgain=false,sbRev=0,sbPulling=false;
+const sbMeta=()=>{try{return JSON.parse(localStorage.getItem(SB_META))||{}}catch(e){return {}}};
+const sbSetMeta=m=>{try{localStorage.setItem(SB_META,JSON.stringify({...sbMeta(),...m}))}catch(e){}};
+const emptyState=()=>({projects:[],blocks:[],logs:[],habits:[],hlogs:[],mlogs:[],pfiles:[],pnews:[]});
+const normState=d=>({...emptyState(),...(d||{})});
+
+function connectSupabase(){
+  if(!navigator.onLine&&!window.supabase){setSync('local');window.addEventListener('online',connectSupabase,{once:true});return;}
+  const go=()=>{
+    try{
+      sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    }catch(e){setSync('local');return;}
+    sb.auth.onAuthStateChange((ev,session)=>setTimeout(()=>sbAuthEvent(ev,session),0));
+    document.addEventListener('visibilitychange',()=>{
+      if(!sbUser)return;
+      if(document.visibilityState==='hidden'){if(sbTimer){clearTimeout(sbTimer);sbTimer=null;sbPush();}}
+      else if(!sbMeta().dirty&&!sbTimer&&!sbBusy)sbPull(false).catch(()=>{});
+    });
+  };
+  if(window.supabase)return go();
+  let sc=document.createElement('script');
+  sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  sc.onload=go;
+  sc.onerror=()=>{setSync('local');window.addEventListener('online',connectSupabase,{once:true});};
+  document.head.appendChild(sc);
+}
+
+function sbAuthEvent(ev,session){
+  if(ev==='PASSWORD_RECOVERY'){hideAuth();sbNewPassword();}
+  const u=session&&session.user;
+  if(!u){
+    if(sbUser&&ev!=='SIGNED_OUT')return;
+    sbUser=null;setSync('local');
+    let skip=false;try{skip=localStorage.getItem('focus_noauth')==='1'}catch(e){}
+    if(!skip)showAuth();
+    return;
+  }
+  if(sbUser&&sbUser.id===u.id){sbUser=u;return;}
+  sbUser=u;
+  try{localStorage.removeItem('focus_noauth')}catch(e){}
+  hideAuth();
+  setSync('busy');
+  sbPull(true).catch(()=>{setSync('err');showToast('اتصال آنلاین برقرار نشد؛ فعلاً با داده‌های همین دستگاه کار می‌کنی');});
+}
+
+function sbApply(data,at){
+  state=normState(data);
+  currentProject=null;
+  sbSetMeta({uid:sbUser.id,at,dirty:false});
+  cacheLocal();
+  renderAll();
+  setSync('ok');
+}
+
+async function sbPull(first){
+  if(sbPulling)return;sbPulling=true;
+  try{
+    const {data,error}=await sb.from(SB_TABLE).select('data,updated_at').eq('user_id',sbUser.id).maybeSingle();
+    if(error)throw error;
+    const m=sbMeta(),mine=m.uid===sbUser.id,owner=!m.uid; // owner: داده‌ی محلیِ قبل از ورود
+    if(!data){
+      if(mine||(owner&&hasData(state))){sbSetMeta({uid:sbUser.id});if(hasData(state))return sbPushNow();setSync('ok');return;}
+      return sbApply(emptyState(),null);
+    }
+    if(!first&&mine&&m.at===data.updated_at){setSync('ok');return;}
+    if(mine&&m.dirty)return sbPushNow();             // تغییرات آفلاینِ همین حساب را بفرست
+    if(owner&&hasData(state)&&canon(normState(data.data))!==canon(state)){
+      return sbChoose(data);                          // هم محلی داده دارد هم آنلاین: بپرس
+    }
+    sbApply(data.data,data.updated_at);
+  }finally{sbPulling=false}
+}
+
+function sbChoose(row){
+  window._sbRow=row;
+  modal('کدام داده‌ها نگه داشته شود؟',`
+    <p style="margin:0 0 14px;line-height:1.9;font-size:13px">روی این دستگاه داده‌هایی هست و حساب آنلاینت هم داده دارد. کدام را نگه داریم؟ (آن یکی جایگزین می‌شود. اگر مطمئن نیستی، اول از داده‌های این دستگاه «خروجی پشتیبان» بگیر.)</p>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="closeModal();sbApply(_sbRow.data,_sbRow.updated_at)">داده‌های آنلاین</button>
+      <button class="btn" onclick="closeModal();sbSetMeta({uid:sbUser.id});sbPushNow()">داده‌های این دستگاه</button>
+      <button class="btn" onclick="exportData()">خروجی پشتیبان ↓</button>
+    </div>`);
+}
+
+function sbQueue(){
+  if(!sbUser)return;
+  sbRev++;
+  sbSetMeta({uid:sbUser.id,dirty:true});
+  setSync('busy');
+  clearTimeout(sbTimer);
+  sbTimer=setTimeout(()=>{sbTimer=null;sbPush();},1200);
+}
+function sbPushNow(){sbRev++;sbSetMeta({uid:sbUser.id,dirty:true});return sbPush();}
+async function sbPush(){
+  if(!sbUser)return;
+  if(sbBusy){sbAgain=true;return;}
+  sbBusy=true;
+  const rev=sbRev,at=new Date().toISOString();
+  try{
+    const {error}=await sb.from(SB_TABLE).upsert({user_id:sbUser.id,data:state,updated_at:at});
+    if(error)throw error;
+    sbSetMeta(rev===sbRev?{at,dirty:false}:{at});
+    setSync(rev===sbRev?'ok':'busy');
+  }catch(e){
+    setSync('err');
+    if(navigator.onLine)showToast('ذخیره آنلاین ناموفق بود؛ تغییرات روی همین دستگاه مانده');
+  }
+  sbBusy=false;
+  if(sbAgain){sbAgain=false;sbPush();}
+}
+
+function sbLogout(){
+  const go=async()=>{
+    closeModal();
+    try{await sb.auth.signOut()}catch(e){}
+    sbUser=null;
+    try{localStorage.removeItem(KEY);localStorage.removeItem(SB_META)}catch(e){}
+    state=emptyState();currentProject=null;
+    renderAll();setSync('local');showAuth();
+  };
+  if(sbMeta().dirty)askConfirm('خروج از حساب','بعضی تغییرها هنوز آنلاین ذخیره نشده‌اند و با خروج از بین می‌روند. باز هم خارج شوی؟',go);
+  else go();
+}
+
+/* صفحه ورود */
+let authM='in';
+function showAuth(){document.getElementById('authScreen').classList.remove('hidden');authMode(authM);}
+function hideAuth(){document.getElementById('authScreen').classList.add('hidden');}
+function authSkip(){try{localStorage.setItem('focus_noauth','1')}catch(e){}hideAuth();setSync('local');}
+function authMsg(t,c){let m=document.getElementById('authMsg');m.textContent=t||'';m.className='auth-msg'+(c?' '+c:'');}
+function authMode(m){
+  authM=m;
+  document.querySelectorAll('#authTabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  document.getElementById('authPassWrap').style.display=m==='reset'?'none':'';
+  document.getElementById('authForgot').style.display=m==='in'?'':'none';
+  document.getElementById('authPass').autocomplete=m==='up'?'new-password':'current-password';
+  document.getElementById('authBtn').textContent={in:'ورود',up:'ساخت حساب',reset:'ارسال لینک تغییر رمز'}[m];
+  authMsg(m==='reset'?'ایمیلت را بنویس تا لینک تغییر رمز برایت فرستاده شود.':'');
+}
+function authErr(e){
+  const t=String(e&&(e.message||e)||'');
+  if(/Invalid login/i.test(t))return 'ایمیل یا رمز عبور درست نیست.';
+  if(/not confirmed/i.test(t))return 'ایمیل هنوز تأیید نشده؛ لینک داخل ایمیلت را بزن.';
+  if(/already registered|already exists/i.test(t))return 'با این ایمیل قبلاً ثبت‌نام شده؛ از بخش «ورود» وارد شو.';
+  if(/at least|weak|short/i.test(t))return 'رمز باید حداقل ۶ کاراکتر باشد.';
+  if(/rate|too many|seconds/i.test(t))return 'درخواست‌ها زیاد شد؛ چند دقیقه بعد دوباره امتحان کن.';
+  if(/fetch|network/i.test(t))return 'اینترنت وصل نیست یا سرور در دسترس نیست.';
+  return 'خطا: '+t;
+}
+async function authSubmit(e){
+  e.preventDefault();
+  if(!sb){authMsg('اتصال به سرور برقرار نشد؛ اینترنت را بررسی کن.','err');return;}
+  const email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPass').value;
+  const btn=document.getElementById('authBtn');
+  if(authM!=='reset'&&pass.length<6){authMsg('رمز باید حداقل ۶ کاراکتر باشد.','err');return;}
+  const back=location.origin+location.pathname;
+  btn.disabled=true;authMsg('لطفاً صبر کن…');
+  try{
+    if(authM==='in'){
+      const {error}=await sb.auth.signInWithPassword({email,password:pass});
+      if(error)throw error;
+      authMsg('');
+    }else if(authM==='up'){
+      const {data,error}=await sb.auth.signUp({email,password:pass,options:{emailRedirectTo:back}});
+      if(error)throw error;
+      if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)throw new Error('already registered');
+      if(!data.session)authMsg('حساب ساخته شد. یک ایمیل تأیید برایت فرستادیم؛ لینک داخلش را بزن و بعد وارد شو.','ok');
+    }else{
+      const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:back});
+      if(error)throw error;
+      authMsg('اگر این ایمیل ثبت‌نام شده باشد، لینک تغییر رمز برایش فرستاده شد.','ok');
+    }
+  }catch(err){authMsg(authErr(err),'err');}
+  btn.disabled=false;
+}
+function sbNewPassword(){
+  modal('رمز جدید',`
+    <div class="field"><label>رمز عبور جدید</label><input id="newPass" type="password" autocomplete="new-password" dir="ltr"></div>
+    <div class="modal-actions"><button class="btn primary" onclick="sbSaveNewPassword()">ذخیره رمز</button></div>`);
+}
+async function sbSaveNewPassword(){
+  const p=document.getElementById('newPass').value;
+  if(p.length<6){showToast('رمز باید حداقل ۶ کاراکتر باشد');return;}
+  const {error}=await sb.auth.updateUser({password:p});
+  if(error){showToast(authErr(error));return;}
+  closeModal();showToast('رمز عوض شد');
 }
 
 window.onload=init;
