@@ -3425,6 +3425,7 @@ function openMenu(){
   modal('داده‌ها و همگام‌سازی',`
     ${acc}
     <p style="margin:0 0 14px;color:var(--muted);line-height:1.9;font-size:12px">${esc(SYNC_TXT[syncMode])}</p>
+    ${sb&&syncMode==='err'&&sbLastErr?`<p style="margin:-6px 0 14px;color:#c93b47;line-height:1.9;font-size:12px">${esc(sbLastErr)}</p>`:''}
     <div class="modal-actions" style="margin-top:0">
       <button class="btn" onclick="closeModal();exportData()">خروجی پشتیبان ↓</button>
       <button class="btn" onclick="closeModal();document.getElementById('importFile').click()">بازیابی ↑</button>
@@ -3527,6 +3528,15 @@ const sbMeta=()=>{try{return JSON.parse(localStorage.getItem(SB_META))||{}}catch
 const sbSetMeta=m=>{try{localStorage.setItem(SB_META,JSON.stringify({...sbMeta(),...m}))}catch(e){}};
 const emptyState=()=>({projects:[],blocks:[],logs:[],habits:[],hlogs:[],mlogs:[],pfiles:[],pnews:[]});
 const normState=d=>({...emptyState(),...(d||{})});
+let sbLastErr='';
+function sbErrText(e){
+  const c=e&&e.code,t=String(e&&(e.message||e)||'');
+  if(c==='PGRST205'||c==='42P01'||/find the table|does not exist/i.test(t))return 'جدول ذخیره‌سازی (focus_state) در Supabase ساخته نشده؛ متن SQL را در SQL Editor اجرا کن.';
+  if(c==='42501'||/row-level security|permission denied/i.test(t))return 'Supabase اجازه ذخیره نداد (تنظیمات دسترسی جدول)؛ متن SQL را دوباره اجرا کن.';
+  if(/JWT|token/i.test(t))return 'نشست ورود منقضی شده؛ یک بار خارج شو و دوباره وارد شو.';
+  if(!navigator.onLine||/fetch|network/i.test(t))return 'اینترنت وصل نیست؛ تغییرات روی همین دستگاه مانده و بعداً فرستاده می‌شود.';
+  return 'خطای Supabase: '+t;
+}
 
 function connectSupabase(){
   if(!navigator.onLine&&!window.supabase){setSync('local');window.addEventListener('online',connectSupabase,{once:true});return;}
@@ -3564,7 +3574,7 @@ function sbAuthEvent(ev,session){
   try{localStorage.removeItem('focus_noauth')}catch(e){}
   hideAuth();
   setSync('busy');
-  sbPull(true).catch(()=>{setSync('err');showToast('اتصال آنلاین برقرار نشد؛ فعلاً با داده‌های همین دستگاه کار می‌کنی');});
+  sbPull(true).catch(e=>{setSync('err');sbLastErr=sbErrText(e);showToast(sbLastErr);});
 }
 
 function sbApply(data,at){
@@ -3623,11 +3633,13 @@ async function sbPush(){
   try{
     const {error}=await sb.from(SB_TABLE).upsert({user_id:sbUser.id,data:state,updated_at:at});
     if(error)throw error;
+    sbLastErr='';
     sbSetMeta(rev===sbRev?{at,dirty:false}:{at});
     setSync(rev===sbRev?'ok':'busy');
   }catch(e){
     setSync('err');
-    if(navigator.onLine)showToast('ذخیره آنلاین ناموفق بود؛ تغییرات روی همین دستگاه مانده');
+    sbLastErr=sbErrText(e);
+    if(navigator.onLine)showToast(sbLastErr);
   }
   sbBusy=false;
   if(sbAgain){sbAgain=false;sbPush();}
