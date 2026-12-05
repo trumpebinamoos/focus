@@ -59,6 +59,12 @@ Fixed on 2026-12-05 (were items 1, 3 and 4):
 - Smart suggestions now score priority with the `iu/in/nu/nn` keys (`priKey`): `iu` +25, `in` +15.
 - The leftover-habit chips in "خلاصه روز" now call `goHabits()`, which opens مشارطه (where habits live).
 
+## 9. Website version (GitHub Pages + Supabase), added 2026-12-05
+- Outside Claude (no `window.claude`), `index.html` loads supabase-js from jsDelivr and uses Supabase Auth (email + password) and the table `public.focus_state` (one row per user: `user_id`, `data` jsonb = whole `state`, `updated_at`). SQL with row level security: `supabase/schema.sql`.
+- Inside the Claude artifact nothing changes: the old artifact `db` sync is used and Supabase is never loaded.
+- localStorage stays the offline cache. `focus_sync_meta` = `{uid, at, dirty}`: unsent changes are pushed on next login/online; a fresh device with local data and an account with online data asks which to keep. Saves are debounced (~1.2 s); on tab focus the app re-reads the cloud row.
+- Login screen: ورود / ثبت‌نام / رمز را فراموش کرده‌ام / «فعلاً بدون حساب». The sync badge in the header opens the data menu (account, backup, logout). Logout clears this device's local copy.
+
 ## 8. Files in this repository
 - `index.html` — the full app, latest version, copied verbatim from the live Claude artifact on 2026-12-05. (Older packages called it `focus.html`.)
 
@@ -70,4 +76,5 @@ Changes since the 2026-12-04 package:
 
 The personal data backup (`focus-backup-*.json`) is deliberately NOT in this repository.
 - `HANDOFF.md` — this file.
+- `supabase/schema.sql` — table + RLS for the website version.
 - `previews/` — design samples with fake data: `day-review-samples.html` (3 chart ideas for بررسی روز), `files-tab-preview.html` (the پرونده‌ها design that was built), `moraqebe-redesign-rejected.html` (rejected, kept for reference only).
