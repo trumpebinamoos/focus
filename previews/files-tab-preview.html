@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پیش‌نمایش تب پرونده‌ها</title>
+<style>
+:root{--bg:#f5f7fb;--s:#fff;--ink:#202638;--mu:#8991a3;--ln:#e9edf4;--bl:#378ADD;--bll:#eaf2fc;--gr:#1D9E75;--am:#D4883A;--cl:#9aa3b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--s:#171d2d;--ink:#e7eaf3;--mu:#8d97ad;--ln:#273047;--bl:#6aa8ee;--bll:#1d2b45;--gr:#4cc29a;--am:#e6a35c;--cl:#6b7590}}
+:root[data-theme="dark"]{--bg:#0e1320;--s:#171d2d;--ink:#e7eaf3;--mu:#8d97ad;--ln:#273047;--bl:#6aa8ee;--bll:#1d2b45;--gr:#4cc29a;--am:#e6a35c;--cl:#6b7590}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 Tahoma,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 50px}
+.demo{display:flex;gap:6px;background:var(--s);border:1px solid var(--ln);border-radius:14px;padding:5px;margin-bottom:6px}
+.demo button{flex:1;border:0;background:transparent;color:var(--mu);padding:8px 6px;border-radius:10px;font:inherit;font-size:12px;cursor:pointer}
+.demo button.on{background:var(--bll);color:var(--bl);font-weight:700}
+.hint{color:var(--mu);font-size:11px;margin:0 4px 16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.head h2{margin:0;font-size:20px}.head p{margin:0;color:var(--mu);font-size:12px}
+.btn{border:1px solid var(--ln);background:var(--s);color:var(--ink);border-radius:11px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+.btn.p{background:var(--bl);border-color:var(--bl);color:#fff;font-weight:600}
+.search{width:100%;border:1px solid var(--ln);background:var(--s);color:var(--ink);border-radius:14px;padding:11px 16px;font:inherit;font-size:14px;margin-bottom:12px}
+.cloud{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;padding:6px 0 16px}
+.bb{border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;line-height:1.4;background:hsl(var(--h) 75% 90%);color:hsl(var(--h) 50% 26%);border:1.5px solid hsl(var(--h) 55% 72%);transition:transform .15s}
+.bb:hover{transform:scale(1.05)}
+.bb b{font-size:13px}.bb small{font-size:10px;opacity:.75}
+.bb.on{box-shadow:0 0 0 3px hsl(var(--h) 60% 55% / .45)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bb{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 70% 85%);border-color:hsl(var(--h) 40% 40%)}}
+:root[data-theme="dark"] .bb{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 70% 85%);border-color:hsl(var(--h) 40% 40%)}
+.seg{display:inline-flex;background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:3px;margin-bottom:16px}
+.seg button{border:0;background:transparent;color:var(--mu);padding:5px 13px;border-radius:9px;font:inherit;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--bll);color:var(--bl);font-weight:700}
+.gt{font-size:12px;color:var(--mu);font-weight:700;margin:16px 4px 8px}
+.cols{columns:2 280px;column-gap:12px}
+.card{break-inside:avoid;background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer}
+.card:hover{border-color:var(--bl)}
+.ct{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.ct b{font-size:14px}
+.st{font-size:11px;color:var(--mu);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.st i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin:4px 0 8px;font-size:11px;color:var(--bl)}
+.last{font-size:12px;line-height:1.7;border-top:1px solid var(--ln);padding-top:8px}
+.last span{color:var(--mu);font-size:11px;display:block}
+.fu{display:inline-block;margin-top:8px;font-size:11px;background:var(--bll);color:var(--bl);border-radius:8px;padding:1px 9px}
+.back{margin-bottom:12px}
+.dt{background:var(--s);border:1px solid var(--ln);border-radius:18px;padding:18px;margin-bottom:14px}
+.dt h3{margin:0 0 4px;font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.say{width:100%;border:1px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:13px;margin-top:12px}
+.tl{position:relative;margin:6px 4px 0;padding-right:18px;border-right:2px solid var(--ln)}
+.tl div{position:relative;padding:0 0 16px}
+.tl div::before{content:"";position:absolute;right:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--s);border:2px solid var(--bl)}
+.tl span{display:block;color:var(--mu);font-size:11px}
+.tl p{margin:0;font-size:13px}
+.sg{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;margin-top:8px;background:var(--s)}
+.sg.top{border-color:var(--bl);background:var(--bll)}
+.sg small{color:var(--mu);font-size:11px;display:block}
+.hl{background:var(--bll);color:var(--bl);border-radius:5px;padding:0 3px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo" id="demo">
+    <button class="on" onclick="go(1)">۱. تب پرونده‌ها</button>
+    <button onclick="go(2)">۲. داخل یک پرونده</button>
+    <button onclick="go(3)">۳. «چه خبر» در مراقبه</button>
+  </div>
+  <p class="hint">همه ی داده ها فرضی هستند. روی حباب ها، کارت ها و جستجو بزنید تا حس واقعی تر شود.</p>
+
+  <section id="s1">
+    <div class="head"><div><h2>پرونده‌ها</h2><p id="cnt"></p></div><button class="btn p">＋ پرونده جدید</button></div>
+    <input class="search" id="q" placeholder="جستجو در عنوان، هشتگ و خبرها…" oninput="draw()">
+    <div class="cloud" id="cloud"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="s2" class="hidden"></section>
+
+  <section id="s3" class="hidden">
+    <div class="head"><div><h2>مراقبه</h2><p>۱۲ آذر ۱۴۰۵</p></div></div>
+    <div class="dt">
+      <h3 style="font-size:15px">چه خبر؟</h3>
+      <p style="margin:0;color:var(--mu);font-size:12px">چه اتفاقی افتاد یا چه کاری را پیش بردی؟</p>
+      <div class="say" style="min-height:62px">نوبت گذرنامه رو برای ۲۰ آذر ساعت ده صبح گرفتم و مدارک رو هم چک کردم</div>
+      <div class="gt" style="margin-top:14px">به نظر می‌رسد درباره‌ی این پرونده است</div>
+      <div class="sg top"><div><b>تمدید <span class="hl">گذرنامه</span></b><small>شباهت: «گذرنامه»، «نوبت»، «مدارک» · آخرین خبر ۲ روز پیش</small></div><button class="btn p">این پرونده</button></div>
+      <div class="sg"><div><b>گارانتی لپ‌تاپ</b><small>شباهت کم: «مدارک» · آخرین خبر ۱ هفته پیش</small></div><button class="btn">انتخاب</button></div>
+      <div class="sg"><div><b>اسباب‌کشی</b><small>شباهت کم: «ساعت» · آخرین خبر امروز</small></div><button class="btn">انتخاب</button></div>
+      <div class="sg" style="border-style:dashed"><div><b>＋ پرونده‌ی جدید با این خبر</b><small>عنوان و هشتگ را بعد انتخاب می‌کنی</small></div><button class="btn">ساخت</button></div>
+    </div>
+  </section>
+</div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const ST={open:['باز','var(--bl)'],wait:['در انتظار','var(--am)'],doing:['در جریان','var(--gr)'],done:['بسته','var(--cl)']};
+const F=[
+{t:'تمدید گذرنامه',g:['اداری','سفر'],s:'wait',fu:'۲۰ آذر',n:[['امروز','نوبت رو برای ۲۰ آذر گرفتم، مدارک آماده است'],['۴ روز پیش','فرم آنلاین پر شد و هزینه پرداخت شد'],['۱۰ روز پیش','فهمیدم گذرنامه ۲ ماه دیگر منقضی می‌شود']],d:0},
+{t:'بیمه ماشین',g:['ماشین','مالی'],s:'open',n:[['۵ روز پیش','از دو شرکت استعلام گرفتم، قیمت‌ها نزدیک است'],['۹ روز پیش','بیمه فعلی ۱۲ روز دیگر تمام می‌شود']],d:5},
+{t:'تعمیر کولر',g:['خانه'],s:'doing',fu:'۱۵ آذر',n:[['دیروز','تکنسین گاز را شارژ کرد، برای کنترل دوباره تماس می‌گیرد'],['۳ روز پیش','تکنسین اول نیامد، دوباره هماهنگ کردم']],d:1},
+{t:'اسباب‌کشی',g:['خانه','مالی'],s:'doing',fu:'۳۰ آذر',n:[['امروز','قرارداد باربری بسته شد'],['۲ روز پیش','مبلغ پیش‌پرداخت سرایدار واریز شد'],['۶ روز پیش','واحد جدید دیده شد']],d:0},
+{t:'گارانتی لپ‌تاپ',g:['خرید','اداری'],s:'wait',n:[['۷ روز پیش','ایمیل پیگیری فرستادم، منتظر جواب']],d:7},
+{t:'کلاس زبان',g:['یادگیری'],s:'open',n:[['۳ روز پیش','آزمون تعیین سطح انجام شد']],d:3},
+{t:'دعوت‌نامه عروسی',g:['خانواده','سفر'],s:'done',n:[['۲۰ روز پیش','هدیه تحویل شد']],d:20}
+];
+let view='act',tag=null,cur=0;
+const VW={act:'آخرین فعالیت',st:'وضعیت',tag:'هشتگ'};
+function go(n){[1,2,3].forEach(i=>{document.getElementById('s'+i).classList.toggle('hidden',i!==n)});document.querySelectorAll('#demo button').forEach((b,i)=>b.classList.toggle('on',i===n-1));if(n===2)detail(cur)}
+function card(f,i){let l=f.n[0];return `<div class="card" onclick="cur=${i};go(2)"><div class="ct"><b>${f.t}</b><span class="st"><i style="background:${ST[f.s][1]}"></i>${ST[f.s][0]}</span></div><div class="tags">${f.g.map(x=>'<span>#'+x+'</span>').join('')}</div><div class="last"><span>${l[0]}</span>${l[1]}</div>${f.fu?`<span class="fu">پیگیری: ${f.fu}</span>`:''}</div>`}
+function draw(){
+  let q=document.getElementById('q').value.trim();
+  let items=F.map((f,i)=>[f,i]).filter(([f])=>(!tag||f.g.includes(tag))&&(!q||(f.t+f.g.join(' ')+f.n.map(x=>x[1]).join(' ')).includes(q)));
+  items.sort((a,b)=>a[0].d-b[0].d);
+  let cnt={};F.forEach(f=>f.g.forEach(x=>cnt[x]=(cnt[x]||0)+1));
+  const HU=[210,160,30,280,340,190,50];
+  document.getElementById('cloud').innerHTML=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).map((x,k)=>{let d=56+cnt[x]*26;return `<button class="bb ${tag===x?'on':''}" style="--h:${HU[k%7]};width:${d}px;height:${d}px;transform:translateY(${[-6,8,-2,10,-8,4][k%6]}px)" onclick="tag=tag==='${x}'?null:'${x}';draw()"><b>#${x}</b><small>${fa(cnt[x])} پرونده</small></button>`}).join('');
+  document.getElementById('cnt').textContent=fa(items.length)+' پرونده'+(tag?' · هشتگ #'+tag:'');
+  let h=items.length?`<div class="cols">${items.map(([f,i])=>card(f,i)).join('')}</div>`:'';
+  document.getElementById('list').innerHTML=h||'<p style="color:var(--mu)">پرونده‌ای پیدا نشد.</p>';
+}
+function detail(i){let f=F[i];document.getElementById('s2').innerHTML=`<button class="btn back" onclick="go(1)">‹ همه ی پرونده ها</button><div class="dt"><div class="ct"><h3>${f.t}</h3><span class="st"><i style="background:${ST[f.s][1]}"></i>${ST[f.s][0]} ▾</span></div><div class="tags" style="font-size:12px">${f.g.map(x=>'<span>#'+x+'</span>').join('')}<span style="color:var(--mu)">＋ هشتگ</span></div><div class="row">${f.fu?`<span class="fu" style="margin:0">پیگیری بعدی: ${f.fu}</span>`:'<span class="fu" style="margin:0;opacity:.6">＋ تاریخ پیگیری</span>'}</div><input class="say" placeholder="چه خبر؟ آخرین اتفاق این پرونده را بنویس…"></div><div class="gt">آخرین چه خبرها</div><div class="dt"><div class="tl">${f.n.map(x=>`<div><span>${x[0]}</span><p>${x[1]}</p></div>`).join('')}</div></div>`}
+draw();
+</script>
+</body>
+</html>

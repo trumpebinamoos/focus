@@ -1,0 +1,3471 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f7fb">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%23185FA5'/%3E%3Ccircle cx='60' cy='60' r='34' fill='none' stroke='%23B5D4F4' stroke-opacity='.35' stroke-width='8'/%3E%3Ccircle cx='60' cy='60' r='34' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-dasharray='150 64' transform='rotate(-90 60 60)'/%3E%3Ccircle cx='60' cy='60' r='10' fill='%23FAC775'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('focus_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<title>فوکوس</title>
+<style>
+
+:root {
+  --bg:#f5f7fb;
+  --surface:#fff;
+  --ink:#202638;
+  --muted:#8991a3;
+  --line:#e9edf4;
+  --blue:#5578dc;
+  --blue-light:#edf2ff;
+  --radius:18px;
+  --shadow:0 8px 28px rgba(36,49,79,.055);
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  font-size:14px;
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+
+.app{
+  max-width:1440px;
+  margin:auto;
+  padding:22px 26px 90px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+  gap:12px;
+}
+
+.brand{display:flex;align-items:center;gap:11px}
+
+.logo{
+  width:42px;
+  height:42px;
+  border-radius:15px;
+  background:linear-gradient(145deg,#6e8ce9,#4869c7);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:800;
+  font-size:19px;
+}
+
+.brand h1,.logo{font-family:'Noto Kufi Arabic','Reem Kufi',Vazirmatn,Tahoma,sans-serif}
+.brand h1{font-size:19px;margin:0;font-weight:800}
+.logo{background:none;border-radius:0}
+.logo svg{display:block}
+.brand small{display:block;color:var(--muted);font-size:11px}
+
+.top-actions{display:flex;align-items:center;gap:9px}
+
+.btn{
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 13px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-weight:600;
+  transition:background .15s,border-color .15s;
+}
+
+.btn:hover{background:#f8f9fc}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.primary:hover{background:#4769cc}
+.btn.danger{background:#fff0f1;color:#c93b47;border-color:#ffd6d9}
+.btn.danger:hover{background:#ffe3e5}
+.btn.small{padding:6px 10px;font-size:12px}
+
+.iconbtn{
+  width:36px;height:36px;
+  border-radius:11px;
+  background:#f4f6fa;
+  color:#596276;
+  display:inline-grid;
+  place-items:center;
+}
+
+.iconbtn:hover{background:#e9edf5}
+
+.nav{
+  display:flex;
+  gap:6px;
+  background:#eceff5;
+  padding:5px;
+  border-radius:14px;
+  margin-bottom:20px;
+  width:max-content;
+}
+
+.nav button{
+  padding:9px 17px;
+  border-radius:10px;
+  background:transparent;
+  color:#788195;
+  font-weight:600;
+}
+
+.nav button.active{
+  background:#fff;
+  color:var(--blue);
+  box-shadow:0 2px 8px rgba(36,49,79,.06);
+}
+
+.page-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.page-head h2{font-size:20px;margin:0 0 4px;font-weight:800}
+.page-head p{margin:0;color:var(--muted);font-size:12px}
+
+.card{
+  background:var(--surface);
+  border:1px solid #edf0f5;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.calendar-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 310px;
+  gap:16px;
+  align-items:start;
+}
+
+.calendar-card{padding:16px;min-width:0}
+
+.calendar-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.date-control{display:flex;align-items:center;gap:8px}
+.date-title{font-weight:800;font-size:15px;min-width:150px;text-align:center}
+
+.week-strip{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:7px;
+  margin-bottom:14px;
+}
+
+.day-chip{
+  border:1px solid var(--line);
+  background:#fff;
+  border-radius:13px;
+  padding:8px 3px;
+  text-align:center;
+  color:#7c8598;
+  cursor:pointer;
+}
+
+.day-chip b{display:block;font-size:15px;color:var(--ink)}
+.day-chip small{font-size:10px}
+
+.day-chip.selected{
+  background:var(--blue-light);
+  border-color:#cbd7fb;
+  color:var(--blue);
+}
+
+.day-chip.selected b{color:var(--blue)}
+.day-chip.hol b,.day-chip.selected.hol b{color:#d6455d}
+
+.calendar-scroll{
+  overflow:auto;
+  max-height:660px;
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+
+.calendar-grid{
+  display:grid;
+  grid-template-columns:58px minmax(500px,1fr);
+  position:relative;
+  min-height:816px;
+}
+
+.calendar-grid{padding-top:14px;background:#fbfcfe}
+.calendar-grid .day-area{background-color:#fff;border-top:1px solid #edf0f5}
+.btn.small.on{background:var(--blue-light);border-color:#cbd7fb;color:var(--blue)}
+.calendar-grid.heads{position:sticky;top:0;z-index:6;min-height:0;padding-top:0;background:#fff;border-bottom:1px solid var(--line)}
+.heads .hc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.heads .hc div{text-align:center;padding:7px 2px;font-size:11px;font-weight:700;color:#596276}
+.heads .hc div.today{color:var(--blue)}
+.heads .hc div.hol{color:#d6455d}
+.stats-sec{margin:0 0 12px;font-size:15px;font-weight:800}
+.stats-sec.gap{margin-top:40px}
+.dr-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.dr-sum div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.dr-sum b{display:block;font-size:16px;margin-top:2px}
+.dr-sum span,.dr-lbl{font-size:11px;color:var(--muted)}
+.dr-strip{position:relative;height:26px;background:var(--bg);border-radius:8px;margin:3px 0 10px;overflow:hidden}
+.dr-strip i{position:absolute;top:3px;bottom:3px;border-radius:5px;background:var(--blue)}
+.dr-strip.plan i{opacity:.35}
+.dr-strip i.free{background:var(--muted);opacity:.3}
+.dr-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:-4px 2px 16px}
+.dr-table{width:100%;border-collapse:collapse;font-size:13px}
+.dr-table th{font-size:11px;color:var(--muted);font-weight:600;text-align:right;padding:6px 8px}
+.dr-table td{padding:9px 8px;border-top:1px solid var(--line)}
+.dr-chip{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.dr-chip.ok{background:var(--blue-light);color:var(--blue)}
+.info-btn{width:20px;height:20px;padding:0;border-radius:50%;border:1.5px solid var(--muted);background:transparent;color:var(--muted);font:italic 700 12px/1 Georgia,serif;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.info-btn:hover,.info-btn[aria-expanded="true"]{color:var(--blue);border-color:var(--blue);background:var(--blue-light)}
+.wk-nd{position:absolute;width:16px}
+.wk-nd.l{left:0;border-radius:6px 0 0 6px}
+.wk-nd.r{right:0;border-radius:0 6px 6px 0}
+@media(max-width:600px){
+  .wk-nd{width:26px}
+  .wk-nd.l{border-radius:9px 0 0 9px}
+  .wk-nd.r{border-radius:0 9px 9px 0}
+}
+.week-info{margin:-2px 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:12px;line-height:1.9}
+.wk-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.wk-nav b{flex:1;text-align:center;font-size:13px}
+.wk-bar{display:flex;gap:4px;height:28px;border-radius:0;overflow:visible;background:none;margin-bottom:14px}
+.wk-bar i{display:block;height:100%;min-width:3px;border-radius:2px;background:var(--bf);box-shadow:inset 0 0 0 1px var(--be)}
+.wk-row{display:grid;grid-template-columns:minmax(90px,1.3fr) 2fr 42px 78px;align-items:center;gap:10px;padding:7px 0;font-size:12px}
+.wk-row .nm{display:flex;align-items:center;gap:7px;font-weight:600;min-width:0}
+.wk-row .nm span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-row .trk{height:8px;border-radius:4px;background:#eef1f7;overflow:hidden}
+.wk-row .trk i{display:block;height:100%;border-radius:4px;background:var(--bf);box-shadow:inset 0 0 0 1px var(--be)}
+.wk-row .pc{text-align:left;font-weight:800}
+.wk-row .tm{text-align:left;color:var(--muted)}
+.wk-note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.8}
+@media(max-width:600px){.wk-row{grid-template-columns:minmax(70px,1fr) 1.2fr 38px 66px;gap:7px}}
+#selectedDateTitle{cursor:pointer}
+#selectedDateTitle::after{content:' ▾';font-size:10px;color:var(--muted)}
+.dp-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.dp-head b{flex:1;text-align:center}
+.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dp-grid small{font-size:11px;color:var(--muted);padding:4px 0}
+.dp-grid small.hol{color:#d6455d}
+.dp-day{border:0;background:transparent;border-radius:10px;padding:9px 0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.dp-day:hover{background:var(--blue-light)}
+.dp-day.hol{color:#d6455d}
+.dp-day.today{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.dp-day.sel{background:var(--blue);color:#fff}
+.dp-day.sel.hol{background:#d6455d;color:#fff}
+.heads .hc div:not(:last-child){border-left:1px solid var(--line)}
+.day-area.three-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.day-col{position:relative}
+.day-col:not(:last-child){border-left:1px solid #e3e8f1}
+.three-cols .block{right:3px;left:3px;padding:4px 6px}
+
+.time-labels{
+  background:#fbfcfe;
+  border-left:1px solid var(--line);
+}
+
+.time-label{
+  height:48px;
+  padding:0 7px;
+  color:#a0a7b5;
+  font-size:10px;
+  text-align:center;
+  transform:translateY(-7px);
+}
+
+.day-area{
+  position:relative;
+  background:repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 47px,
+    #edf0f5 47px,
+    #edf0f5 48px
+  );
+}
+
+.hour-row{height:48px;border-bottom:1px solid #f0f2f6}
+
+.block{
+  position:absolute;
+  right:7px;
+  left:7px;
+  border-radius:11px;
+  padding:7px 10px;
+  overflow:hidden;
+  cursor:pointer;
+  z-index:2;
+}
+
+.block.project{
+  background:var(--pf,#edf2ff);
+  border:1px solid var(--pb,#dce5ff);
+  color:var(--pi,#3f5fb5);
+}
+
+.block.free{
+  background:#fff;
+  border:3px solid #d5dae4;
+  color:#5b6477;
+}
+
+.block strong{
+  display:block;
+  font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.block small{font-size:10px}
+
+.now-line{
+  position:absolute;
+  left:0;
+  right:0;
+  border-top:2px solid #e16d76;
+  z-index:3;
+  pointer-events:none;
+}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.side-card{padding:16px}
+
+.side-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.side-title h3{margin:0;font-size:14px;font-weight:800}
+.side-title span{font-size:11px;color:var(--muted)}
+
+.commitment-list{display:flex;flex-direction:column;gap:8px}
+
+.commit-item{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:10px;
+  border-radius:12px;
+  background:#f8f9fc;
+  cursor:pointer;
+}
+
+.commit-item:hover{background:#f0f3fa}
+
+.dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  background:var(--blue);
+  margin-top:6px;
+  flex-shrink:0;
+}
+
+.commit-item b{display:block;font-size:12px}
+.commit-item small{color:var(--muted);font-size:10px}
+
+.empty{
+  color:var(--muted);
+  font-size:12px;
+  text-align:center;
+  padding:22px 8px;
+}
+
+.habits-col{min-width:0}
+.habits-col .side-title{margin:0 2px 10px}
+.habits-col .habit-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+@media(min-width:901px){#page-calendar{max-width:900px;margin:0 auto}#page-calendar .calendar-layout{grid-template-columns:minmax(0,1fr)}#page-calendar .calendar-scroll{max-height:none;overflow:visible}}
+@media(max-width:900px){.habits-col .habit-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:600px){.habits-col .habit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.elapsed-name{font-size:11px;font-weight:400;color:var(--muted);max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.elapsed-time{font-size:34px;font-weight:700;color:var(--ink);direction:ltr;text-align:center;font-variant-numeric:tabular-nums;padding:4px 0 2px}
+.f-search{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:11px 16px;font:inherit;margin-bottom:10px}
+.f-wn{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;font-size:13px;resize:vertical}
+.f-cloud{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;align-items:center;padding:6px 0 16px}
+.f-bb{border-radius:50%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;line-height:1.4;background:hsl(var(--h) 75% 90%);color:hsl(var(--h) 50% 26%);border:1.5px solid hsl(var(--h) 55% 72%);transition:transform .15s}
+.f-bb:hover{transform:scale(1.05)}
+.f-bb b{font-size:13px}.f-bb small{font-size:10px;opacity:.75}
+.f-bb.on{box-shadow:0 0 0 3px hsl(var(--h) 60% 55% / .45)}
+html[data-theme=dark] .f-bb{background:hsl(var(--h) 35% 24%);color:hsl(var(--h) 70% 85%);border-color:hsl(var(--h) 40% 40%)}
+.f-cols{columns:2 280px;column-gap:12px}
+.f-card{break-inside:avoid;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer}
+.f-card:hover{border-color:var(--blue)}
+.f-done{opacity:.6}
+.f-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.f-top b{font-size:14px}
+.f-st{font-size:11px;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.f-st i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.f-tags{display:flex;flex-wrap:wrap;gap:4px 8px;margin:4px 0 8px;font-size:11px;color:var(--blue)}
+.f-last{font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.f-last span{color:var(--muted);font-size:11px;display:block}
+.f-fu{display:inline-block;margin-top:8px;font-size:11px;background:var(--blue-light);color:var(--blue);border-radius:8px;padding:1px 9px}
+.f-dt{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.f-dt h3{margin:0 0 4px;font-size:18px}
+.f-tl{margin:6px 4px 0;padding-right:18px;border-right:2px solid var(--line)}
+.f-tl>div{position:relative;padding:0 0 16px}
+.f-tl>div::before{content:"";position:absolute;right:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--blue)}
+.f-tl span{display:block;color:var(--muted);font-size:11px}
+.f-tl p{margin:0;font-size:13px;white-space:pre-wrap}
+.f-sg{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:8px}
+.f-sg.top{border-color:var(--blue);background:var(--blue-light)}
+.f-sg small{color:var(--muted);font-size:11px;display:block}
+.f-quote{font-size:12px;color:var(--muted);border-right:3px solid var(--line);padding:2px 10px;margin:0 0 6px;white-space:pre-wrap}
+.mq-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mq-chip{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;border:1px solid var(--line);cursor:pointer;font-size:13px;color:var(--ink)}
+.mq-chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.mq-chip.on,.mq-task.on{border-color:var(--blue);background:var(--blue-light);font-weight:600}
+.mq-tasks{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto}
+.mq-task{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 13px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:13px;color:var(--ink)}
+.mq-task small{color:var(--muted);font-size:11px;white-space:nowrap;font-weight:400}
+.mq-entry{position:absolute;right:7px;left:7px;border-radius:10px;padding:5px 10px;overflow:hidden;cursor:pointer;z-index:2;background:var(--blue-light);color:var(--ink);border:1px solid var(--line);font-size:12px;display:flex;flex-direction:column;gap:1px}
+.mq-entry span{color:inherit;opacity:.7;font-size:11px}
+.mq-entry.live{box-shadow:0 0 0 1.5px currentColor}
+.mq-entry b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mq-entry.sm{padding:2px 8px;font-size:11px;gap:0;line-height:1.35}
+.mq-entry.sm span{font-size:10px}
+.mq-entry.xs{padding:0 8px;flex-direction:row;align-items:center;gap:6px;font-size:11px;line-height:1;border-radius:7px}
+.mq-entry.xs span{flex:none;font-size:10px}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:14px;
+}
+
+.project-card{padding:17px;cursor:pointer;transition:transform .15s}
+.project-card:hover{transform:translateY(-2px)}
+.project-card.colored p,.project-card.colored .project-meta{color:inherit;opacity:.8}
+.project-card h3{margin:0 0 5px;font-size:15px}
+.project-card p{margin:0;color:var(--muted);font-size:11px}
+.project-meta{display:flex;gap:12px;margin-top:17px;color:#7e8799;font-size:11px;flex-wrap:wrap}
+
+.stat-card{cursor:default;box-shadow:none;padding:16px 18px}
+.stat-card:hover{transform:none}
+.stat-card .sv{font-size:21px;font-weight:600;margin:9px 0 7px;color:var(--ink);opacity:.9}
+.stat-card p{font-size:11.5px;line-height:1.9}
+.project-card h3{font-weight:700}
+.dsum{font-size:12px}
+.ds-sec{padding:12px 0;border-top:1px solid var(--line)}
+.ds-sec:first-child{border-top:0;padding-top:0}
+.ds-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;margin-bottom:9px}
+.ds-h small{font-weight:400;color:var(--muted);font-size:10.5px}
+.ds-bar{display:flex;gap:3px;height:12px;margin-bottom:9px}
+.ds-bar i{display:block;min-width:3px;border-radius:2px;background:var(--bf);box-shadow:inset 0 0 0 1px var(--be)}
+.ds-row{display:flex;align-items:center;gap:7px;font-size:12px;line-height:2}
+.ds-row .cdot{margin:0}
+.ds-row span:nth-child(2){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-row em{font-style:normal;color:var(--muted);font-size:11px}
+.ds-note{font-size:11.5px;color:var(--muted);line-height:1.9;margin:0}
+.ds-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ds-chip{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--hemp);box-shadow:inset 0 0 0 1.5px var(--c);font-size:16px;padding:0}
+.ds-win{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px}
+.ds-btn{margin-inline-start:auto;border:0;border-radius:9px;padding:3px 9px;font-size:11px;background:var(--blue-light);color:var(--blue);font-weight:700}
+.ds-task{padding:6px 0;font-size:12.5px;line-height:1.7}
+.ds-why{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.ds-why span{font-size:10px;padding:1px 7px;border-radius:20px;background:var(--blue-light);color:var(--blue)}
+.ds-why span.hot{background:#ffe9ec;color:#c93b47}
+html[data-theme=dark] .ds-why span.hot{background:#3a1f26;color:#ff9aa5}
+html[data-theme=dark] .ds-bar i{background:color-mix(in srgb,var(--bi) 50%,#171d2d);box-shadow:none}
+
+.kanban-wrap{overflow:auto;padding-bottom:8px}
+
+.kanban{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(220px,1fr));
+  gap:11px;
+  min-width:1380px;
+  align-items:start;
+}
+
+.kanban-col{
+  border-radius:17px;
+  padding:11px;
+  min-height:390px;
+  border:1px solid #e9edf4;
+}
+
+.kanban-col h3{
+  font-size:13px;
+  margin:0 0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.kanban-col h3 span{
+  font-size:10px;
+  background:#ffffffa8;
+  padding:3px 7px;
+  border-radius:20px;
+  color:#737d90;
+}
+
+.task-card{
+  background:#fff;
+  border:1px solid #e9edf4;
+  border-radius:13px;
+  padding:11px;
+  margin-bottom:8px;
+  cursor:pointer;
+}
+
+.task-card:hover{border-color:#cfd8eb}
+.task-card b{font-size:12px;display:block;margin-bottom:5px}
+.task-card p{font-size:10px;color:var(--muted);margin:0 0 8px;line-height:1.7}
+
+.task-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#929aab;
+  font-size:10px;
+}
+
+.task-log{
+  margin-top:8px;
+  padding-top:7px;
+  border-top:1px solid #f0f2f6;
+  color:#72809a;
+  font-size:10px;
+}
+
+.col-inbox{background:#f0f2f6}
+.col-ready{background:#fdeef4}
+.col-doing{background:#fff7d6}
+.col-waiting{background:#e9f1ff}
+.col-done{background:#e6f5ea}
+.col-later{background:#ffefdc}
+
+.modal-back{
+  position:fixed;
+  inset:0;
+  background:#18223866;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:20;
+}
+
+.modal-back.show{display:flex}
+
+.modal{
+  background:#fff;
+  border-radius:21px;
+  width:min(560px,100%);
+  max-height:90vh;
+  overflow:auto;
+  padding:20px;
+  box-shadow:0 20px 50px rgba(20,30,55,.2);
+}
+
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px;
+}
+
+.modal-head h3{margin:0;font-size:17px}
+
+.field{margin-bottom:12px}
+.field label{
+  display:block;
+  font-size:11px;
+  color:#778195;
+  margin-bottom:6px;
+  font-weight:700;
+}
+
+.field input,.field textarea,.field select{
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:10px 11px;
+  background:#fbfcfe;
+  outline:none;
+  color:var(--ink);
+}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--blue);
+  background:#fff;
+}
+
+.field textarea{min-height:72px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.modal-actions{
+  display:flex;
+  gap:8px;
+  justify-content:flex-start;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+.log-list{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+
+.log-row{
+  display:flex;
+  justify-content:space-between;
+  padding:7px 0;
+  color:#727c90;
+  font-size:11px;
+  border-bottom:1px solid #f2f3f6;
+}
+
+.log-row{align-items:center}
+.log-row .btn{margin-right:6px}
+.hidden{display:none!important}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:7px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid;padding:0;opacity:.85}
+.sw.on{outline:3px solid #5578dc55;outline-offset:2px;opacity:1;transform:scale(1.1)}
+
+.toast{
+  position:fixed;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#24334f;
+  color:#fff;
+  padding:10px 16px;
+  border-radius:12px;
+  font-size:12px;
+  z-index:40;
+  box-shadow:0 10px 24px rgba(24,34,56,.25);
+}
+
+.more-btn{display:none}
+.sync{font-size:11px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.sync i{width:8px;height:8px;border-radius:50%;background:#b8bfcc;display:inline-block}
+.sync.ok i{background:#3bb273}.sync.busy i{background:#e0a030}.sync.err i{background:#e16d76}
+.mobile-nav{display:none}
+
+@media(max-width:900px){
+  .app{padding:15px 13px 90px}
+  .calendar-layout{grid-template-columns:1fr}
+  .side{display:grid;grid-template-columns:1fr 1fr}
+  .calendar-card{padding:11px}
+  .calendar-scroll{max-height:550px}
+  .calendar-grid{grid-template-columns:50px minmax(0,1fr)}
+}
+
+@media(max-width:600px){
+  .topbar{align-items:flex-start}
+  .brand h1{font-size:17px}
+  .top-actions .desk{display:none}
+  .more-btn{display:inline-grid}
+  .sync span{display:none}
+  .nav{display:none}
+  .page-head h2{font-size:18px}
+  .side{display:flex}
+  .week-strip{gap:4px}
+  .day-chip{padding:7px 1px}
+  .day-chip b{font-size:13px}
+  .day-chip small{font-size:9px;white-space:nowrap}
+  .calendar-grid{grid-template-columns:40px minmax(0,1fr)}
+  .calendar-toolbar{flex-wrap:wrap}
+  .date-title{min-width:120px;font-size:13px}
+  .mobile-nav{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    display:flex;
+    justify-content:space-around;
+    background:#ffffffed;
+    backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);
+    padding:8px 4px;
+    z-index:10;
+  }
+  .mobile-nav button{
+    background:transparent;
+    color:#8b94a5;
+    font-size:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:3px;
+    padding:4px 12px;
+  }
+  .mobile-nav button.active{color:var(--blue);font-weight:800}
+  .mobile-nav i{font-style:normal;font-size:18px}
+  .form-row{grid-template-columns:1fr}
+  .kanban{min-width:1380px}
+  .project-grid{grid-template-columns:1fr 1fr}
+  .project-card{padding:13px}
+}
+.fab{position:fixed;right:20px;bottom:22px;width:48px;height:48px;border-radius:50%;background:#5578dc;color:#fff;font-size:26px;line-height:1;padding:0;display:grid;place-items:center;box-shadow:0 8px 22px rgba(60,90,200,.35);z-index:9}
+.fab:hover{background:#4769cc}
+@media(max-width:600px){.fab{bottom:78px;right:16px;width:46px;height:46px}}
+.ibtn{width:38px;height:38px;border-radius:11px;display:inline-grid;place-items:center;padding:0}
+
+/* حالت تیره */
+html[data-theme=dark]{--bg:#0e1320;--surface:#171d2d;--ink:#e7eaf3;--muted:#8d97ad;--line:#273047;--blue:#7f9bf2;--blue-light:#222e52;--shadow:0 8px 28px rgba(0,0,0,.35);color-scheme:dark}
+html[data-theme=dark] .btn{background:#1c2438}
+html[data-theme=dark] .btn:hover{background:#242d45}
+html[data-theme=dark] .btn.primary{background:#5578dc;border-color:#5578dc;color:#fff}
+html[data-theme=dark] .btn.primary:hover{background:#6586e8}
+html[data-theme=dark] .btn.danger{background:#3a1f26;color:#ff9aa5;border-color:#5a2b35}
+html[data-theme=dark] .btn.danger:hover{background:#47252d}
+html[data-theme=dark] .iconbtn{background:#1f2740;color:#aab4cc}
+html[data-theme=dark] .iconbtn:hover{background:#2a3454}
+html[data-theme=dark] .nav{background:#141b2c}
+html[data-theme=dark] .nav button{color:#8d97ad}
+html[data-theme=dark] .nav button.active{background:#222c47;color:#9db3ff;box-shadow:none}
+html[data-theme=dark] .card{border-color:#232b40}
+html[data-theme=dark] .day-chip{background:#171d2d;color:#8d97ad}
+html[data-theme=dark] .day-chip.selected{background:var(--blue-light);border-color:#35457a}
+html[data-theme=dark] .btn.small.on{background:var(--blue-light);border-color:#35457a;color:#9db3ff}
+html[data-theme=dark] .calendar-grid{background:#131929}
+html[data-theme=dark] .calendar-grid .day-area{background-color:#171d2d;background-image:none;border-top-color:#232b40}
+html[data-theme=dark] .calendar-grid.heads{background:#171d2d}
+html[data-theme=dark] .heads .hc div{color:#aab4cc}
+html[data-theme=dark] .heads .hc div.today{color:#9db3ff}
+html[data-theme=dark] .heads .hc div.hol{color:#ff7a8e}
+html[data-theme=dark] .day-chip.hol b,html[data-theme=dark] .dp-day.hol,html[data-theme=dark] .dp-grid small.hol{color:#ff7a8e}
+html[data-theme=dark] .day-col:not(:last-child){border-left-color:#273047}
+html[data-theme=dark] .time-labels{background:#131929}
+html[data-theme=dark] .time-label{color:#6f7a93}
+html[data-theme=dark] .hour-row{border-bottom-color:#232b40}
+html[data-theme=dark] .block.project{background:color-mix(in srgb,var(--pi,#7f9bf2) 24%,#171d2d);border-color:color-mix(in srgb,var(--pi,#7f9bf2) 55%,#171d2d);color:color-mix(in srgb,var(--pi,#7f9bf2) 30%,#fff)}
+html[data-theme=dark] .block.free{background:#171d2d;border-color:#323c58;color:#aab4cc}
+html[data-theme=dark] .commit-item{background:#1b2236}
+html[data-theme=dark] .commit-item:hover{background:#222b45}
+html[data-theme=dark] .project-meta,html[data-theme=dark] .task-foot{color:#8d97ad}
+html[data-theme=dark] .kanban-col{border-color:#232b40}
+html[data-theme=dark] .col-inbox{background:#1c212d}
+html[data-theme=dark] .col-ready{background:#2b1b26}
+html[data-theme=dark] .col-doing{background:#2b2715}
+html[data-theme=dark] .col-waiting{background:#18233d}
+html[data-theme=dark] .col-done{background:#16271c}
+html[data-theme=dark] .col-later{background:#2c2216}
+html[data-theme=dark] .kanban-col h3 span{background:#ffffff14;color:#aab4cc}
+html[data-theme=dark] .task-card{background:#1f2740;border-color:#2a3350}
+html[data-theme=dark] .task-card:hover{border-color:#3a4670}
+html[data-theme=dark] .task-log{border-top-color:#2a3350;color:#9aa5bf}
+html[data-theme=dark] .modal-back{background:transparent}
+html[data-theme=dark] .modal{background:#171d2d;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+html[data-theme=dark] .field label{color:#9aa5bf}
+html[data-theme=dark] .field input,html[data-theme=dark] .field textarea,html[data-theme=dark] .field select{background:#1b2236}
+html[data-theme=dark] .field input:focus,html[data-theme=dark] .field textarea:focus,html[data-theme=dark] .field select:focus{background:#1f2740}
+html[data-theme=dark] .log-row{color:#9aa5bf;border-bottom-color:#232b40}
+html[data-theme=dark] .toast{background:#2a3454}
+html[data-theme=dark] .wk-row .trk{background:#222a40}
+html[data-theme=dark] .wk-row .nm span:last-child{filter:brightness(1.7)}
+html[data-theme=dark] .dp-day.sel{background:#5578dc;color:#fff}
+/* نوار پایین گوشی: قرص شناور */
+@media(max-width:600px){
+  .mobile-nav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));height:64px;padding:8px;gap:4px;justify-content:stretch;border-radius:22px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(30,45,90,.2),inset 0 1px 0 rgba(255,255,255,.85);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7)}
+  .mobile-nav button{flex:1;flex-direction:row;justify-content:center;gap:7px;border-radius:16px;font-size:13px;font-weight:800;padding:0;color:var(--muted);transition:flex .2s,background .2s}
+  .mobile-nav i{display:contents}
+  .mobile-nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+  .mobile-nav button span{display:none;white-space:nowrap}
+  .mobile-nav button.active{flex:2.4;background:rgba(85,120,220,.2);color:var(--blue)}
+  .mobile-nav button.active span{display:inline}
+  .fab{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  .app{padding-bottom:110px}
+}
+html[data-theme=dark] .mobile-nav{background:rgba(23,29,45,.55);border-color:rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme=dark] .mobile-nav button.active{background:rgba(127,155,242,.24)}
+
+/* مودال شیشه‌ای */
+.modal-back{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.modal{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 50px rgba(30,45,90,.25),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
+.modal .field input,.modal .field textarea,.modal .field select{background:rgba(255,255,255,.55);border-color:rgba(160,175,205,.45)}
+.modal .field input:focus,.modal .field textarea:focus,.modal .field select:focus{background:rgba(255,255,255,.85)}
+html[data-theme=dark] .modal{background:rgba(23,29,45,.6);border-color:rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+html[data-theme=dark] .modal .field input,html[data-theme=dark] .modal .field textarea,html[data-theme=dark] .modal .field select{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
+html[data-theme=dark] .modal .field input:focus,html[data-theme=dark] .modal .field textarea:focus,html[data-theme=dark] .modal .field select:focus{background:rgba(255,255,255,.12)}
+
+/* عادت‌ها */
+:root{--hemp:rgba(20,30,60,.08);--hseg:rgba(20,30,60,.06)}
+html[data-theme=dark]{--hemp:rgba(255,255,255,.08);--hseg:rgba(255,255,255,.08)}
+.habit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.habit-grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}}
+.hcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:12px;min-width:0}
+.hh{display:flex;align-items:center;gap:9px;cursor:pointer}
+.hi{width:34px;height:34px;border-radius:11px;background:var(--hemp);display:grid;place-items:center;font-size:18px;flex:none}
+.hn{min-width:0}
+.hn b{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcard.done .hn b{text-decoration:line-through;opacity:.55}
+.hs{display:flex;gap:9px;font-size:11px;font-weight:800;margin-top:1px}
+.hs .ok{color:#34c759}
+.hs .fire{color:#ff7a59}
+.hm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:min(100%,230px);margin:11px auto 10px}
+.hm u{text-decoration:none;font-size:10px;font-weight:700;color:var(--muted);display:grid;place-items:center}
+.hm i{aspect-ratio:1;border-radius:5px;background:var(--hemp);cursor:pointer}
+.hm i.f{opacity:.35;cursor:default}
+.hm i.x{visibility:hidden}
+.hm i.m{background:var(--c)}
+.hm i.e{background:color-mix(in srgb,var(--c) 42%,transparent)}
+.hm i.t{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.hseg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.hseg button{border:0;border-radius:10px;height:30px;background:var(--hseg);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer}
+.hseg .m.on{background:var(--c);color:var(--on)}
+.hseg .e.on{background:color-mix(in srgb,var(--c) 30%,var(--surface));color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.hseg .n.on{background:rgba(255,95,109,.16);color:#ff6b78}
+.hseg.big button{height:46px;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:800;font-size:13px}
+.hday p{margin:0 0 6px;font-size:13px;color:var(--muted);line-height:1.9}
+.hday .hseg{margin-top:12px}
+.hadd{border:2px dashed var(--line);background:transparent;color:var(--muted);border-radius:20px;min-height:120px;display:grid;place-items:center;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.hadd b{display:block;font-size:24px}
+.hpick{display:flex;gap:8px;flex-wrap:wrap}
+.hpick button{width:36px;height:36px;border-radius:11px;border:2px solid transparent;background:var(--hseg);font-size:18px;cursor:pointer;padding:0}
+.hpick.cl button{border-radius:50%}
+.hpick button.on{border-color:var(--ink)}
+html[data-theme=dark] .cdot,html[data-theme=dark] .dot{filter:brightness(1.55) saturate(1.1)}
+/* بازه‌های کوتاه مشارطه */
+.block.sm,.three-cols .block.sm{padding:3px 8px;line-height:1.35}
+.block.sm strong{font-size:11px}
+.block.xs,.three-cols .block.xs{padding:0 8px;display:flex;align-items:center;gap:6px;line-height:1;border-radius:7px}
+.block.xs strong{font-size:11px;flex:1;min-width:0}
+.block.xs small{flex:none;font-size:10px;white-space:nowrap}
+.block.xxs small{display:none}
+.block.free.xs{border-width:2px}
+html[data-theme=dark] .wk-bar i,html[data-theme=dark] .wk-row .trk i{background:color-mix(in srgb,var(--bi) 50%,#171d2d);box-shadow:none}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo"><svg width="42" height="42" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#185FA5"/><circle cx="60" cy="60" r="34" fill="none" stroke="#B5D4F4" stroke-opacity=".35" stroke-width="8"/><circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="150 64" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="10" fill="#FAC775"/></svg></div>
+    <div>
+      <h1>فوکوس</h1>
+      <small>برنامه‌ریز شخصی و مدیریت اجرا</small>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <span id="syncBadge" class="sync"><i></i><span>محلی</span></span>
+    <button class="iconbtn ibtn" onclick="exportData()" title="خروجی پشتیبان" aria-label="خروجی پشتیبان"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3"/></svg></button>
+    <button class="iconbtn ibtn" onclick="document.getElementById('importFile').click()" title="بازیابی از پشتیبان" aria-label="بازیابی از پشتیبان"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4l4 4M4 17v3h16v-3"/></svg></button>
+    <input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)">
+    <button class="iconbtn ibtn" id="themeBtn" onclick="toggleTheme()" title="حالت تیره / روشن" aria-label="حالت تیره / روشن"></button>
+  </div>
+</header>
+
+<button class="fab" id="fabBtn" onclick="fabAction()" title="شروع کار جدید" aria-label="شروع کار جدید"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="display:block"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<nav class="nav">
+  <button data-page="moraqebe" class="active" onclick="showPage('moraqebe')">مراقبه</button>
+  <button data-page="calendar" onclick="showPage('calendar')">مشارطه</button>
+  <button data-page="stats" onclick="showPage('stats')">محاسبه</button>
+  <button data-page="projects" onclick="showPage('projects')">پروژه‌ها</button>
+  <button data-page="files" onclick="showPage('files')">پرونده‌ها</button>
+  <button data-page="archive" onclick="showPage('archive')">بایگانی</button>
+</nav>
+
+<main id="page-calendar" class="hidden">
+  <div class="page-head">
+    <div>
+      <h2>برنامه امروز</h2>
+      <p id="dateSubtitle">تقویم تعهدات و زمان‌بندی روزانه</p>
+    </div>
+    <button class="btn primary" onclick="openTaskModal()">＋ تسک جدید</button>
+  </div>
+
+  <div class="calendar-layout">
+    <section class="card calendar-card">
+      <div class="calendar-toolbar">
+        <div class="date-control">
+          <button class="iconbtn" onclick="shiftDate(-1)">›</button>
+          <div class="date-title" id="selectedDateTitle"></div>
+          <button class="iconbtn" onclick="shiftDate(1)">‹</button>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="btn small" onclick="goToday()">امروز</button>
+          <button class="btn small on" id="vDay" onclick="setView(1)">روز</button>
+          <button class="btn small" id="vThree" onclick="setView(2)">۲ روزه</button>
+        </div>
+      </div>
+
+      <div class="week-strip" id="weekStrip"></div>
+
+      <div class="calendar-scroll">
+        <div class="calendar-grid heads hidden" id="dayHeads"><div></div><div class="hc"></div></div>
+        <div class="calendar-grid">
+          <div class="time-labels" id="timeLabels"></div>
+          <div class="day-area" id="dayArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="habits-col">
+      <div class="side-title">
+        <h3>عادت‌ها</h3>
+        <span id="habitCount" style="font-size:11px;color:var(--muted)"></span>
+      </div>
+      <div id="habitGrid" class="habit-grid"></div>
+    </aside>
+  </div>
+</main>
+
+<main id="page-moraqebe">
+  <div class="page-head">
+    <div>
+      <h2>مراقبه</h2>
+      <p id="mqSubtitle"></p>
+    </div>
+    <button class="btn primary" onclick="openTaskModal()">＋ تسک جدید</button>
+  </div>
+
+  <div class="calendar-layout">
+    <section class="card calendar-card">
+      <div class="calendar-toolbar"><div class="date-title" id="mqDateTitle"></div></div>
+      <div class="calendar-scroll" id="mqScroll">
+        <div class="calendar-grid">
+          <div class="time-labels" id="mqLabels"></div>
+          <div class="day-area" id="mqArea"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card side-card">
+        <div class="side-title">
+          <h3>چه خبر؟</h3>
+        </div>
+        <textarea id="whatNews" class="f-wn" rows="3" placeholder="چه اتفاقی افتاد یا چه کاری را پیش بردی؟"></textarea>
+        <button class="btn primary" style="width:100%;margin-top:8px" onclick="submitNews()">ثبت خبر</button>
+      </section>
+
+      <section class="card side-card hidden" id="dueFilesCard">
+        <div class="side-title">
+          <h3>پیگیری پرونده‌ها</h3>
+          <span id="dueFilesCount"></span>
+        </div>
+        <div id="dueFiles"></div>
+      </section>
+
+      <section class="card side-card">
+        <div class="side-title">
+          <h3>تعهدات امروز</h3>
+          <span id="commitCount">۰ تسک</span>
+        </div>
+        <div id="commitments" class="commitment-list"></div>
+      </section>
+
+      <section class="card side-card">
+        <div class="side-title">
+          <h3>در حال انجام</h3>
+          <span id="elapsedName" class="elapsed-name">کاری در جریان نیست</span>
+        </div>
+        <div id="elapsedTime" class="elapsed-time">—</div>
+      </section>
+
+      <section class="card side-card">
+        <div class="side-title">
+          <h3>خلاصه روز</h3>
+          <span>زمان‌بندی</span>
+        </div>
+        <div id="daySummary" class="dsum"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<main id="page-projects" class="hidden">
+  <div class="page-head" id="projectsHead">
+    <div>
+      <h2>پروژه‌ها</h2>
+      <p>یادآوری: حداکثر ۵ پروژه فعال می‌توانی داشته باشی.</p>
+    </div>
+    <button class="btn primary" onclick="openProjectModal()">＋ پروژه جدید</button>
+  </div>
+
+  <div id="projectList" class="project-grid"></div>
+
+  <div id="projectBoard" class="hidden" style="margin-top:0">
+    <div class="page-head">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button type="button" class="iconbtn" style="width:42px;height:42px;background:var(--blue-light);color:var(--blue);flex:none" onclick="closeBoard()" title="بازگشت" aria-label="بازگشت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div>
+        <h2 id="boardTitle"></h2>
+        <p id="boardDesc">تسک‌ها و وضعیت پیشرفت پروژه</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:7px">
+        <button class="btn small" onclick="openTaskModal()">＋ تسک</button>
+        <button class="btn small" onclick="openProjectModal(currentProject)">ویرایش پروژه</button>
+        <button class="btn small" onclick="archiveProject(currentProject)">بایگانی پروژه</button>
+      </div>
+    </div>
+    <div class="kanban-wrap">
+      <div class="kanban" id="kanban"></div>
+    </div>
+  </div>
+</main>
+
+<main id="page-stats" class="hidden">
+  <div class="page-head">
+    <div>
+      <h2>محاسبه</h2>
+      <p>مرور عملکرد بر اساس زمان واقعی ثبت‌شده و بازه‌های برنامه‌ریزی‌شده.</p>
+    </div>
+  </div>
+  <h3 class="stats-sec">بررسی روز</h3>
+  <div id="dayReview" class="card" style="padding:16px;margin-bottom:40px"></div>
+  <h3 class="stats-sec" style="display:flex;align-items:center;gap:8px">هفته در یک نگاه<button type="button" class="info-btn" id="weekInfoBtn" onclick="toggleWeekInfo()" aria-label="توضیح این بخش" aria-expanded="false" aria-controls="weekInfo">i</button></h3>
+  <div id="weekInfo" class="week-info hidden">نوار بزرگ سمت چپ، کل ساعت‌های تقویم هفته است (۰۶:۰۰ تا ۲۳:۰۰ هر روز، مجموعاً ۱۱۹ ساعت) و به بخش‌های هر پروژه، زمان آزاد و شخصی و زمان برنامه‌ریزی‌نشده تقسیم می‌شود. ضخامت همهٔ جریان‌ها با یک مقیاس یکسان کشیده شده است، پس هر چه ساعتش بیشتر باشد ضخیم‌تر است؛ فقط برای دیده‌شدن بخش‌های کوچک، تفاوت‌ها کمی فشرده‌تر از نسبت واقعی‌اند. ساعت و درصد واقعی کنار هر بخش نوشته شده است.</div>
+  <div id="weekReport" style="margin-bottom:40px"></div>
+  <h3 class="stats-sec">نمای کلی</h3>
+  <div class="project-grid" id="statsCards"></div>
+  <h3 class="stats-sec gap">پروژه‌ها</h3>
+  <div class="project-grid" id="statsProjects"></div>
+</main>
+
+<main id="page-files" class="hidden">
+  <div id="filesList">
+    <div class="page-head">
+      <div>
+        <h2>پرونده‌ها</h2>
+        <p id="filesCount"></p>
+      </div>
+      <button class="btn primary" onclick="openFileModal()">＋ پرونده جدید</button>
+    </div>
+    <input class="f-search" id="fileQ" placeholder="جستجو در عنوان، هشتگ و خبرها…" oninput="renderFiles()">
+    <div class="f-cloud" id="fileCloud"></div>
+    <div class="f-cols" id="fileCards"></div>
+  </div>
+  <div id="fileDetail" class="hidden"></div>
+</main>
+
+<main id="page-archive" class="hidden">
+  <div class="page-head">
+    <div>
+      <h2>بایگانی پروژه‌ها</h2>
+      <p>پروژه‌های بایگانی‌شده همراه با سوابقشان محفوظ می‌مانند.</p>
+    </div>
+  </div>
+  <div id="archiveList" class="project-grid"></div>
+</main>
+
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-page="moraqebe" onclick="showPage('moraqebe')"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><span>مراقبه</span></button>
+  <button data-page="calendar" onclick="showPage('calendar')"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><span>مشارطه</span></button>
+  <button data-page="stats" onclick="showPage('stats')"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>محاسبه</span></button>
+  <button data-page="projects" onclick="showPage('projects')"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v9M12 7v5M16 7v7"/></svg></i><span>پروژه‌ها</span></button>
+  <button data-page="files" onclick="showPage('files')"><i><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></i><span>پرونده‌ها</span></button>
+  <button data-page="archive" onclick="showPage('archive')"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 002 2h10a2 2 0 002-2V9M10 13h4"/></svg></i><span>بایگانی</span></button>
+</nav>
+
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">فرم</h3>
+      <button class="iconbtn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const KEY='focus_app_v1';
+
+const statuses=[
+  ['inbox','ورودی / ایده‌ها','col-inbox'],
+  ['ready','آماده','col-ready'],
+  ['doing','در حال انجام','col-doing'],
+  ['done','تکمیل‌شده','col-done'],
+  ['waiting','منتظر / مسدود','col-waiting'],
+  ['later','بعداً','col-later']
+];
+
+const pad=n=>String(n).padStart(2,'0');
+
+let state=loadState();
+let selectedDate=new Date();
+let calView=(()=>{try{return +localStorage.getItem('focus_view')===2?2:1}catch(e){return 1}})();
+let currentProject=null;
+let editingTask=null;
+let editingBlock=null;
+let pendingConfirmAction=null;
+
+function uid(){
+  return Math.random().toString(36).slice(2,10);
+}
+
+function loadState(){
+  try{
+    let s=JSON.parse(localStorage.getItem(KEY));
+    if(s&&Array.isArray(s.projects))return {habits:[],hlogs:[],mlogs:[],pfiles:[],pnews:[],...s};
+  }catch(e){}
+  return {projects:[],blocks:[],logs:[],habits:[],hlogs:[],mlogs:[],pfiles:[],pnews:[]};
+}
+
+function save(){
+  cacheLocal();
+  renderAll();
+  queueSync();
+}
+
+function fa(n){
+  return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+function jDate(date){
+  let [jy,jm,jd]=gregorianToJalali(
+    date.getFullYear(),
+    date.getMonth()+1,
+    date.getDate()
+  );
+  return `${fa(jy)}/${fa(pad(jm))}/${fa(pad(jd))}`;
+}
+
+// تعطیلات رسمی بر اساس تقویم رسمی کشور (شورای فرهنگ عمومی)
+// HOL_FIXED: تعطیلات ثابت هر سال؛ HOL_YEAR: تعطیلات سال‌به‌سال (مناسبت‌های قمری و ...) که بر HOL_FIXED غلبه دارند
+const HOL_FIXED={'1-1':'عید نوروز','1-2':'عید نوروز','1-3':'عید نوروز','1-4':'عید نوروز','1-12':'روز جمهوری اسلامی ایران','1-13':'روز طبیعت','3-14':'رحلت امام خمینی (ره)','3-15':'قیام ۱۵ خرداد','11-22':'پیروزی انقلاب اسلامی ایران','12-29':'روز ملی شدن صنعت نفت ایران'};
+const HOL_YEAR={
+  1405:{
+    '1-1':'آغاز نوروز و عید سعید فطر','1-2':'عید نوروز و تعطیل به مناسبت عید فطر',
+    '3-6':'عید سعید قربان','3-14':'عید غدیر خم و رحلت امام خمینی (ره)',
+    '4-3':'تاسوعای حسینی','4-4':'عاشورای حسینی',
+    '5-13':'اربعین حسینی','5-21':'رحلت رسول اکرم (ص) و شهادت امام حسن مجتبی (ع)','5-22':'شهادت امام رضا (ع)','5-30':'شهادت امام حسن عسکری (ع)',
+    '6-8':'میلاد رسول اکرم (ص) و امام جعفر صادق (ع)',
+    '8-22':'شهادت حضرت زهرا (س)',
+    '10-2':'ولادت امام علی (ع) و روز پدر','10-16':'مبعث حضرت رسول اکرم (ص)',
+    '11-4':'ولادت حضرت قائم (عج) و نیمه شعبان',
+    '12-9':'شهادت حضرت علی (ع)','12-19':'عید سعید فطر','12-20':'تعطیل به مناسبت عید سعید فطر'
+  },
+  // ۱۴۰۶: فقط مواردی که از منابع تأیید شد؛ فهرست کامل هنوز اضافه نشده
+  1406:{
+    '3-4':'عید سعید غدیر خم','3-24':'تاسوعای حسینی','3-25':'عاشورای حسینی',
+    '5-2':'اربعین حسینی','5-12':'شهادت امام رضا (ع)',
+    '10-5':'مبعث حضرت رسول اکرم (ص)',
+    '11-28':'شهادت حضرت علی (ع)',
+    '12-8':'عید سعید فطر','12-9':'تعطیل به مناسبت عید سعید فطر'
+  }
+};
+// انتخاب‌گر تاریخ شمسی با تقویم ماهانه
+let calPick={y:1405,m:1};
+function openDatePicker(){
+  let [y,m]=gregorianToJalali(selectedDate.getFullYear(),selectedDate.getMonth()+1,selectedDate.getDate());
+  calPick={y,m};
+  modal('انتخاب تاریخ','<div id="dpBody"></div>');
+  drawPicker();
+}
+function dpShift(n){
+  let {y,m}=calPick;
+  m+=n;
+  while(m>12){m-=12;y++;}
+  while(m<1){m+=12;y--;}
+  calPick={y,m};
+  drawPicker();
+}
+function dpToday(){
+  let t=new Date();
+  let [y,m]=gregorianToJalali(t.getFullYear(),t.getMonth()+1,t.getDate());
+  calPick={y,m};
+  drawPicker();
+}
+function dpPick(gy,gm,gd){
+  selectedDate=new Date(gy,gm-1,gd);
+  closeModal();
+  renderCalendar();
+}
+function drawPicker(){
+  let {y,m}=calPick;
+  let ml=m<=6?31:m<=11?30:(()=>{
+    let g=jalaliToGregorian(y,12,30),b=gregorianToJalali(g[0],g[1],g[2]);
+    return b[1]===12&&b[2]===30?30:29;
+  })();
+  let g1=jalaliToGregorian(y,m,1);
+  let off=(new Date(g1[0],g1[1]-1,g1[2]).getDay()+1)%7;
+  let today=new Date();
+  let cells='';
+  for(let i=0;i<off;i++)cells+='<span></span>';
+  for(let d=1;d<=ml;d++){
+    let g=jalaliToGregorian(y,m,d);
+    let dt=new Date(g[0],g[1]-1,g[2]);
+    let cls='dp-day'+(dt.getDay()===5||holidayOf(dt)?' hol':'')+(sameDay(dt,selectedDate)?' sel':'')+(sameDay(dt,today)?' today':'');
+    cells+=`<button type="button" class="${cls}" title="${holidayOf(dt)||''}" onclick="dpPick(${g[0]},${g[1]},${g[2]})">${fa(d)}</button>`;
+  }
+  let heads=['ش','ی','د','س','چ','پ','ج'].map((x,i)=>`<small class="${i===6?'hol':''}">${x}</small>`).join('');
+  document.getElementById('dpBody').innerHTML=`
+    <div class="dp-head">
+      <button class="iconbtn" onclick="dpShift(-12)">«</button>
+      <button class="iconbtn" onclick="dpShift(-1)">›</button>
+      <b>${JM[m-1]} ${fa(y)}</b>
+      <button class="iconbtn" onclick="dpShift(1)">‹</button>
+      <button class="iconbtn" onclick="dpShift(12)">»</button>
+    </div>
+    <div class="dp-grid">${heads}${cells}</div>
+    <div class="modal-actions"><button class="btn" onclick="dpToday()">امروز</button></div>`;
+}
+
+function holidayOf(date){
+  let [y,m,d]=gregorianToJalali(date.getFullYear(),date.getMonth()+1,date.getDate());
+  let k=m+'-'+d;
+  return (HOL_YEAR[y]&&HOL_YEAR[y][k])||HOL_FIXED[k]||null;
+}
+
+const JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function jTitle(date){
+  let [y,m,d]=gregorianToJalali(date.getFullYear(),date.getMonth()+1,date.getDate());
+  return `${fa(d)} ${JM[m-1]} ${fa(y)}`;
+}
+
+function gregorianToJalali(gy,gm,gd){
+  let gdm=[0,31,59,90,120,151,181,212,243,273,304,334];
+  let gy2=gm>2?gy+1:gy;
+  let days=355666+365*gy+
+    Math.floor((gy2+3)/4)-
+    Math.floor((gy2+99)/100)+
+    Math.floor((gy2+399)/400)+
+    gd+gdm[gm-1];
+
+  let jy=-1595+33*Math.floor(days/12053);
+  days%=12053;
+  jy+=4*Math.floor(days/1461);
+  days%=1461;
+
+  if(days>365){
+    jy+=Math.floor((days-1)/365);
+    days=(days-1)%365;
+  }
+
+  let jm=days<186
+    ?1+Math.floor(days/31)
+    :7+Math.floor((days-186)/30);
+
+  let jd=1+(days<186?days%31:(days-186)%30);
+  return [jy,jm,jd];
+}
+
+function sameDay(a,b){
+  return a.getFullYear()===b.getFullYear()&&
+    a.getMonth()===b.getMonth()&&
+    a.getDate()===b.getDate();
+}
+
+function keyDate(d){
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+}
+
+function fromKey(k){
+  let [y,m,d]=k.split('-').map(Number);
+  return new Date(y,m-1,d);
+}
+
+function plusDays(d,n){
+  let x=new Date(d);
+  x.setDate(x.getDate()+n);
+  return x;
+}
+
+function dayName(d){
+  return ['یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'][d.getDay()];
+}
+
+function showToast(t){
+  let el=document.getElementById('toast');
+  el.textContent=t;
+  el.classList.remove('hidden');
+  clearTimeout(el._timer);
+  el._timer=setTimeout(()=>el.classList.add('hidden'),2400);
+}
+
+// ===== عادت‌ها =====
+const HCOL=['#ff5f6d','#ff9f1a','#ffd60a','#34c759','#3cc8f5','#5b5fe0','#b45af2','#ff6bb0'];
+const HON={'#ffd60a':'#2a2200','#3cc8f5':'#06222e','#34c759':'#06260f','#ff9f1a':'#2a1700'};
+const HEMO=['🏋️','☀️','📖','🚶','😴','💧','🧘','🥗','✍️','🧠','🎯','🚭'];
+const HSV={
+  main:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  emergency:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  none:'<path d="M6 6l12 12M18 6L6 18"/>'
+};
+const hsv=k=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${HSV[k]}</svg>`;
+let hPickC=HCOL[0],hPickE=HEMO[0],hEditing=null;
+
+function hLogMap(){
+  let L={};
+  state.hlogs.forEach(l=>L[l.hid+'|'+l.date]=l.status);
+  return L;
+}
+
+function hStreak(hid,L){
+  let d=new Date(),s=0;
+  let t=L[hid+'|'+keyDate(d)];
+  if(t==='none')return 0;
+  if(t!=='main'&&t!=='emergency')d=plusDays(d,-1);
+  for(let k=0;k<4000;k++){
+    let v=L[hid+'|'+keyDate(d)];
+    if(v!=='main'&&v!=='emergency')break;
+    s++;
+    d=plusDays(d,-1);
+  }
+  return s;
+}
+
+function setHabit(hid,status,date){
+  date=date||keyDate(new Date());
+  let id=hid+'_'+date;
+  let i=state.hlogs.findIndex(l=>l.id===id);
+  if(i>=0&&state.hlogs[i].status===status)state.hlogs.splice(i,1);
+  else if(i>=0)state.hlogs[i].status=status;
+  else state.hlogs.push({id,hid,date,status});
+  save();
+}
+
+function renderHabits(){
+  let L=hLogMap(),today=new Date(),tk=keyDate(today),TR=(today.getDay()+1)%7;
+  document.getElementById('habitCount').textContent=`${fa(state.habits.length)} از ۸ عادت · ۴۰ روز از شروع هر عادت · هر ردیف یک هفته`;
+  document.getElementById('habitGrid').innerHTML=state.habits.map(h=>{
+    let cells=['ش','ی','د','س','چ','پ','ج'].map(x=>`<u>${x}</u>`).join('');
+    let sd=new Date(h.created||Date.now());
+    sd=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate());
+    state.hlogs.forEach(l=>{if(l.hid===h.id){let x=fromKey(l.date);if(x<sd)sd=x}});
+    let off=(sd.getDay()+1)%7,W=Math.ceil((off+40)/7);
+    for(let w=0;w<W;w++)for(let r=0;r<7;r++){
+      let i=w*7+r-off;
+      if(i<0||i>=40){cells+='<i class="x"></i>';continue;}
+      let dk=keyDate(plusDays(sd,i)),v=L[h.id+'|'+dk];
+      if(dk>tk){cells+='<i class="f"></i>';continue;}
+      cells+=`<i class="${v==='main'?'m':v==='emergency'?'e':''}${dk===tk?' t':''}" onclick="openHabitDay('${h.id}','${dk}')"></i>`;
+    }
+    let t=L[h.id+'|'+tk];
+    let tot=state.hlogs.filter(l=>l.hid===h.id&&l.status!=='none').length;
+    let tip={main:'هدف اصلی: '+(h.main||'—'),emergency:'هدف اضطراری: '+(h.emergency||'—'),none:'امروز انجام نشد'};
+    return `<div class="hcard${t==='main'||t==='emergency'?' done':''}" style="--c:${h.color};--on:${HON[h.color]||'#fff'}">
+      <div class="hh" onclick="openHabitModal('${h.id}')">
+        <div class="hi">${esc(h.emoji)}</div>
+        <div class="hn"><b>${esc(h.name)}</b><div class="hs"><span class="ok">${fa(tot)} ✓</span><span class="fire">${fa(hStreak(h.id,L))} 🔥</span></div></div>
+      </div>
+      <div class="hm">${cells}</div>
+      <div class="hseg">${['main','emergency','none'].map(k=>`<button class="${k[0]}${t===k?' on':''}" title="${esc(tip[k])}" onclick="setHabit('${h.id}','${k}')">${hsv(k)}</button>`).join('')}</div>
+    </div>`;
+  }).join('')+(state.habits.length<8?`<button class="hadd" onclick="openHabitModal()"><span><b>＋</b>عادت جدید</span></button>`:'');
+}
+
+function openHabitDay(hid,date){
+  let h=state.habits.find(x=>x.id===hid);
+  if(!h)return;
+  let cur=hLogMap()[hid+'|'+date];
+  modal(h.name+' · '+jTitle(fromKey(date)),`
+    <div class="hday" style="--c:${h.color};--on:${HON[h.color]||'#fff'}">
+      <p>🎯 ${esc(h.main||'—')}</p>
+      <p>⚡ ${esc(h.emergency||'—')}</p>
+      <div class="hseg big">${[['main','هدف اصلی'],['emergency','اضطراری'],['none','نشد']].map(([k,t])=>`<button class="${k[0]}${cur===k?' on':''}" onclick="setHabit('${hid}','${k}','${date}');closeModal()">${hsv(k)}<span>${t}</span></button>`).join('')}</div>
+    </div>`);
+}
+
+function hMark(id,b){
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));
+}
+
+function openHabitModal(id){
+  let h=id?state.habits.find(x=>x.id===id):null;
+  if(!h&&state.habits.length>=8)return showToast('حداکثر ۸ عادت می‌توانی تعریف کنی');
+  hEditing=h?h.id:null;
+  hPickC=h?h.color:(HCOL.find(c=>!state.habits.some(x=>x.color===c))||HCOL[0]);
+  hPickE=h?h.emoji:HEMO[0];
+  modal(h?'ویرایش عادت':'عادت جدید',`
+    <div class="field"><label>آیکن</label><div class="hpick" id="hpE">${HEMO.map(e=>`<button type="button" class="${e===hPickE?'on':''}" onclick="hPickE='${e}';hMark('hpE',this)">${e}</button>`).join('')}</div></div>
+    <div class="field"><label>نام عادت</label><input id="hName" value="${esc(h?.name||'')}" placeholder="مثلاً ورزش"></div>
+    <div class="field"><label>رنگ</label><div class="hpick cl" id="hpC">${HCOL.map(c=>`<button type="button" class="${c===hPickC?'on':''}" style="background:${c}" onclick="hPickC='${c}';hMark('hpC',this)"></button>`).join('')}</div></div>
+    <div class="field"><label>🎯 هدف اصلی (روز عالی)</label><input id="hMain" value="${esc(h?.main||'')}" placeholder="مثلاً ۴۵ دقیقه تمرین"></div>
+    <div class="field"><label>⚡ هدف اضطراری (حداقل برای نشکستن زنجیره)</label><input id="hEmg" value="${esc(h?.emergency||'')}" placeholder="مثلاً ۵ دقیقه حرکت"></div>
+    <div class="modal-actions">
+      ${h?'<button class="btn danger" onclick="deleteHabit()">حذف</button>':''}
+      <button class="btn" onclick="closeModal()">بستن</button>
+      <button class="btn primary" onclick="saveHabit()">ذخیره</button>
+    </div>`);
+}
+
+function saveHabit(){
+  let name=document.getElementById('hName').value.trim();
+  if(!name)return showToast('نام عادت را وارد کن');
+  let o={name,emoji:hPickE,color:hPickC,main:document.getElementById('hMain').value.trim(),emergency:document.getElementById('hEmg').value.trim()};
+  if(hEditing){
+    let h=state.habits.find(x=>x.id===hEditing);
+    if(h)Object.assign(h,o);
+  }else{
+    if(state.habits.length>=8)return showToast('حداکثر ۸ عادت می‌توانی تعریف کنی');
+    state.habits.push({id:uid(),created:new Date().toISOString(),...o});
+  }
+  closeModal();
+  save();
+}
+
+function deleteHabit(){
+  let id=hEditing;
+  askConfirm('حذف عادت','با حذف عادت، تمام سوابق آن هم پاک می‌شود. ادامه می‌دهی؟',()=>{
+    state.habits=state.habits.filter(h=>h.id!==id);
+    state.hlogs=state.hlogs.filter(l=>l.hid!==id);
+    save();
+  });
+}
+
+function goHabits(){
+  showPage('calendar');
+  let h=document.querySelector('.habits-col');
+  if(h)h.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showPage(p){
+  document.querySelectorAll('main[id^="page-"]').forEach(x=>x.classList.add('hidden'));
+  document.getElementById('page-'+p).classList.remove('hidden');
+
+  document.querySelectorAll('[data-page]').forEach(x=>{
+    x.classList.toggle('active',x.dataset.page===p);
+  });
+
+  if(p==='moraqebe'){renderMoraqebe();mqScrollNow();}
+  if(p==='calendar'&&!window.calScrolled){
+    window.calScrolled=1;
+    let m=new Date();
+    let sc=document.querySelector('#page-calendar .calendar-scroll');
+    let y=Math.max(0,(m.getHours()*60+m.getMinutes()-360)*.8-120);
+    if(sc.scrollHeight>sc.clientHeight+1)sc.scrollTop=y;
+    else window.scrollTo({top:sc.getBoundingClientRect().top+window.scrollY+y-90});
+  }
+  if(p==='projects')renderProjects();
+  if(p==='stats')renderStats();
+  if(p==='archive')renderArchive();
+  if(p==='files'){renderFiles();window.scrollTo(0,0);}
+  curPage=p;
+  let fb=document.getElementById('fabBtn'),fl=FAB[p]||FAB.projects;
+  if(fb){fb.title=fl[0];fb.setAttribute('aria-label',fl[0]);}
+}
+
+// دکمه‌ی شناور ＋: کارش به صفحه‌ی فعلی بستگی دارد
+let curPage='moraqebe';
+const FAB={
+  moraqebe:['شروع کار جدید',()=>openMqModal()],
+  calendar:['افزودن بازه',()=>openBlockModal()],
+  files:['پرونده جدید',()=>openFileModal()],
+  projects:['تسک جدید',()=>openTaskModal()],
+  stats:['تسک جدید',()=>openTaskModal()],
+  archive:['تسک جدید',()=>openTaskModal()]
+};
+function fabAction(){(FAB[curPage]||FAB.projects)[1]()}
+
+function closeModal(){
+  document.getElementById('modalBack').classList.remove('show');
+  pendingConfirmAction=null;
+}
+
+function modal(title,body){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalBack').classList.add('show');
+}
+
+function askConfirm(title,message,onConfirm){
+  pendingConfirmAction=onConfirm;
+  modal(title,`
+    <p style="margin:0 0 18px;color:#4e586e;line-height:1.8">${esc(message)}</p>
+    <div class="modal-actions">
+      <button class="btn danger" onclick="runConfirmed()">تایید و ادامه</button>
+      <button class="btn" onclick="closeModal()">انصراف</button>
+    </div>
+  `);
+}
+
+function runConfirmed(){
+  let fn=pendingConfirmAction;
+  closeModal();
+  if(typeof fn==='function')fn();
+}
+
+function activeProjects(){
+  return state.projects.filter(p=>!p.archived);
+}
+
+function taskById(id){
+  for(let p of state.projects){
+    let t=p.tasks.find(x=>x.id===id);
+    if(t)return {task:t,project:p};
+  }
+  return null;
+}
+
+function fmtTime(min){
+  min=Math.round(min);
+  let h=Math.floor(min/60);
+  let m=Math.round(min%60);
+  return h&&!m?`${fa(h)} ساعت`:h?`${fa(h)} ساعت و ${fa(m)} دقیقه`:`${fa(m)} دقیقه`;
+}
+
+function mlogMin(e){
+  let s=toMin(e.start),n=new Date();
+  let en=e.end?toMin(e.end):(e.date===keyDate(n)?n.getHours()*60+n.getMinutes():s);
+  return Math.max(0,en-s);
+}
+
+function totalTaskTime(id){
+  return state.mlogs
+    .filter(l=>l.taskId===id)
+    .reduce((s,l)=>s+mlogMin(l),0);
+}
+
+function workLogs(){return state.mlogs.filter(l=>l.taskId&&l.end)}
+
+function migrateLogs(){
+  if(state.logsMigrated||!Array.isArray(state.logs))return;
+  state.logsMigrated=true;
+  let have=new Set(state.mlogs.map(e=>e.id)),n=0;
+  state.logs.forEach(l=>{
+    let id='L'+l.id;
+    if(have.has(id))return;
+    let dur=Math.round(l.seconds!=null?l.seconds/60:(l.duration||0));
+    let st=l.start||'00:00';
+    let em=Math.min(1439,toMin(st)+dur);
+    let en=l.end||pad(Math.floor(em/60))+':'+pad(em%60);
+    let f=l.taskId?taskById(l.taskId):null;
+    state.mlogs.push({id,date:l.date,start:st,end:en,title:f?f.task.title:'کار قبلی',taskId:f?l.taskId:null,from:'logs'});
+    n++;
+  });
+  setTimeout(()=>{
+    if(n){save();showToast(fa(n)+' سابقه‌ی قدیمی به مراقبه منتقل شد')}
+    else cacheLocal();
+  },300);
+}
+
+// مرتب‌سازی صحیح لاگ‌ها بر اساس زمان واقعی ثبت (created یا ترکیب تاریخ و ساعت)
+function sortedTaskLogs(taskId){
+  return state.mlogs
+    .filter(l=>l.taskId===taskId)
+    .sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+}
+
+function renderAll(){
+  migrateLogs();
+  renderCalendar();
+  renderMoraqebe();
+
+  if(!document.getElementById('page-projects').classList.contains('hidden'))renderProjects();
+  if(!document.getElementById('page-stats').classList.contains('hidden'))renderStats();
+  if(!document.getElementById('page-archive').classList.contains('hidden'))renderArchive();
+  if(!document.getElementById('page-files').classList.contains('hidden'))renderFiles();
+  renderDueFiles();
+  renderHabits();
+}
+
+function renderCalendar(){
+  const d=selectedDate;
+
+  document.getElementById('selectedDateTitle').textContent=jTitle(d);
+  document.getElementById('dateSubtitle').innerHTML=`${dayName(d)} · ${jDate(d)}${holidayOf(d)?` · <span style="color:#d6455d;font-weight:700">تعطیل: ${holidayOf(d)}</span>`:''}`;
+
+  let strip=document.getElementById('weekStrip');
+  let start=plusDays(d,-((d.getDay()+1)%7));
+  strip.innerHTML='';
+
+  for(let i=0;i<7;i++){
+    let x=plusDays(start,i);
+    let el=document.createElement('div');
+    el.className='day-chip'+(sameDay(x,d)?' selected':'')+(holidayOf(x)||x.getDay()===5?' hol':'');
+    if(holidayOf(x))el.title=holidayOf(x);
+    el.innerHTML=`
+      <small>${dayName(x)}</small>
+      <b>${fa(gregorianToJalali(x.getFullYear(),x.getMonth()+1,x.getDate())[2])}</b>
+    `;
+    el.onclick=()=>{
+      selectedDate=x;
+      renderCalendar();
+    };
+    strip.appendChild(el);
+  }
+
+  let labels=document.getElementById('timeLabels');
+  let area=document.getElementById('dayArea');
+  let heads=document.getElementById('dayHeads');
+  labels.innerHTML='';
+  area.innerHTML='';
+
+  for(let h=6;h<=23;h++){
+    let l=document.createElement('div');
+    l.className='time-label';
+    l.textContent=fa(pad(h)+':۰۰');
+    labels.appendChild(l);
+  }
+
+  let multi=calView===2;
+  let days=multi?[d,plusDays(d,1)]:[d];
+  let now=new Date();
+  area.classList.toggle('three-cols',multi);
+  heads.classList.toggle('hidden',!multi);
+  document.getElementById('vDay').classList.toggle('on',!multi);
+  document.getElementById('vThree').classList.toggle('on',multi);
+
+  if(multi){
+    const short=x=>jTitle(x).split(' ').slice(0,2).join(' ');
+    document.getElementById('selectedDateTitle').textContent=`${short(d)} تا ${jTitle(days[1])}`;
+    heads.querySelector('.hc').innerHTML=days
+      .map(x=>`<div class="${sameDay(x,now)?'today':''} ${holidayOf(x)||x.getDay()===5?'hol':''}" title="${holidayOf(x)||''}">${dayName(x)} ${short(x)}</div>`)
+      .join('');
+  }
+
+  days.forEach(x=>{
+    let col=area;
+
+    if(multi){
+      col=document.createElement('div');
+      col.className='day-col';
+      area.appendChild(col);
+    }
+
+    for(let h=6;h<23;h++){
+      let r=document.createElement('div');
+      r.className='hour-row';
+      col.appendChild(r);
+    }
+
+    // کلیک یا لمس فضای خالی تقویم: افزودن بازه از همان ساعت
+    col.style.cursor='pointer';
+    col.onclick=e=>{
+      if(e.target!==col&&!e.target.classList.contains('hour-row'))return;
+      let y=e.clientY-col.getBoundingClientRect().top;
+      let s=Math.max(360,Math.min(1320,Math.floor((360+y/.8)/15)*15));
+      let next=state.blocks
+        .filter(b=>b.date===keyDate(x)&&toMin(b.start)>s)
+        .map(b=>toMin(b.start));
+      let en=Math.min(s+60,1380,...next);
+      const fm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+      openBlockModal(null,{date:keyDate(x),start:fm(s),end:fm(en)});
+    };
+
+    state.blocks
+      .filter(b=>b.date===keyDate(x))
+      .sort((a,b)=>a.start.localeCompare(b.start))
+      .forEach(b=>{
+        let top=(toMin(b.start)-360)*.8;
+        let height=(toMin(b.end)-toMin(b.start))*.8;
+
+        let el=document.createElement('div');
+        let bh=Math.max(14,height-2);
+        el.className='block '+(b.type==='free'?'free':'project')+(bh<22?' xs xxs':bh<34?' xs':bh<52?' sm':'');
+        el.style.top=top+'px';
+        el.style.height=bh+'px';
+
+        if(b.type!=='free'){
+          let pr=taskById(b.taskId)?.project;
+          if(pr){
+            let c=pcol(pr);
+            el.style.setProperty('--pf',c.fill);
+            el.style.setProperty('--pb',c.border);
+            el.style.setProperty('--pi',c.ink);
+          }
+        }
+
+        let title=b.type==='free'
+          ?b.title
+          :(taskById(b.taskId)?.task.title||'تسک حذف‌شده');
+
+        el.innerHTML=`
+          <strong>${esc(title)}</strong>
+          <small>${fa(b.start)} تا ${fa(b.end)}</small>
+        `;
+
+        el.title=title+' · '+b.start+' تا '+b.end;
+        el.onclick=()=>openBlockModal(b.id);
+        col.appendChild(el);
+      });
+
+    if(sameDay(now,x)){
+      let mins=now.getHours()*60+now.getMinutes();
+
+      if(mins>=360&&mins<=1380){
+        let line=document.createElement('div');
+        line.className='now-line';
+        line.style.top=((mins-360)*.8)+'px';
+        col.appendChild(line);
+      }
+    }
+  });
+
+  let dayBlocks=state.blocks
+    .filter(b=>b.date===keyDate(new Date()))
+    .sort((a,b)=>a.start.localeCompare(b.start));
+
+  let commitments=[];
+
+  dayBlocks
+    .filter(b=>b.type==='project')
+    .forEach(b=>{
+      let t=taskById(b.taskId)?.task;
+      if(t&&!commitments.some(x=>x.id===t.id))commitments.push(t);
+    });
+
+  let c=document.getElementById('commitments');
+  document.getElementById('commitCount').textContent=fa(commitments.length)+' تسک';
+  c.innerHTML=commitments.length?'':'<div class="empty">هنوز تسکی برای امروز برنامه‌ریزی نشده است.</div>';
+
+  commitments.forEach(t=>{
+    let pr=taskById(t.id)?.project;
+    let el=document.createElement('div');
+    el.className='commit-item';
+    el.innerHTML=`
+      <span class="dot" style="background:${pcol(pr).ink}"></span>
+      <div>
+        <b>${esc(t.title)}</b>
+        <small>${esc(pr?.name||'')} · ${fmtTime(totalTaskTime(t.id))} ثبت‌شده</small>
+      </div>
+    `;
+
+    el.onclick=()=>{
+      currentProject=pr?.id;
+      showPage('projects');
+      renderProjects();
+      openTaskModal(t.id);
+    };
+
+    c.appendChild(el);
+  });
+
+  let proj=dayBlocks
+    .filter(b=>b.type==='project')
+    .reduce((s,b)=>s+toMin(b.end)-toMin(b.start),0);
+
+  document.getElementById('daySummary').innerHTML=renderDaySummary(new Date());
+}
+
+function hourDist(fromK,toK){
+  let h=Array(24).fill(0),days=new Set(),tot=0;
+  workLogs().filter(l=>l.date>=fromK&&l.date<toK).forEach(l=>{
+    let s=toMin(l.start),e=toMin(l.end);
+    if(e<=s)return;
+    for(let m=s;m<e;){
+      let hr=Math.floor(m/60),nx=Math.min(e,(hr+1)*60);
+      h[hr]+=nx-m;
+      m=nx;
+    }
+    days.add(l.date);
+    tot+=e-s;
+  });
+  return {h,days:days.size,tot};
+}
+
+function smartSuggest(d,dk,isToday){
+  let out='';
+  let hd=hourDist(keyDate(plusDays(d,-28)),dk);
+
+  if(hd.days<3||hd.tot<120){
+    out+='<p class="ds-note">برای پیشنهاد ساعت‌های مفید، حداقل سه روز کار را در مراقبه ثبت کن.</p>';
+  }else{
+    let wins=[];
+    for(let a=6;a<=21;a++)wins.push({a,v:hd.h[a]+hd.h[a+1]});
+    wins.sort((x,y)=>y.v-x.v);
+    let w1=wins[0],w2=wins.find(w=>Math.abs(w.a-w1.a)>=2&&w.v>0);
+    out+='<p class="ds-note" style="margin-bottom:6px">بهترین ساعت‌های کاری تو (۴ هفته‌ی اخیر):</p>'+[w1,w2].filter(Boolean).map(w=>{
+      let busy=state.blocks.some(b=>b.date===dk&&toMin(b.start)<(w.a+2)*60&&toMin(b.end)>w.a*60);
+      let st=pad(w.a)+':00',en=pad(w.a+2)+':00';
+      return `<div class="ds-win"><b>${fa(st)} تا ${fa(en)}</b><span class="ds-note">${fa(Math.round(w.v/hd.tot*100))}٪ تمرکز</span>${busy?'<span class="ds-note" style="margin-inline-start:auto">برنامه داری</span>':`<button class="ds-btn" onclick="openBlockModal(null,{date:'${dk}',start:'${st}',end:'${en}'})">بازه بگذار</button>`}</div>`;
+    }).join('');
+  }
+
+  let base=fromKey(dk),r14=keyDate(plusDays(d,-14)),r5=keyDate(plusDays(d,-5));
+  let recent={},last5={},ever={};
+  workLogs().forEach(l=>{
+    let f=taskById(l.taskId);
+    if(!f)return;
+    let pid=f.project.id;
+    ever[pid]=1;
+    if(l.date>=r14)recent[pid]=(recent[pid]||0)+mlogMin(l);
+    if(l.date>=r5)last5[pid]=1;
+  });
+  let maxR=Math.max(1,...Object.values(recent));
+  let cand=[];
+
+  activeProjects().forEach(p=>p.tasks.forEach(t=>{
+    if(t.status!=='ready'&&t.status!=='doing')return;
+    if(!t.due||priKey(t.priority)==='nn')return;
+    let s=0,why=[],hot=false;
+    if(t.due){
+      let dd=Math.round((fromKey(t.due)-base)/864e5);
+      if(dd<0){s+=60;why.push('سررسید گذشته');hot=true;}
+      else if(dd===0){s+=50;why.push('سررسید امروز');hot=true;}
+      else if(dd<=3){s+=35;why.push('سررسید '+fa(dd)+' روز دیگر');}
+      else if(dd<=7){s+=20;why.push('سررسید این هفته');}
+    }
+    let pk=priKey(t.priority);
+    if(pk==='iu'){s+=25;why.push('مهم و فوری');}
+    else if(pk==='in'){s+=15;why.push('مهم');}
+    if(t.status==='doing'){s+=15;why.push('در حال انجام');}else s+=5;
+    let lg=totalTaskTime(t.id);
+    if(t.estimate>0&&lg>=t.estimate*.8&&lg<t.estimate*1.5){s+=10;why.push('نزدیک به پایان');}
+    if(ever[p.id]&&!last5[p.id]){s+=8;why.push('چند روز است رهایش کرده‌ای');}
+    else s+=6*(recent[p.id]||0)/maxR;
+    cand.push({t,p,s,why:why.slice(0,2),hot});
+  }));
+
+  cand.sort((a,b)=>b.s-a.s);
+  if(!cand.length)return out+'<p class="ds-note" style="margin-top:8px">تسکی با سررسید (غیر از «غیر مهم و غیر فوری») برای پیشنهاد نیست.</p>';
+
+  let sum={};
+  cand.slice(0,5).forEach(c=>{(sum[c.p.id]=sum[c.p.id]||{p:c.p,s:0}).s+=c.s;});
+  let P=Object.values(sum).sort((a,b)=>b.s-a.s)[0].p;
+
+  return out+`<p class="ds-note" style="margin:10px 0 4px">${isToday?'امروز':'در این روز'} روی <b style="color:var(--ink)"><span class="cdot" style="background:${pcol(P).border};margin:0 0 0 5px"></span>${esc(P.name)}</b> تمرکز کن؛ تسک‌های پیشنهادی:</p>`
+    +cand.slice(0,3).map((c,i)=>`<div class="ds-task"><div>${fa(i+1)}. ${esc(c.t.title)}</div><div class="ds-why">${c.why.map(w=>`<span class="${c.hot?'hot':''}">${w}</span>`).join('')}</div></div>`).join('');
+}
+
+function renderDaySummary(d){
+  let dk=keyDate(d),tk=keyDate(new Date());
+  let isToday=dk===tk,isFuture=dk>tk;
+
+  let by={};
+  const add=(id,m)=>{
+    let f=taskById(id);
+    if(!f||m<=0)return;
+    (by[f.project.id]=by[f.project.id]||{p:f.project,m:0}).m+=m;
+  };
+  state.blocks.filter(b=>b.date===dk&&b.type!=='free').forEach(b=>add(b.taskId,toMin(b.end)-toMin(b.start)));
+  let fr=Object.values(by).sort((a,b)=>b.m-a.m),ft=fr.reduce((s,r)=>s+r.m,0);
+  let focus=fr.length
+    ?`<div class="ds-bar">${fr.map(r=>{let c=pcol(r.p);return `<i style="width:${r.m/ft*100}%;--bf:${c.fill};--be:${c.border};--bi:${c.ink}" title="${esc(r.p.name)}"></i>`;}).join('')}</div>`
+      +fr.slice(0,4).map(r=>`<div class="ds-row"><span class="cdot" style="background:${pcol(r.p).border}"></span><span>${esc(r.p.name)}</span><em>${fmtTime(r.m)}</em></div>`).join('')
+    :'<p class="ds-note">برای این روز هنوز بازه‌ای برنامه‌ریزی نشده است.</p>';
+
+  let hs=state.habits,L=hLogMap();
+  let left=hs.filter(h=>{let v=L[h.id+'|'+dk];return v!=='main'&&v!=='emergency';});
+  let step=!hs.length
+    ?'<p class="ds-note">هنوز عادتی تعریف نکرده‌ای.</p>'
+    :!left.length
+      ?'<p class="ds-note">همه‌ی عادت‌های این روز انجام شده ✓</p>'
+      :`<p class="ds-note"><b style="color:var(--ink)">${fa(left.length)}</b> از ${fa(hs.length)} عادت ${isFuture?'برای این روز':isToday?'هنوز مانده':'انجام نشده'}</p><div class="ds-chips">${left.map(h=>`<button class="ds-chip" style="--c:${h.color}" title="${esc(h.name)}" onclick="goHabits()">${esc(h.emoji)}</button>`).join('')}</div>`;
+
+  let sug=dk<tk
+    ?'<p class="ds-note">پیشنهاد فقط برای امروز و روزهای آینده نمایش داده می‌شود.</p>'
+    :smartSuggest(d,dk,isToday);
+
+  return `
+    <div class="ds-sec"><div class="ds-h">تمرکز روز<small>برنامه‌ریزی‌شده</small></div>${focus}</div>
+    <div class="ds-sec"><div class="ds-h">یک قدم<small>عادت‌ها</small></div>${step}</div>
+    <div class="ds-sec"><div class="ds-h">پیشنهاد هوشمند<small>بر اساس سابقه‌ات</small></div>${sug}</div>`;
+}
+
+function toMin(t){
+  let [h,m]=t.split(':').map(Number);
+  return h*60+m;
+}
+
+function shiftDate(n){
+  selectedDate=plusDays(selectedDate,n*(calView===2?2:1));
+  renderCalendar();
+}
+
+function setView(n){
+  calView=n;
+  try{localStorage.setItem('focus_view',n)}catch(e){}
+  renderCalendar();
+}
+
+function goToday(){
+  selectedDate=new Date();
+  renderCalendar();
+}
+
+function esc(s=''){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+const PRI={iu:'مهم و فوری',in:'مهم و غیر فوری',nu:'غیر مهم و فوری',nn:'غیر مهم و غیر فوری'};
+const priKey=v=>PRI[v]?v:(v==='high'?'iu':v==='low'?'nn':'in');
+const priRank=t=>Object.keys(PRI).indexOf(priKey(t.priority));
+const byPri=(a,b)=>priRank(a)-priRank(b);
+const TRI='<svg width="11" height="11" viewBox="0 0 24 24" style="vertical-align:-1px;margin-left:4px" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="#fde0e0" stroke="#d6455d" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="#d6455d" stroke-width="2" stroke-linecap="round"/></svg>';
+const priLabel=v=>{let k=priKey(v);return (k==='iu'?TRI:'')+PRI[k]};
+const PALETTE={
+  blue:{n:'آبی',fill:'#dbe6ff',border:'#bccdf7',ink:'#3d5aa8'},
+  red:{n:'قرمز',fill:'#fde0e0',border:'#f5bcbc',ink:'#a84444'},
+  orange:{n:'نارنجی',fill:'#ffe8d1',border:'#f7cfa6',ink:'#a8651f'},
+  yellow:{n:'زرد',fill:'#fff3c4',border:'#f0e090',ink:'#8a7414'},
+  green:{n:'سبز',fill:'#dcf3e0',border:'#b6e0bf',ink:'#2f7a46'},
+  teal:{n:'سبزآبی',fill:'#d4f2f0',border:'#a8dcd8',ink:'#23726c'},
+  purple:{n:'بنفش',fill:'#e8def9',border:'#cfbdf0',ink:'#6b4aa8'},
+  pink:{n:'صورتی',fill:'#fde1ef',border:'#f5bad7',ink:'#a8447a'}
+};
+const ckey=p=>p&&PALETTE[p.color]?p.color:'blue';
+const pcol=p=>PALETTE[ckey(p)];
+let editingProject=null,pickedColor='blue';
+function swatchesHTML(){
+  return Object.entries(PALETTE).map(([k,c])=>`<button type="button" class="sw${k===pickedColor?' on':''}" data-k="${k}" title="${c.n}" style="background:${c.fill};border-color:${c.ink}" onclick="pickColor('${k}')"></button>`).join('');
+}
+function pickColor(k){
+  pickedColor=k;
+  document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x.dataset.k===k));
+}
+
+function openProjectModal(id=null){
+  let p=id?state.projects.find(x=>x.id===id):null;
+  editingProject=p?p.id:null;
+  pickedColor=p?ckey(p):(Object.keys(PALETTE).find(k=>!activeProjects().some(x=>ckey(x)===k))||'blue');
+  modal(p?'ویرایش پروژه':'ساخت پروژه',`
+    <div class="field">
+      <label>نام پروژه</label>
+      <input id="pName" value="${esc(p?.name||'')}" placeholder="مثلاً توسعه مهرآستان">
+    </div>
+    <div class="field">
+      <label>توضیح کوتاه (اختیاری)</label>
+      <textarea id="pDesc">${esc(p?.desc||'')}</textarea>
+    </div>
+    <div class="field">
+      <label>رنگ پروژه</label>
+      <div class="swatches">${swatchesHTML()}</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="createProject()">${p?'ذخیره':'ایجاد پروژه'}</button>
+      <button class="btn" onclick="closeModal()">انصراف</button>
+    </div>
+  `);
+}
+
+function createProject(){
+  let name=document.getElementById('pName').value.trim();
+
+  if(!name)return showToast('نام پروژه را وارد کن');
+  if(editingProject){
+    let p=state.projects.find(x=>x.id===editingProject);
+    if(p){p.name=name;p.desc=document.getElementById('pDesc').value;p.color=pickedColor;}
+    closeModal();
+    save();
+    return showToast('پروژه ذخیره شد');
+  }
+  if(activeProjects().length>=5)return showToast('حداکثر پنج پروژه فعال مجاز است');
+
+  state.projects.push({
+    id:uid(),
+    name,
+    color:pickedColor,
+    desc:document.getElementById('pDesc').value,
+    tasks:[],
+    archived:false,
+    created:new Date().toISOString()
+  });
+
+  closeModal();
+  save();
+  showToast('پروژه ساخته شد');
+}
+
+function renderProjects(){
+  let list=document.getElementById('projectList');
+  list.classList.toggle('hidden',!!currentProject);
+  document.getElementById('projectsHead').classList.toggle('hidden',!!currentProject);
+  document.getElementById('projectBoard').classList.toggle('hidden',!currentProject);
+
+  if(currentProject){
+    let p=state.projects.find(x=>x.id===currentProject);
+    if(!p){
+      currentProject=null;
+      return renderProjects();
+    }
+
+    document.getElementById('boardTitle').textContent=p.name;
+    document.getElementById('boardDesc').textContent=p.desc||'تسک‌ها و وضعیت پیشرفت پروژه';
+    renderKanban(p);
+    return;
+  }
+
+  list.innerHTML='';
+  let ps=activeProjects();
+
+  if(!ps.length){
+    list.innerHTML='<div class="empty card">هنوز پروژه‌ای نساخته‌ای. برای شروع یک پروژه جدید بساز.</div>';
+  }
+
+  ps.forEach(p=>{
+    let done=p.tasks.filter(t=>t.status==='done').length;
+    let el=document.createElement('div');
+    el.className='card project-card colored';
+    let pc=pcol(p);
+    el.style.background=pc.fill;
+    el.style.borderColor=pc.border;
+    el.style.color=pc.ink;
+
+    el.innerHTML=`
+      <h3><span class="cdot" style="background:${pcol(p).ink}"></span>${esc(p.name)}</h3>
+      <p>${esc(p.desc||'بدون توضیح')}</p>
+      <div class="project-meta">
+        <span>${fa(p.tasks.length)} تسک</span>
+        <span>${fa(done)} تکمیل‌شده</span>
+        <span>${fmtTime(p.tasks.reduce((s,t)=>s+totalTaskTime(t.id),0))}</span>
+      </div>
+    `;
+
+    el.onclick=()=>{
+      currentProject=p.id;
+      renderProjects();
+    };
+
+    list.appendChild(el);
+  });
+}
+
+function closeBoard(){
+  currentProject=null;
+  renderProjects();
+}
+
+function renderKanban(p){
+  let root=document.getElementById('kanban');
+  root.innerHTML='';
+
+  statuses.forEach(([key,label,cls])=>{
+    let col=document.createElement('div');
+    col.className='kanban-col '+cls;
+
+    let tasks=p.tasks.filter(t=>t.status===key).sort(byPri);
+    col.innerHTML=`<h3>${label}<span>${fa(tasks.length)}</span></h3>`;
+
+    tasks.forEach(t=>{
+      let el=document.createElement('div');
+      el.className='task-card';
+
+      let logs=sortedTaskLogs(t.id);
+
+      el.innerHTML=`
+        <b>${esc(t.title)}</b>
+        ${t.desc?`<p>${esc(t.desc)}</p>`:''}
+        <div class="task-foot">
+          <span>${priLabel(t.priority)}</span>
+          <span>${fmtTime(totalTaskTime(t.id))}</span>
+        </div>
+        <div class="task-log">
+          ${logs.length?`${fa(logs.length)} ثبت زمان · آخرین: ${fa(logs[0].date)} ${fa(logs[0].start)}`:'هنوز زمان ثبت نشده'}
+        </div>
+      `;
+
+      el.onclick=()=>openTaskModal(t.id);
+      col.appendChild(el);
+    });
+
+    let add=document.createElement('button');
+    add.className='btn small';
+    add.style.width='100%';
+    add.textContent='+ افزودن تسک';
+    add.onclick=()=>openTaskModal(null,key);
+
+    col.appendChild(add);
+    root.appendChild(col);
+  });
+}
+
+function openTaskModal(id=null,status='inbox'){
+  editingTask=id;
+
+  let found=id?taskById(id):null;
+  let t=found?.task;
+  let p=found?.project||state.projects.find(x=>x.id===currentProject)||activeProjects()[0];
+
+  if(!p)return showToast('ابتدا یک پروژه بساز');
+
+  let options=activeProjects().map(x=>`
+    <option value="${x.id}" ${p.id===x.id?'selected':''}>${esc(x.name)}</option>
+  `).join('');
+
+  modal(id?'ویرایش تسک':'تسک جدید',`
+    <div class="field">
+      <label>عنوان تسک</label>
+      <input id="tTitle" value="${esc(t?.title||'')}" placeholder="چه کاری باید انجام شود؟">
+    </div>
+
+    <div class="field">
+      <label>توضیحات</label>
+      <textarea id="tDesc">${esc(t?.desc||'')}</textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>پروژه</label>
+        <select id="tProject">${options}</select>
+      </div>
+
+      <div class="field">
+        <label>وضعیت</label>
+        <select id="tStatus">
+          ${statuses.map(s=>`
+            <option value="${s[0]}" ${(t?.status||status)===s[0]?'selected':''}>${s[1]}</option>
+          `).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>اولویت</label>
+        <select id="tPriority">
+          ${t?'':'<option value="" selected disabled>انتخاب اولویت</option>'}
+          ${Object.entries(PRI).map(([k,n])=>`<option value="${k}" ${t&&priKey(t.priority)===k?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>زمان تخمینی (دقیقه)</label>
+        <input id="tEstimate" type="number" min="0" value="${t?.estimate||''}" placeholder="اختیاری">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>موعد انجام (اختیاری)</label>
+      ${jdField('tDue',t?.due||'',true)}
+    </div>
+
+    <div id="taskLogs"></div>
+
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveTask()">ذخیره</button>
+      ${id?'<button class="btn danger" onclick="deleteTask()">حذف</button>':''}
+      <button class="btn" onclick="closeModal()">انصراف</button>
+    </div>
+  `);
+
+  if(t)renderTaskLogs(t.id);
+}
+
+function jKey(k){
+  let d=fromKey(k);
+  let j=gregorianToJalali(d.getFullYear(),d.getMonth()+1,d.getDate());
+  return fa(j[0]+'/'+pad(j[1])+'/'+pad(j[2]));
+}
+
+function logFormHTML(taskId,l){
+  let date=l?l.date:keyDate(new Date());
+  return `
+    <div style="background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0">
+      <div class="field">
+        <label>تاریخ</label>
+        ${jdField('lgDate',date)}
+      </div>
+      <div class="form-row">
+        <div class="field"><label>ساعت شروع</label><input type="time" id="lgStart" value="${l?l.start:''}"></div>
+        <div class="field"><label>ساعت پایان</label><input type="time" id="lgEnd" value="${l?l.end:''}"></div>
+      </div>
+      <div class="modal-actions" style="margin-top:10px">
+        <button type="button" class="btn primary small" onclick="saveLog('${taskId}','${l?l.id:''}')">ذخیره سابقه</button>
+        <button type="button" class="btn small" onclick="renderTaskLogs('${taskId}')">انصراف</button>
+      </div>
+    </div>`;
+}
+
+function renderTaskLogs(taskId,mode){
+  let box=document.getElementById('taskLogs');
+  if(!box)return;
+  let logs=sortedTaskLogs(taskId);
+
+  let rows=logs.map(l=>{
+    if(mode===l.id)return logFormHTML(taskId,l);
+    if(mode==='del:'+l.id)return `
+      <div class="log-row">
+        <span>این سابقه حذف شود؟</span>
+        <span>
+          <button type="button" class="btn small danger" onclick="deleteLog('${taskId}','${l.id}')">بله، حذف</button>
+          <button type="button" class="btn small" onclick="renderTaskLogs('${taskId}')">نه</button>
+        </span>
+      </div>`;
+    return `
+      <div class="log-row">
+        <span>${jKey(l.date)} · ${fa(l.start)} تا ${fa(l.end)}</span>
+        <span>
+          <b>${fmtTime(mlogMin(l))}</b>
+          <button type="button" class="btn small" onclick="renderTaskLogs('${taskId}','${l.id}')">ویرایش</button>
+          <button type="button" class="btn small danger" onclick="renderTaskLogs('${taskId}','del:${l.id}')">حذف</button>
+        </span>
+      </div>`;
+  }).join('');
+
+  box.innerHTML=`
+    <div class="log-list">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <b style="font-size:12px">سوابق زمان واقعی · مجموع ${fmtTime(totalTaskTime(taskId))}</b>
+        <button type="button" class="btn small" onclick="renderTaskLogs('${taskId}','new')">+ افزودن دستی</button>
+      </div>
+      ${mode==='new'?logFormHTML(taskId,null):''}
+      ${rows||(mode==='new'?'':'<div class="empty">هنوز سابقه ای ثبت نشده</div>')}
+    </div>
+  `;
+}
+
+function saveLog(taskId,logId){
+  let date=document.getElementById('lgDate').value;
+  let s=document.getElementById('lgStart').value;
+  let e=document.getElementById('lgEnd').value;
+  if(!date||!s||!e)return showToast('تاریخ، ساعت شروع و ساعت پایان را وارد کن');
+
+  let [sh,sm]=s.split(':').map(Number);
+  let [eh,em]=e.split(':').map(Number);
+  let min=(eh*60+em)-(sh*60+sm);
+  if(min<=0)return showToast('ساعت پایان باید بعد از ساعت شروع باشد');
+
+  let l=logId?state.mlogs.find(x=>x.id===logId):null;
+
+  if(l){
+    Object.assign(l,{date,start:s,end:e});
+  }else{
+    state.mlogs.push({id:uid(),taskId,date,start:s,end:e,title:taskById(taskId)?.task.title||'کار',manual:true});
+  }
+
+  save();
+  renderTaskLogs(taskId);
+  showToast(l?'سابقه ویرایش شد':'سابقه افزوده شد');
+}
+
+function deleteLog(taskId,logId){
+  state.mlogs=state.mlogs.filter(l=>l.id!==logId);
+  save();
+  renderTaskLogs(taskId);
+  showToast('سابقه حذف شد');
+}
+
+function saveTask(){
+  let title=document.getElementById('tTitle').value.trim();
+  if(!title)return showToast('عنوان تسک الزامی است');
+  let pri=document.getElementById('tPriority').value;
+  if(!pri)return showToast('انتخاب اولویت الزامی است');
+
+  let p=state.projects.find(x=>x.id===document.getElementById('tProject').value);
+  let old=editingTask?taskById(editingTask):null;
+
+  let t={
+    id:editingTask||uid(),
+    title,
+    desc:document.getElementById('tDesc').value,
+    status:document.getElementById('tStatus').value,
+    priority:pri,
+    estimate:Number(document.getElementById('tEstimate').value)||0,
+    due:document.getElementById('tDue').value,
+    created:old?.task.created||new Date().toISOString()
+  };
+
+  if(old&&old.project.id!==p.id){
+    old.project.tasks=old.project.tasks.filter(x=>x.id!==editingTask);
+  }
+
+  p.tasks=p.tasks.filter(x=>x.id!==t.id);
+  p.tasks.push(t);
+  currentProject=p.id;
+
+  closeModal();
+  save();
+  showToast('تسک ذخیره شد');
+}
+
+function deleteTask(){
+  let targetId=editingTask;
+  askConfirm('حذف تسک','تسک و بازه‌های مرتبط با آن حذف شوند؟',()=>{
+    let f=taskById(targetId);
+    if(f)f.project.tasks=f.project.tasks.filter(t=>t.id!==targetId);
+
+    state.blocks=state.blocks.filter(b=>b.taskId!==targetId);
+    state.mlogs.forEach(l=>{if(l.taskId===targetId)l.taskId=null});
+
+    save();
+    showToast('تسک حذف شد');
+  });
+}
+
+function openBlockModal(id=null,pre=null){
+  editingBlock=id;
+
+  let b=id?state.blocks.find(x=>x.id===id):null;
+
+  let projects=activeProjects();
+  let cur=b&&b.type!=='free'?taskById(b.taskId):null;
+  if(cur&&!projects.some(x=>x.id===cur.project.id))projects=[cur.project,...projects];
+  let selProj=cur?cur.project.id:(projects.some(x=>x.id===currentProject)?currentProject:projects[0]?.id);
+  let projectOptions=projects.map(x=>`<option value="${x.id}" ${x.id===selProj?'selected':''}>${esc(x.name)}</option>`).join('');
+  let taskOptions=blockTaskOptions(selProj,b?.taskId);
+
+  modal(b?'ویرایش بازه':'برنامه‌ریزی بازه زمانی',`
+    <div class="field">
+      <label>نوع بازه</label>
+      <select id="bType" onchange="toggleBlockFields()">
+        <option value="project" ${b?.type!=='free'?'selected':''}>کار روی تسک</option>
+        <option value="free" ${b?.type==='free'?'selected':''}>زمان آزاد / شخصی</option>
+      </select>
+    </div>
+
+    <div id="projectBlockFields">
+      <div class="field">
+        <label>پروژه</label>
+        <select id="bProject" onchange="fillBlockTasks()">${projectOptions}</select>
+      </div>
+      <div class="field">
+        <label>تسک (آماده یا در حال انجام)</label>
+        <select id="bTask" onchange="toggleNewTaskFields()">${taskOptions}</select>
+      </div>
+      <div id="bNewTask" class="hidden">
+        <div class="field">
+          <label>عنوان تسک جدید</label>
+          <input id="bNewTitle" placeholder="این تسک همین‌جا ساخته می‌شود">
+        </div>
+        <div class="field">
+          <label>اولویت</label>
+          <select id="bNewPri">
+            <option value="" selected disabled>انتخاب اولویت</option>
+            ${Object.entries(PRI).map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="freeBlockFields" class="hidden">
+      <div class="field">
+        <label>عنوان بازه</label>
+        <input id="bFreeTitle" value="${esc(b?.title||'استراحت / خانواده / ورزش')}">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>تاریخ</label>
+      ${jdField('bDate',b?.date||pre?.date||keyDate(selectedDate))}
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>شروع</label>
+        <input id="bStart" type="time" min="06:00" max="23:00" value="${b?.start||pre?.start||'09:00'}">
+      </div>
+
+      <div class="field">
+        <label>پایان</label>
+        <input id="bEnd" type="time" min="06:00" max="23:00" value="${b?.end||pre?.end||'10:00'}">
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveBlock()">ذخیره بازه</button>
+      ${id?'<button class="btn danger" onclick="deleteBlock()">حذف بازه</button>':''}
+      <button class="btn" onclick="closeModal()">انصراف</button>
+    </div>
+  `);
+
+  toggleBlockFields();
+  toggleNewTaskFields();
+}
+
+function jalaliToGregorian(jy,jm,jd){
+  jy+=1595;
+  let days=-355668+(365*jy)+(~~(jy/33))*8+~~(((jy%33)+3)/4)+jd+((jm<7)?(jm-1)*31:((jm-7)*30)+186);
+  let gy=400*~~(days/146097);
+  days%=146097;
+  if(days>36524){
+    gy+=100*~~(--days/36524);
+    days%=36524;
+    if(days>=365)days++;
+  }
+  gy+=4*~~(days/1461);
+  days%=1461;
+  if(days>365){
+    gy+=~~((days-1)/365);
+    days=(days-1)%365;
+  }
+  let gd=days+1;
+  let sal=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31];
+  let gm;
+  for(gm=0;gm<13;gm++){
+    if(gd<=sal[gm])break;
+    gd-=sal[gm];
+  }
+  return [gy,gm,gd];
+}
+
+// انتخاب‌گر تاریخ شمسی: مقدار میلادی (YYYY-MM-DD) در یک input مخفی با همان id نگه داشته می‌شود
+function jdField(id,val,opt){
+  let d=val?fromKey(val):null;
+  let [jy,jm,jd]=d?gregorianToJalali(d.getFullYear(),d.getMonth()+1,d.getDate()):[0,0,0];
+  let now=new Date();
+  let cy=gregorianToJalali(now.getFullYear(),now.getMonth()+1,now.getDate())[0];
+  let ys=[];
+  for(let y=Math.min(cy-1,jy||cy);y<=Math.max(cy+3,jy||cy);y++)ys.push(y);
+  const o=(v,t,s)=>`<option value="${v}" ${s?'selected':''}>${t}</option>`;
+  const on=`onchange="jdSync('${id}')"`;
+  return `<input type="hidden" id="${id}" value="${val||''}">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr 1.1fr;gap:8px">
+      <select id="${id}_d" ${on}>${opt?o('','روز',!jd):''}${[...Array(31)].map((_,i)=>o(i+1,fa(i+1),jd===i+1)).join('')}</select>
+      <select id="${id}_m" ${on}>${opt?o('','ماه',!jm):''}${JM.map((n,i)=>o(i+1,n,jm===i+1)).join('')}</select>
+      <select id="${id}_y" ${on}>${opt?o('','سال',!jy):''}${ys.map(y=>o(y,fa(y),jy===y)).join('')}</select>
+    </div>`;
+}
+
+function jdSync(id){
+  const g=k=>document.getElementById(id+'_'+k).value;
+  let y=+g('y'),m=+g('m'),d=+g('d');
+  let h=document.getElementById(id);
+  if(!y||!m||!d){h.value='';return;}
+  let ok=(yy,mm,dd)=>{
+    let [a,b,c]=jalaliToGregorian(yy,mm,dd);
+    let back=gregorianToJalali(a,b,c);
+    return back[1]===mm&&back[2]===dd;
+  };
+  while(d>28&&!ok(y,m,d))d--;
+  document.getElementById(id+'_d').value=d;
+  let [gy,gm,gd]=jalaliToGregorian(y,m,d);
+  h.value=`${gy}-${pad(gm)}-${pad(gd)}`;
+}
+
+function blockTaskOptions(pid,keepId){
+  let p=state.projects.find(x=>x.id===pid);
+  let ts=(p?p.tasks:[]).filter(t=>t.status==='ready'||t.status==='doing'||t.id===keepId).sort(byPri);
+  let sel=keepId||(ts[0]&&ts[0].id)||'__new';
+  return `<option value="__new" ${sel==='__new'?'selected':''}>＋ تعریف تسک جدید</option>`+
+    ts.map(t=>`<option value="${t.id}" ${t.id===sel?'selected':''}>${esc(t.title)}</option>`).join('');
+}
+
+function toggleNewTaskFields(){
+  let sl=document.getElementById('bTask'),bx=document.getElementById('bNewTask');
+  if(sl&&bx)bx.classList.toggle('hidden',sl.value!=='__new');
+}
+
+function fillBlockTasks(){
+  document.getElementById('bTask').innerHTML=blockTaskOptions(document.getElementById('bProject').value,null);
+  toggleNewTaskFields();
+}
+
+function toggleBlockFields(){
+  let free=document.getElementById('bType').value==='free';
+  document.getElementById('projectBlockFields').classList.toggle('hidden',free);
+  document.getElementById('freeBlockFields').classList.toggle('hidden',!free);
+}
+
+function saveBlock(){
+  let type=document.getElementById('bType').value;
+  let date=document.getElementById('bDate').value;
+  let start=document.getElementById('bStart').value;
+  let end=document.getElementById('bEnd').value;
+
+  if(!date||!start||!end||
+    toMin(start)<360||
+    toMin(end)>1380||
+    toMin(end)<=toMin(start)){
+    return showToast('زمان یا تاریخ بازه معتبر نیست (بین ۰۶:۰۰ تا ۲۳:۰۰)');
+  }
+
+  let taskId=type==='project'?document.getElementById('bTask').value:null;
+  let newTask=null,newTaskProject=null;
+
+  if(type==='project'&&taskId==='__new'){
+    let nt=document.getElementById('bNewTitle').value.trim();
+    let npri=document.getElementById('bNewPri').value;
+    newTaskProject=state.projects.find(x=>x.id===document.getElementById('bProject').value);
+    if(!newTaskProject)return showToast('ابتدا یک پروژه انتخاب کن');
+    if(!nt)return showToast('عنوان تسک جدید را بنویس');
+    if(!npri)return showToast('انتخاب اولویت الزامی است');
+    newTask={
+      id:uid(),
+      title:nt,
+      desc:'',
+      status:date>keyDate(new Date())?'ready':'doing',
+      priority:npri,
+      estimate:0,
+      due:'',
+      created:new Date().toISOString()
+    };
+    taskId=newTask.id;
+  }
+
+  if(type==='project'&&!taskId)return showToast('ابتدا یک تسک بساز');
+
+  let candidate={
+    id:editingBlock||uid(),
+    type,
+    date,
+    start,
+    end,
+    taskId,
+    title:type==='free'?(document.getElementById('bFreeTitle').value.trim()||'زمان آزاد'):''
+  };
+
+  let overlap=state.blocks.some(x=>
+    x.id!==editingBlock&&
+    x.date===date&&
+    toMin(start)<toMin(x.end)&&
+    toMin(end)>toMin(x.start)
+  );
+
+  if(overlap)return showToast('این بازه با یک بازه دیگر تداخل دارد');
+
+  if(editingBlock)state.blocks=state.blocks.filter(x=>x.id!==editingBlock);
+
+  if(newTask)newTaskProject.tasks.push(newTask);
+  state.blocks.push(candidate);
+  let sd=fromKey(date),diff=Math.round((sd-selectedDate)/864e5);
+  if(!(calView===2&&diff>=0&&diff<=1))selectedDate=sd;
+
+  closeModal();
+  save();
+  showToast('بازه ذخیره شد');
+}
+
+function deleteBlock(){
+  state.blocks=state.blocks.filter(x=>x.id!==editingBlock);
+  closeModal();
+  save();
+  showToast('بازه حذف شد');
+}
+
+let fileOpen=null,fileTag=null,pendingNews='';
+const FST={open:['باز','var(--blue)'],wait:['در انتظار','#D4883A'],doing:['در جریان','#1D9E75'],done:['بسته','#9aa3b5']};
+const FSTOP=['open','wait','doing','done'];
+const FSTOPW=new Set(['این','برای','است','بود','شده','کردم','کرد','شد','دیگه','بعد','قبل','هم','رو','که','را','از','با','تا','در','به','یک','دو','هر','امروز','دیروز','فردا','خیلی','هنوز','یه','اون','اینو','گرفتم','دادم','رفتم','گفتم','شدم','کنم','کردن']);
+
+function fNorm(s){
+  return String(s||'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F]/g,'').replace(/\u200c/g,' ')
+    .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).toLowerCase();
+}
+function fToks(s){
+  return fNorm(s).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>=3&&!FSTOPW.has(w)).map(w=>w.length>4?w.replace(/(ها|های|ای|ام|ات|اش)$/,''):w);
+}
+function fileNews(f){return state.pnews.filter(n=>n.fid===f.id).sort((a,b)=>b.ts-a.ts)}
+function fileLast(f){return state.pnews.reduce((m,n)=>n.fid===f.id&&n.ts>m?n.ts:m,f.created||0)}
+function relDay(ts){
+  let a=new Date(ts),n=new Date();
+  let d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+  if(d<=0)return 'امروز';
+  if(d===1)return 'دیروز';
+  if(d<7)return fa(d)+' روز پیش';
+  if(d<30)return fa(Math.floor(d/7))+' هفته پیش';
+  return fa(Math.floor(d/30))+' ماه پیش';
+}
+function fuLabel(k){return jTitle(fromKey(k)).split(' ').slice(0,2).join(' ')}
+function parseTags(str){
+  return [...new Set(String(str||'').split(/[\s,،#]+/).map(x=>x.trim()).filter(Boolean))];
+}
+
+function fileCard(f){
+  let ln=fileNews(f)[0],st=FST[f.status]||FST.open;
+  return `<div class="f-card${f.status==='done'?' f-done':''}" onclick="openFile('${f.id}')">
+    <div class="f-top"><b>${esc(f.title)}</b><span class="f-st"><i style="background:${st[1]}"></i>${st[0]}</span></div>
+    <div class="f-tags">${f.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+    <div class="f-last">${ln?`<span>${relDay(ln.ts)}</span>${esc(ln.text)}`:'<span>هنوز خبری ثبت نشده</span>'}</div>
+    ${f.fu?`<span class="f-fu">پیگیری: ${fuLabel(f.fu)}</span>`:''}
+  </div>`;
+}
+
+function openFile(id){fileOpen=id;showPage('files')}
+function fileBack(){fileOpen=null;renderFiles();window.scrollTo(0,0)}
+
+function renderFiles(){
+  if(!document.getElementById('fileCards'))return;
+  if(fileOpen&&!state.pfiles.some(f=>f.id===fileOpen))fileOpen=null;
+  document.getElementById('filesList').classList.toggle('hidden',!!fileOpen);
+  document.getElementById('fileDetail').classList.toggle('hidden',!fileOpen);
+  if(fileOpen)return renderFileDetail();
+  let q=fNorm(document.getElementById('fileQ').value).trim();
+  let cnt={};
+  state.pfiles.forEach(f=>f.tags.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  if(fileTag&&!cnt[fileTag])fileTag=null;
+  let items=state.pfiles.filter(f=>(!fileTag||f.tags.includes(fileTag))&&(!q||fNorm(f.title+' '+f.tags.join(' ')+' '+state.pnews.filter(n=>n.fid===f.id).map(n=>n.text).join(' ')).includes(q)));
+  items.sort((a,b)=>fileLast(b)-fileLast(a));
+  const HU=[210,160,30,280,340,190,50],OFF=[-6,8,-2,10,-8,4];
+  document.getElementById('fileCloud').innerHTML=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a.localeCompare(b)).map((t,k)=>{
+    let d=Math.min(140,58+cnt[t]*18);
+    return `<button class="f-bb ${fileTag===t?'on':''}" style="--h:${HU[k%7]};width:${d}px;height:${d}px;transform:translateY(${OFF[k%6]}px)" data-t="${esc(t)}" onclick="fileTag=fileTag===this.dataset.t?null:this.dataset.t;renderFiles()"><b>#${esc(t)}</b><small>${fa(cnt[t])} پرونده</small></button>`;
+  }).join('');
+  document.getElementById('filesCount').textContent=fa(items.length)+' پرونده'+(fileTag?' · #'+fileTag:'');
+  document.getElementById('fileCards').innerHTML=items.length?items.map(fileCard).join(''):
+    `<p style="color:var(--muted)">${state.pfiles.length?'پرونده‌ای پیدا نشد.':'هنوز پرونده‌ای نداری. با «＋ پرونده جدید» شروع کن یا از بخش «چه خبر» در مراقبه.'}</p>`;
+}
+
+function renderFileDetail(){
+  let f=state.pfiles.find(x=>x.id===fileOpen),st=FST[f.status]||FST.open;
+  document.getElementById('fileDetail').innerHTML=`
+    <button class="btn" style="margin-bottom:12px" onclick="fileBack()">‹ همه‌ی پرونده‌ها</button>
+    <div class="f-dt">
+      <div class="f-top"><h3>${esc(f.title)}</h3><span class="f-st"><i style="background:${st[1]}"></i>${st[0]}</span></div>
+      <div class="f-tags" style="font-size:12px">${f.tags.map(t=>`<span>#${esc(t)}</span>`).join('')}</div>
+      ${f.fu?`<span class="f-fu" style="margin:0 0 10px">پیگیری بعدی: ${fuLabel(f.fu)}</span>`:''}
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <input id="fileNewsIn" class="f-search" style="margin:0" placeholder="چه خبر؟ آخرین اتفاق این پرونده را بنویس…" onkeydown="if(event.key==='Enter')addFileNews()">
+        <button class="btn primary" onclick="addFileNews()">ثبت</button>
+      </div>
+      <button class="btn" style="margin-top:12px" onclick="openFileModal('${f.id}')">ویرایش پرونده</button>
+    </div>
+    <h3 style="font-size:13px;color:var(--muted);margin:16px 4px 8px">آخرین چه‌خبرها</h3>
+    <div class="f-dt"><div class="f-tl">${fileNews(f).map(n=>{let a=new Date(n.ts);return `<div><span>${relDay(n.ts)} · ${fa(pad(a.getHours())+':'+pad(a.getMinutes()))} <a href="#" onclick="delFileNews('${n.id}');return false" style="color:var(--muted);margin-right:8px">حذف</a></span><p>${esc(n.text)}</p></div>`}).join('')||'<p style="color:var(--muted)">هنوز خبری ثبت نشده.</p>'}</div></div>`;
+}
+
+function addFileNews(){
+  let el=document.getElementById('fileNewsIn'),t=el.value.trim();
+  if(!t)return showToast('متن خبر را بنویس');
+  state.pnews.push({id:uid(),fid:fileOpen,text:t,ts:Date.now()});
+  save();
+}
+function delFileNews(id){
+  askConfirm('حذف خبر','این خبر از پرونده حذف شود؟',()=>{state.pnews=state.pnews.filter(n=>n.id!==id);save();});
+}
+
+const FSYN=[
+['سفر','مسافرت','گردش','تور'],['مالی','پول','اقتصادی','بودجه','هزینه'],['اداری','کاغذبازی','دولتی','ادارات'],
+['سلامت','درمان','پزشکی','بهداشت','دکتر'],['خانه','منزل','مسکن','ملک'],['ماشین','خودرو','اتومبیل','سواری'],
+['خرید','سفارش','فروشگاه'],['یادگیری','آموزش','درس','دوره','کلاس','مطالعه'],['خانواده','فامیل','اقوام','خویشاوندان'],
+['شغل','حرفه','کار','کاری'],['حقوقی','قانونی','وکیل','دادگاه'],['بیمه','بیمه‌نامه'],['تعمیر','تعمیرات','سرویس','نگهداری'],
+['دوست','دوستان','رفیق','رفقا'],['ورزش','باشگاه','تمرین','تناسب'],['مدارک','مدرک','سند','اسناد']
+];
+let FSYMAP=null,tagKeep=new Set();
+function hKey(t){
+  return fNorm(t).replace(/[أإآ]/g,'ا').replace(/[ۀة]/g,'ه').replace(/[^\p{L}\p{N}]+/gu,'').replace(/(ها|های)$/,'');
+}
+function lev(a,b){
+  let d=[...Array(b.length+1)].map((_,j)=>j);
+  for(let i=1;i<=a.length;i++){
+    let prev=d[0];d[0]=i;
+    for(let j=1;j<=b.length;j++){
+      let t=d[j];
+      d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));
+      prev=t;
+    }
+  }
+  return d[b.length];
+}
+function allFileTags(){return [...new Set(state.pfiles.flatMap(f=>f.tags))]}
+function similarTag(t,cands){
+  if(!FSYMAP){FSYMAP={};FSYN.forEach((g,i)=>g.forEach(w=>FSYMAP[hKey(w)]=i))}
+  let k=hKey(t);
+  if(!k)return null;
+  let best=null;
+  for(const e of cands){
+    let ek=hKey(e);
+    if(ek===k)return {e,type:'same'};
+    let m=Math.min(k.length,ek.length);
+    if(m>=5&&lev(k,ek)<=(m>=9?2:1)){best={e,type:'spelling'};continue}
+    if(!best&&FSYMAP[k]!==undefined&&FSYMAP[k]===FSYMAP[ek])best={e,type:'meaning'};
+  }
+  return best;
+}
+function tagsHints(tags){
+  let ex=allFileTags(),out=[];
+  tags.forEach((t,i)=>{
+    if(ex.includes(t))return;
+    let r=similarTag(t,[...ex,...tags.slice(0,i).filter(x=>x!==t)]);
+    if(r&&(r.type==='same'||!tagKeep.has(t)))out.push({t,e:r.e,type:r.type});
+  });
+  return out;
+}
+function setTagInput(tags){
+  document.getElementById('fTags').value=[...new Set(tags)].map(x=>'#'+x).join(' ');
+  renderTagHints();
+}
+function useTag(t,e){setTagInput(parseTags(document.getElementById('fTags').value).map(x=>x===t?e:x))}
+function keepTag(t){tagKeep.add(t);renderTagHints()}
+function addTagToInput(t){setTagInput([...parseTags(document.getElementById('fTags').value),t])}
+function renderTagHints(){
+  let box=document.getElementById('fTagHints');
+  if(!box)return;
+  let tags=parseTags(document.getElementById('fTags').value);
+  box.innerHTML=tagsHints(tags).map(h=>`<div class="f-sg" style="padding:8px 12px;margin-top:6px;flex-wrap:wrap">
+    <div style="font-size:12px">${h.type==='same'?'«#'+esc(h.t)+'» همان «#'+esc(h.e)+'» است (فقط نوشتار فرق دارد)':'«#'+esc(h.t)+'» '+(h.type==='meaning'?'هم‌معنی':'شبیه')+' «#'+esc(h.e)+'» است'}</div>
+    <div style="display:flex;gap:6px;flex:none"><button class="btn primary" data-t="${esc(h.t)}" data-e="${esc(h.e)}" onclick="useTag(this.dataset.t,this.dataset.e)">استفاده از #${esc(h.e)}</button>${h.type==='same'?'':`<button class="btn" data-t="${esc(h.t)}" onclick="keepTag(this.dataset.t)">نگه‌داشتن</button>`}</div>
+  </div>`).join('');
+  let ex=allFileTags().filter(x=>!tags.includes(x));
+  document.getElementById('fTagPick').innerHTML=ex.length?`<div class="f-tags" style="margin-top:8px">${ex.slice(0,14).map(x=>`<span style="cursor:pointer;background:var(--blue-light);border-radius:99px;padding:1px 10px" data-t="${esc(x)}" onclick="addTagToInput(this.dataset.t)">#${esc(x)}</span>`).join('')}</div>`:'';
+}
+function resolveTags(tags){
+  let hs=tagsHints(tags),map={};
+  hs.filter(h=>h.type==='same').forEach(h=>map[h.t]=h.e);
+  if(hs.some(h=>h.type!=='same')){renderTagHints();showToast('اول شباهت هشتگ‌ها را مشخص کن');return null}
+  return [...new Set(tags.map(t=>map[t]||t))];
+}
+
+function openFileModal(id=null,seed=null){
+  let f=id?state.pfiles.find(x=>x.id===id):null;
+  pendingNews=seed||'';
+  tagKeep=new Set();
+  let tags=f?f.tags:(seed?parseTags((seed.match(/#[^\s#]+/g)||[]).join(' ')):[]);
+  let title=f?f.title:'';
+  modal(f?'ویرایش پرونده':'پرونده جدید',`
+    ${seed?`<div class="f-quote">${esc(seed)}</div>`:''}
+    <div class="field"><label>عنوان</label><input id="fTitle" value="${esc(title)}" placeholder="مثلا: تمدید گذرنامه"></div>
+    <div class="field"><label>هشتگ‌ها (با فاصله یا کاما)</label><input id="fTags" value="${esc(tags.map(t=>'#'+t).join(' '))}" placeholder="#اداری #سفر" oninput="renderTagHints()"><div id="fTagHints"></div><div id="fTagPick"></div></div>
+    <div class="field"><label>وضعیت</label><select id="fStatus">${FSTOP.map(k=>`<option value="${k}" ${(f?f.status:'open')===k?'selected':''}>${FST[k][0]}</option>`).join('')}</select></div>
+    <div class="field"><label>پیگیری بعدی (اختیاری)</label>${jdField('fFu',f?f.fu||'':'',true)}</div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveFile(${f?`'${f.id}'`:'null'})">ذخیره</button>
+      ${f?`<button class="btn danger" onclick="delFile('${f.id}')">حذف</button>`:''}
+      <button class="btn" onclick="closeModal()">انصراف</button>
+    </div>
+  `);
+  renderTagHints();
+}
+
+function saveFile(id){
+  let title=document.getElementById('fTitle').value.trim();
+  let tags=resolveTags(parseTags(document.getElementById('fTags').value));
+  if(tags===null)return;
+  let status=document.getElementById('fStatus').value;
+  let fu=document.getElementById('fFu').value||null;
+  if(!title)return showToast('عنوان پرونده را وارد کن');
+  if(!tags.length)return showToast('حداقل یک هشتگ وارد کن');
+  if(id){
+    let f=state.pfiles.find(x=>x.id===id);
+    Object.assign(f,{title,tags,status,fu});
+  }else{
+    let f={id:uid(),title,tags,status,fu,created:Date.now()};
+    state.pfiles.push(f);
+    if(pendingNews){
+      state.pnews.push({id:uid(),fid:f.id,text:pendingNews,ts:Date.now()});
+      document.getElementById('whatNews').value='';
+      pendingNews='';
+      showToast('پرونده و خبر ثبت شد');
+    }
+  }
+  closeModal();
+  save();
+}
+
+function delFile(id){
+  askConfirm('حذف پرونده','پرونده و همه‌ی خبرهای آن حذف شوند؟',()=>{
+    state.pfiles=state.pfiles.filter(f=>f.id!==id);
+    state.pnews=state.pnews.filter(n=>n.fid!==id);
+    if(fileOpen===id)fileOpen=null;
+    save();
+  });
+}
+
+function suggestFiles(text){
+  let tk=new Set(fToks(text)),hs=(text.match(/#[^\s#]+/g)||[]).map(x=>fToks(x.slice(1)).join(' '));
+  let r=state.pfiles.map(f=>{
+    let sc=0,why=[];
+    fToks(f.title).forEach(w=>{if(tk.has(w)){sc+=3;why.push(w)}});
+    f.tags.forEach(t=>{
+      let tt=fToks(t);
+      tt.forEach(w=>{if(tk.has(w)){sc+=3;why.push('#'+t)}});
+      if(tt.length&&hs.includes(tt.join(' ')))sc+=5;
+    });
+    let seen=new Set();
+    fileNews(f).slice(0,12).forEach(n=>fToks(n.text).forEach(w=>{if(tk.has(w)&&!seen.has(w)){seen.add(w);sc+=1;why.push(w)}}));
+    return {f,sc,why:[...new Set(why)].slice(0,3)};
+  });
+  r.sort((a,b)=>b.sc-a.sc||fileLast(b.f)-fileLast(a.f));
+  return r.slice(0,3);
+}
+
+function submitNews(){
+  let t=document.getElementById('whatNews').value.trim();
+  if(!t)return showToast('اول بنویس چه خبر');
+  pendingNews=t;
+  if(!state.pfiles.length)return openFileModal(null,t);
+  let sg=suggestFiles(t);
+  let others=state.pfiles.filter(f=>!sg.some(x=>x.f.id===f.id));
+  modal('این خبر درباره‌ی کدام پرونده است؟',`
+    <div class="f-quote">${esc(t)}</div>
+    ${sg.map((x,i)=>`<div class="f-sg ${i===0&&x.sc>0?'top':''}">
+      <div><b>${esc(x.f.title)}</b><small>${x.sc>0?'شباهت: '+x.why.map(esc).join('، ')+' · ':'اخیرا فعال · '}آخرین خبر ${relDay(fileLast(x.f))}</small></div>
+      <button class="btn ${i===0&&x.sc>0?'primary':''}" onclick="pickNewsFile('${x.f.id}')">${i===0&&x.sc>0?'این پرونده':'انتخاب'}</button>
+    </div>`).join('')}
+    ${others.length?`<div class="field" style="margin-top:10px"><select onchange="if(this.value)pickNewsFile(this.value)"><option value="">پرونده‌ی دیگر…</option>${others.map(f=>`<option value="${f.id}">${esc(f.title)}</option>`).join('')}</select></div>`:''}
+    <div class="f-sg" style="border-style:dashed"><div><b>＋ پرونده‌ی جدید با این خبر</b><small>عنوان و هشتگ را بعد انتخاب می‌کنی</small></div><button class="btn" onclick="openFileModal(null,pendingNews)">ساخت</button></div>
+  `);
+}
+
+function pickNewsFile(fid){
+  if(!pendingNews)return;
+  state.pnews.push({id:uid(),fid,text:pendingNews,ts:Date.now()});
+  pendingNews='';
+  document.getElementById('whatNews').value='';
+  closeModal();
+  showToast('خبر ثبت شد');
+  save();
+}
+
+function renderDueFiles(){
+  let card=document.getElementById('dueFilesCard');
+  if(!card)return;
+  let tk=keyDate(new Date());
+  let due=state.pfiles.filter(f=>f.fu&&f.fu<=tk&&f.status!=='done').sort((a,b)=>a.fu.localeCompare(b.fu));
+  card.classList.toggle('hidden',!due.length);
+  document.getElementById('dueFilesCount').textContent=fa(due.length)+' پرونده';
+  document.getElementById('dueFiles').innerHTML=due.map(f=>{
+    let late=Math.round((fromKey(tk)-fromKey(f.fu))/864e5);
+    return `<div class="f-sg" style="cursor:pointer" onclick="openFile('${f.id}')"><div><b>${esc(f.title)}</b><small>${late>0?fa(late)+' روز از موعد گذشته':'موعد پیگیری امروز'}</small></div><span>‹</span></div>`;
+  }).join('');
+}
+
+function nowHM(){let n=new Date();return pad(n.getHours())+':'+pad(n.getMinutes())}
+
+function mqScrollNow(){
+  let el=document.getElementById('mqScroll');
+  if(!el)return;
+  let m=new Date();
+  el.scrollTop=Math.max(0,(m.getHours()*60+m.getMinutes()-360)*.8-120);
+}
+
+function updateElapsed(){
+  let n=new Date(),live=(state.mlogs||[]).find(e=>!e.end&&e.date===keyDate(n));
+  let nameEl=document.getElementById('elapsedName'),timeEl=document.getElementById('elapsedTime');
+  if(!nameEl||!timeEl)return;
+  if(!live){
+    nameEl.textContent='کاری در جریان نیست';
+    timeEl.textContent='—';
+    return;
+  }
+  let st=live.ts||new Date(n.getFullYear(),n.getMonth(),n.getDate(),Math.floor(toMin(live.start)/60),toMin(live.start)%60).getTime();
+  let s=Math.max(0,Math.floor((Date.now()-st)/1000));
+  nameEl.textContent=live.title;
+  timeEl.textContent=fa([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(pad).join(':'));
+}
+
+function renderMoraqebe(){
+  let now=new Date(),dk=keyDate(now),nm=now.getHours()*60+now.getMinutes();
+  document.getElementById('mqDateTitle').textContent=jTitle(now);
+  document.getElementById('mqSubtitle').textContent=`${dayName(now)} · ${jDate(now)}`;
+  let L=document.getElementById('mqLabels'),A=document.getElementById('mqArea');
+  L.innerHTML='';A.innerHTML='';
+  for(let h=6;h<=23;h++){
+    let l=document.createElement('div');
+    l.className='time-label';
+    l.textContent=fa(pad(h)+':۰۰');
+    L.appendChild(l);
+  }
+  for(let h=6;h<23;h++){
+    let r=document.createElement('div');
+    r.className='hour-row';
+    A.appendChild(r);
+  }
+  let live=(state.mlogs||[]).find(e=>!e.end&&e.date===dk);
+  updateElapsed();
+  let items=(state.mlogs||[]).filter(e=>e.date===dk).map(e=>{
+    let s=Math.max(toMin(e.start),360),en=Math.min(e.end?toMin(e.end):nm,1380);
+    return {e,top:(s-360)*.8,h:Math.max(20,(en-s)*.8-2),col:0,cols:1};
+  }).sort((a,b)=>a.top-b.top);
+  let grp=[],gEnd=-1,colEnds=[];
+  items.forEach(it=>{
+    if(it.top>=gEnd){grp.forEach(x=>x.cols=colEnds.length);grp=[];colEnds=[]}
+    let c=colEnds.findIndex(b=>b<=it.top);
+    if(c<0){c=colEnds.length;colEnds.push(0)}
+    colEnds[c]=it.top+it.h;it.col=c;grp.push(it);
+    gEnd=Math.max(gEnd,it.top+it.h);
+  });
+  grp.forEach(x=>x.cols=colEnds.length);
+  items.forEach(({e,top,h,col,cols})=>{
+    let el=document.createElement('div');
+    el.className='mq-entry'+(e.end?'':' live')+(h<34?' xs':h<52?' sm':'');
+    let tf=e.taskId?taskById(e.taskId):null;
+    if(tf){let pc=pcol(tf.project);el.style.background=pc.fill;el.style.borderColor=pc.border;el.style.color=pc.ink}
+    el.style.top=top+'px';
+    el.style.height=h+'px';
+    el.style.right=`calc(7px + (100% - 14px) * ${col} / ${cols})`;
+    el.style.left=`calc(7px + (100% - 14px) * ${cols-col-1} / ${cols})`;
+    let tm=fa(e.start)+(e.end?'–'+fa(e.end):(h<34?'':' · در جریان'));
+    el.innerHTML=`<b>${esc(e.title)}</b><span>${tm}</span>`;
+    el.title=e.title+' '+tm;
+    el.onclick=()=>openMqEntry(e.id);
+    A.appendChild(el);
+  });
+}
+
+let mqSel={p:null,t:null,title:''};
+const MQ_ST={doing:'در حال انجام',ready:'آماده'};
+
+function openMqModal(){
+  let cur=currentBlockTask();
+  mqSel={p:cur?cur.project.id:null,t:cur?cur.task.id:null,title:''};
+  modal('ثبت شروع کار',`
+    <div id="mqPick"></div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="startMq()">شروع از همین لحظه</button>
+      <button class="btn" onclick="closeModal()">انصراف</button>
+    </div>
+  `);
+  renderMqPick();
+}
+
+function mqPickProj(p){mqSel={p,t:null,title:mqSel.title};renderMqPick()}
+function mqPickTask(t){mqSel.t=t;renderMqPick()}
+
+function renderMqPick(){
+  let ps=activeProjects();
+  if(mqSel.p&&mqSel.p!=='free'&&!ps.some(x=>x.id===mqSel.p)){
+    let x=state.projects.find(y=>y.id===mqSel.p);
+    if(x)ps=[x,...ps];
+  }
+  let h=`<div class="field"><label>۱. پروژه یا آزاد</label><div class="mq-chips">`+
+    ps.map(p=>`<div class="mq-chip ${mqSel.p===p.id?'on':''}" onclick="mqPickProj('${p.id}')"><i style="background:${pcol(p).border}"></i>${esc(p.name)}</div>`).join('')+
+    `<div class="mq-chip ${mqSel.p==='free'?'on':''}" onclick="mqPickProj('free')"><i style="background:var(--muted)"></i>آزاد</div></div></div>`;
+  if(mqSel.p==='free'){
+    h+=`<div class="field"><label>۲. عنوان کار</label>
+      <input id="mqTitle" placeholder="مثلا: ناهار، ورزش، تماس" value="${esc(mqSel.title||'')}" oninput="mqSel.title=this.value">
+      <div class="mq-chips" style="margin-top:8px">${['استراحت','ناهار','ورزش','تماس','رفت و آمد'].map(x=>`<div class="mq-chip" onclick="mqSel.title='${x}';renderMqPick()">${x}</div>`).join('')}</div></div>`;
+  }else if(mqSel.p){
+    let p=ps.find(x=>x.id===mqSel.p);
+    let ts=p?p.tasks.filter(t=>t.status!=='done').sort(byPri):[];
+    h+=`<div class="field"><label>۲. تسک</label><div class="mq-tasks">`+
+      (ts.length?ts.map(t=>`<div class="mq-task ${mqSel.t===t.id?'on':''}" onclick="mqPickTask('${t.id}')"><span>${esc(t.title)}</span><small>${MQ_ST[t.status]||''}</small></div>`).join(''):'<p class="muted" style="margin:6px 2px">این پروژه تسک باز ندارد.</p>')+
+      `</div></div>`;
+  }else h+='<p class="muted" style="margin:4px 2px 14px">یک پروژه یا «آزاد» را انتخاب کن.</p>';
+  document.getElementById('mqPick').innerHTML=h;
+}
+
+function startMq(){
+  let tid=null,title='';
+  if(mqSel.p==='free')title=(mqSel.title||'').trim();
+  else if(mqSel.t){let f=taskById(mqSel.t);if(f){tid=f.task.id;title=f.task.title}}
+  if(!title)return showToast(mqSel.p==='free'?'عنوان کار را وارد کن':'یک تسک انتخاب کن');
+  let dk=keyDate(new Date()),t=nowHM();
+  state.mlogs.forEach(e=>{if(!e.end)e.end=e.date===dk?t:'23:59'});
+  state.mlogs.push({id:uid(),date:dk,start:t,ts:Date.now(),end:null,title,taskId:tid});
+  closeModal();
+  save();
+}
+
+function openMqEntry(id){
+  let e=state.mlogs.find(x=>x.id===id);
+  if(!e)return;
+  modal(e.title,`
+    <p class="muted">شروع: ${fa(e.start)} (قابل ویرایش نیست)${e.end?'':' · در جریان'}</p>
+    <div class="field">
+      <label>ساعت پایان</label>
+      <input type="time" id="mqEnd" value="${e.end||nowHM()}">
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="saveMqEnd('${id}')">${e.end?'ذخیره زمان پایان':'پایان کار در این ساعت'}</button>
+      <button class="btn danger" onclick="delMq('${id}')">حذف</button>
+      <button class="btn" onclick="closeModal()">بستن</button>
+    </div>
+  `);
+}
+
+function saveMqEnd(id){
+  let e=state.mlogs.find(x=>x.id===id);
+  if(!e)return;
+  let v=document.getElementById('mqEnd').value;
+  if(!v)return showToast('ساعت پایان را وارد کن');
+  let m=toMin(v),s=toMin(e.start),now=new Date();
+  if(m<=s)return showToast('ساعت پایان باید بعد از شروع باشد');
+  if(e.date===keyDate(now)&&m>now.getHours()*60+now.getMinutes())return showToast('ساعت پایان نمی‌تواند در آینده باشد');
+  let nx=state.mlogs.filter(x=>x.id!==id&&x.date===e.date&&toMin(x.start)>s).sort((a,b)=>toMin(a.start)-toMin(b.start))[0];
+  if(nx&&m>toMin(nx.start))return showToast('پایان نمی‌تواند از شروع کار بعدی ('+fa(nx.start)+') دیرتر باشد');
+  e.end=v;
+  closeModal();
+  save();
+}
+
+function delMq(id){
+  state.mlogs=state.mlogs.filter(x=>x.id!==id);
+  closeModal();
+  save();
+}
+
+function currentBlockTask(){
+  let n=new Date(),dk=keyDate(n),m=n.getHours()*60+n.getMinutes();
+  let b=state.blocks.find(b=>b.date===dk&&b.type!=='free'&&b.taskId&&toMin(b.start)<=m&&m<toMin(b.end));
+  let f=b?taskById(b.taskId):null;
+  return f&&f.task.status!=='done'?f:null;
+}
+
+let statsWeek=0;
+function shiftStatsWeek(n){
+  statsWeek=n===0?0:statsWeek+n;
+  renderStats();
+}
+
+function toggleWeekInfo(){
+  let box=document.getElementById('weekInfo'),btn=document.getElementById('weekInfoBtn');
+  let open=!box.classList.toggle('hidden');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+}
+
+function renderWeekReport(){
+  let base=plusDays(new Date(),statsWeek*7);
+  let ws=plusDays(base,-((base.getDay()+1)%7));
+  let keys=[...Array(7)].map((_,i)=>keyDate(plusDays(ws,i)));
+  const TOTAL=7*17*60;
+
+  let byProj={},free=0;
+  state.blocks.filter(b=>keys.includes(b.date)).forEach(b=>{
+    let m=toMin(b.end)-toMin(b.start);
+    if(b.type==='free'){free+=m;return;}
+    let pr=taskById(b.taskId)?.project;
+    if(!pr)return;
+    (byProj[pr.id]=byProj[pr.id]||{name:pr.name,color:pcol(pr).fill,edge:pcol(pr).border,ink:pcol(pr).ink,text:pcol(pr).ink,min:0}).min+=m;
+  });
+
+  let rows=Object.values(byProj).sort((a,b)=>b.min-a.min);
+  rows.push({name:'زمان آزاد و شخصی',color:'#e2e7f0',edge:'#cdd4e2',ink:'#8e9ab3',text:'#6d7a96',min:free});
+  let used=rows.reduce((s,r)=>s+r.min,0);
+  rows.push({name:'برنامه‌ریزی‌نشده',color:'#f3f5f9',edge:'#e2e6ee',ink:'#7a86a0',text:'#8a93a6',min:Math.max(0,TOTAL-used)});
+
+  let den=Math.max(TOTAL,used);
+  let pct=r=>r.min/den*100;
+  const short=x=>jTitle(x).split(' ').slice(0,2).join(' ');
+
+  const H=window.innerWidth<600?320:260,SLOT=40,GAP=8,W=600,XL=0,XR=W;
+  let segs=rows.filter(r=>r.min>0);
+  let rightH=segs.length*SLOT+Math.max(0,segs.length-1)*GAP;
+  let CH=Math.max(H,rightH)+8;
+  let sy0=(CH-H)/2,sy=sy0,ry0=(CH-rightH)/2,xm=(XL+XR)/2;
+
+  // ضخامت نمایشی: یک مقیاس یکسان برای همه (ترتیب بزرگی حفظ می‌شود، بخش‌های کوچک هم دیده می‌شوند)
+  const MINH=Math.min(18,(H-2)/segs.length);
+  let w=segs.map(r=>Math.pow(r.min,0.6));
+  let hs=segs.map(()=>0),fixed=new Set();
+  for(let k=0;k<10;k++){
+    let remW=w.reduce((a,v,i)=>fixed.has(i)?a:a+v,0);
+    let remH=H-fixed.size*MINH;
+    let changed=false;
+    w.forEach((v,i)=>{if(!fixed.has(i)&&remH*v/remW<MINH){fixed.add(i);changed=true;}});
+    if(!changed)break;
+  }
+  let remWF=w.reduce((a,v,i)=>fixed.has(i)?a:a+v,0);
+  w.forEach((v,i)=>{hs[i]=fixed.has(i)?MINH:(H-fixed.size*MINH)*v/remWF;});
+
+  let slots=hs.map(v=>Math.max(SLOT,v));
+  rightH=slots.reduce((a,b)=>a+b,0)+Math.max(0,segs.length-1)*GAP;
+  CH=Math.max(H,rightH)+8;
+  sy0=(CH-H)/2;sy=sy0;ry0=(CH-rightH)/2;
+  let tops=[],acc=ry0;
+  slots.forEach(v=>{tops.push(acc);acc+=v+GAP;});
+
+  let paths='',geo=[],labels='',nodesL='',nodesR='';
+  const g=1.5;
+  segs.forEach((r,i)=>{
+    let h=hs[i];
+    let ty=tops[i]+slots[i]/2-h/2;
+    let a0=sy+g,a1=sy+h-g,b0=ty+g,b1=ty+h-g;
+    geo.push({a0,a1,b0,b1,r});
+    let hrs=fa((Math.round(r.min/6)/10).toFixed(1)).replace('.','٫');
+
+    nodesL+=`<i class="wk-nd l" style="top:${a0}px;height:${a1-a0}px;background:${r.ink}"></i>`;
+    nodesR+=`<i class="wk-nd r" style="top:${b0}px;height:${b1-b0}px;background:${r.ink}"></i>`;
+    labels+=`
+      <div style="flex:none;height:${slots[i]}px;display:flex;flex-direction:column;justify-content:center;line-height:1.6">
+        <b style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:${r.text}">${esc(r.name)}</b>
+        <span style="font-size:11px;color:var(--muted);white-space:nowrap" title="${fmtTime(r.min)}">${hrs} ساعت · ${fa(Math.round(pct(r)))}٪</span>
+      </div>`;
+    sy+=h;
+  });
+
+  const mkPaths=nx=>geo.map(q=>`<g><title>${esc(q.r.name)} · ${fmtTime(q.r.min)}</title><path d="M0 ${q.a0} L${nx} ${q.a0} C${W/2} ${q.a0},${W/2} ${q.b0},${W-nx} ${q.b0} L${W} ${q.b0} L${W} ${q.b1} L${W-nx} ${q.b1} C${W/2} ${q.b1},${W/2} ${q.a1},${nx} ${q.a1} L0 ${q.a1} Z" fill="${q.r.ink}" fill-opacity=".24"/></g>`).join('');
+  paths=mkPaths(0);
+
+  document.getElementById('weekReport').innerHTML=`
+    <div class="card" style="padding:18px">
+      <div class="wk-nav">
+        <button class="iconbtn" onclick="shiftStatsWeek(-1)">›</button>
+        <b>${short(ws)} تا ${jTitle(plusDays(ws,6))}</b>
+        <button class="iconbtn" onclick="shiftStatsWeek(1)">‹</button>
+        <button class="btn small" onclick="shiftStatsWeek(0)">این هفته</button>
+      </div>
+      <div style="display:flex;direction:ltr;gap:8px;align-items:flex-start;margin-top:16px">
+        <div style="position:relative;flex:1;min-width:0;height:${CH}px">
+          <svg viewBox="0 0 ${W} ${CH}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%;display:block" role="img" aria-label="تقسیم زمان هفته">${paths}</svg>
+          ${nodesL}${nodesR}
+        </div>
+        <div style="flex:0 1 auto;min-width:0;max-width:min(124px,34vw);padding-top:${ry0}px;display:flex;flex-direction:column;gap:${GAP}px;direction:rtl;text-align:left">${labels}</div>
+      </div>
+    </div>`;
+  let sv=document.querySelector('#weekReport svg');
+  if(sv&&sv.parentElement.clientWidth)sv.innerHTML=mkPaths((window.innerWidth<600?26:16)*W/sv.parentElement.clientWidth);
+}
+
+let _wkRT;
+window.addEventListener('resize',()=>{
+  clearTimeout(_wkRT);
+  _wkRT=setTimeout(()=>{
+    let pg=document.getElementById('page-stats');
+    if(pg&&!pg.classList.contains('hidden'))renderWeekReport();
+  },200);
+});
+
+let reviewDate=new Date();
+function shiftReview(n){reviewDate=plusDays(reviewDate,n);renderDayReview()}
+function reviewToday(){reviewDate=new Date();renderDayReview()}
+
+function renderDayReview(){
+  let el=document.getElementById('dayReview');
+  if(!el)return;
+  let d=reviewDate,dk=keyDate(d),now=new Date(),isToday=sameDay(d,now),nm=now.getHours()*60+now.getMinutes();
+  let plan=state.blocks.filter(b=>b.date===dk).map(b=>{
+    let f=b.type==='free'?null:taskById(b.taskId);
+    return {s:toMin(b.start),e:toMin(b.end),free:b.type==='free',key:b.taskId,name:b.type==='free'?(b.title||'زمان آزاد'):(f?f.task.title:'تسک')};
+  });
+  let act=(state.mlogs||[]).filter(e=>e.date===dk).map(e=>({
+    s:toMin(e.start),e:e.end?toMin(e.end):(isToday?nm:1439),
+    key:e.taskId&&taskById(e.taskId)?e.taskId:'t:'+e.title,name:e.title
+  }));
+  let rows={};
+  const row=(k,n)=>rows[k]=rows[k]||{name:n,p:0,a:0,ov:0,ps:[]};
+  plan.filter(x=>!x.free).forEach(x=>{let r=row(x.key,x.name);r.p+=x.e-x.s;r.ps.push(x.s)});
+  act.forEach(x=>{row(x.key,x.name).a+=Math.max(0,x.e-x.s)});
+  plan.filter(x=>!x.free).forEach(p=>act.forEach(a=>{
+    if(a.key===p.key)rows[p.key].ov+=Math.max(0,Math.min(a.e,p.e)-Math.max(a.s,p.s));
+  }));
+  let list=Object.values(rows).sort((x,y)=>y.p-x.p||y.a-x.a);
+  let P=list.reduce((s,r)=>s+r.p,0),A=list.reduce((s,r)=>s+r.a,0),OV=list.reduce((s,r)=>s+r.ov,0);
+  const seg=(arr)=>arr.filter(x=>x.e>x.s).map(x=>{
+    let s=Math.max(x.s,360),e=Math.min(x.e,1380);
+    if(e<=s)return '';
+    return `<i class="${x.free?'free':''}" style="right:${(s-360)/10.2}%;width:${(e-s)/10.2}%" title="${esc(x.name)}"></i>`;
+  }).join('');
+  const status=r=>{
+    if(!r.p)return ['خارج از برنامه',''];
+    if(!r.a)return isToday&&r.ps.every(s=>s>nm)?['هنوز نرسیده','']:['انجام نشد',''];
+    if(r.ov>=r.p*.8)return ['طبق برنامه','ok'];
+    if(r.a<r.p*.8)return ['کمتر از برنامه',''];
+    return ['در ساعت دیگر',''];
+  };
+  const delta=r=>{let x=r.a-r.p;return x?(x>0?'+':'−')+fmtTime(Math.abs(x)):'—'};
+  el.innerHTML=`
+    <div class="dr-head">
+      <div class="date-control">
+        <button class="iconbtn" onclick="shiftReview(-1)">›</button>
+        <div class="date-title">${jTitle(d)}</div>
+        <button class="iconbtn" onclick="shiftReview(1)">‹</button>
+      </div>
+      <button class="btn small" onclick="reviewToday()">امروز</button>
+    </div>
+    ${(!plan.length&&!act.length)?'<p class="dr-lbl">برای این روز نه بازه‌ای در مشارطه و نه چیزی در مراقبه ثبت شده است.</p>':`
+    <div class="dr-sum">
+      <div><span>برنامه‌ریزی‌شده (مشارطه)</span><b>${fmtTime(P)}</b></div>
+      <div><span>ثبت‌شده (مراقبه)</span><b>${fmtTime(A)}</b></div>
+      <div><span>منطبق بر برنامه</span><b>${fmtTime(OV)}${P?` · ${fa(Math.round(OV/P*100))}٪`:''}</b></div>
+      <div><span>خارج از برنامه</span><b>${fmtTime(A-OV)}</b></div>
+    </div>
+    <div class="dr-lbl">برنامه</div>
+    <div class="dr-strip plan">${seg(plan)}</div>
+    <div class="dr-lbl">واقعیت</div>
+    <div class="dr-strip">${seg(act)}</div>
+    <div class="dr-axis">${[6,9,12,15,18,21,23].map(h=>`<span>${fa(pad(h))}</span>`).join('')}</div>
+    <div style="overflow-x:auto"><table class="dr-table">
+      <tr><th>کار</th><th>برنامه</th><th>واقعیت</th><th>تفاوت</th><th>وضعیت</th></tr>
+      ${list.map(r=>{let [t,c]=status(r);return `<tr><td>${esc(r.name)}</td><td>${r.p?fmtTime(r.p):'—'}</td><td>${r.a?fmtTime(r.a):'—'}</td><td>${delta(r)}</td><td><span class="dr-chip ${c}">${t}</span></td></tr>`}).join('')}
+    </table></div>`}
+  `;
+}
+
+function renderStats(){
+  renderDayReview();
+  renderWeekReport();
+  let total=state.mlogs.reduce((s,l)=>s+mlogMin(l),0);
+  let blocks=state.blocks;
+
+  let projectM=blocks
+    .filter(b=>b.type==='project')
+    .reduce((s,b)=>s+toMin(b.end)-toMin(b.start),0);
+
+  let done=state.projects.reduce((s,p)=>
+    s+p.tasks.filter(t=>t.status==='done').length,0
+  );
+
+  let all=state.projects.reduce((s,p)=>s+p.tasks.length,0);
+
+  let items=[
+    ['زمان واقعی ثبت‌شده',fmtTime(total),'مجموع ثبت‌های مراقبه'],
+    ['زمان برنامه‌ریزی‌شده روی تسک‌ها',fmtTime(projectM),'فقط بازه‌های «کار روی تسک»؛ زمان آزاد و شخصی حساب نمی‌شود'],
+    ['تسک‌های تکمیل‌شده',`${fa(done)} از ${fa(all)}`,'وضعیت فعلی تسک‌ها']
+  ];
+
+  document.getElementById('statsCards').innerHTML=
+    items.map(x=>`
+      <div class="card project-card stat-card">
+        <p>${x[0]}</p>
+        <div class="sv">${x[1]}</div>
+        <p>${x[2]}</p>
+      </div>
+    `).join('');
+
+  document.getElementById('statsProjects').innerHTML=
+    activeProjects().map(p=>`
+      <div class="card project-card">
+        <h3><span class="cdot" style="background:${pcol(p).ink}"></span>${esc(p.name)}</h3>
+        <p>${fa(p.tasks.length)} تسک · ${fa(p.tasks.filter(t=>t.status==='done').length)} تکمیل‌شده</p>
+        <div class="project-meta">
+          زمان واقعی: ${fmtTime(p.tasks.reduce((s,t)=>s+totalTaskTime(t.id),0))}
+        </div>
+      </div>
+    `).join('');
+}
+
+function renderArchive(){
+  let root=document.getElementById('archiveList');
+  let ps=state.projects.filter(p=>p.archived);
+
+  root.innerHTML=ps.length?'':'<div class="empty card">پروژه بایگانی‌شده‌ای وجود ندارد.</div>';
+
+  ps.forEach(p=>{
+    let el=document.createElement('div');
+    el.className='card project-card';
+
+    el.innerHTML=`
+      <h3>${esc(p.name)}</h3>
+      <p>${fa(p.tasks.length)} تسک · ${fmtTime(p.tasks.reduce((s,t)=>s+totalTaskTime(t.id),0))}</p>
+      <div style="margin-top:13px;display:flex;gap:6px">
+        <button class="btn small" onclick="restoreProject('${p.id}')">بازگردانی</button>
+        <button class="btn small danger" onclick="deleteProject('${p.id}')">حذف کامل</button>
+      </div>
+    `;
+
+    root.appendChild(el);
+  });
+}
+
+function restoreProject(id){
+  if(activeProjects().length>=5){
+    return showToast('برای بازگردانی باید یک پروژه فعال را بایگانی کنی');
+  }
+
+  let p=state.projects.find(x=>x.id===id);
+  p.archived=false;
+  save();
+  showToast('پروژه بازگردانی شد');
+}
+
+function archiveProject(id){
+  let p=state.projects.find(x=>x.id===id);
+  if(!p)return;
+
+  askConfirm('بایگانی پروژه','این پروژه به بایگانی منتقل شود؟',()=>{
+    p.archived=true;
+    currentProject=null;
+    save();
+    showToast('پروژه بایگانی شد');
+  });
+}
+
+function deleteProject(id){
+  askConfirm('حذف کامل پروژه','پروژه و تمام تسک‌ها و سوابق مرتبط با آن برای همیشه حذف شود؟',()=>{
+    let p=state.projects.find(x=>x.id===id);
+    if(!p)return;
+    let ids=p.tasks.map(t=>t.id);
+
+    state.projects=state.projects.filter(x=>x.id!==id);
+    state.blocks=state.blocks.filter(b=>!ids.includes(b.taskId));
+    state.mlogs.forEach(l=>{if(ids.includes(l.taskId))l.taskId=null});
+
+    save();
+    showToast('پروژه حذف شد');
+  });
+}
+
+async function exportData(){
+  let data=JSON.stringify(state,null,2),fn='focus-backup-'+keyDate(new Date())+'.json';
+  try{
+    const dl=window.claude&&claude.use?await claude.use('downloads'):null;
+    if(dl){
+      await dl.save({filename:fn,data});
+      showToast('فایل پشتیبان آماده شد');
+      return;
+    }
+  }catch(err){
+    if(err&&err.code==='declined')return;
+  }
+  showBackupText(data);
+}
+
+function showBackupText(data){
+  modal('پشتیبان‌گیری',`
+    <p class="muted" style="margin:0 0 8px">دانلود مستقیم در این محیط ممکن نیست. متن زیر را کپی کن و در یک فایل با پسوند .json ذخیره کن؛ بعد با دکمه‌ی «بازیابی از پشتیبان» می‌توانی برگردانی.</p>
+    <textarea id="bkText" class="f-wn" rows="8" readonly onclick="this.select()"></textarea>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="copyBackup()">کپی همه</button>
+      <button class="btn" onclick="closeModal()">بستن</button>
+    </div>
+  `);
+  document.getElementById('bkText').value=data;
+}
+
+async function copyBackup(){
+  let t=document.getElementById('bkText');
+  t.select();
+  try{await navigator.clipboard.writeText(t.value);showToast('کپی شد')}
+  catch(e){
+    try{document.execCommand('copy');showToast('کپی شد')}
+    catch(_){showToast('متن انتخاب شد؛ با کپی دستی ذخیره کن')}
+  }
+}
+
+function importData(e){
+  let f=e.target.files[0];
+  if(!f)return;
+
+  let r=new FileReader();
+
+  r.onload=()=>{
+    try{
+      let s=JSON.parse(r.result);
+
+      if(!Array.isArray(s.projects)||
+         !Array.isArray(s.blocks)||
+         !Array.isArray(s.logs)){
+        throw new Error('invalid');
+      }
+
+      askConfirm('بازیابی اطلاعات','اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟',()=>{
+        state={habits:[],hlogs:[],mlogs:[],pfiles:[],pnews:[],...s};
+        currentProject=null;
+        save();
+        showToast('اطلاعات بازیابی شد');
+      });
+    }catch(err){
+      showToast('فایل پشتیبان معتبر نیست');
+    }
+  };
+
+  r.readAsText(f);
+  e.target.value='';
+}
+
+function init(){
+  renderAll();
+  let m=new Date();
+  document.querySelector('.calendar-scroll').scrollTop=Math.max(0,(m.getHours()*60+m.getMinutes()-360)*.8-120);
+  setInterval(()=>{renderCalendar();renderMoraqebe()},60000);
+  mqScrollNow();
+  setInterval(updateElapsed,1000);
+  document.getElementById('selectedDateTitle').onclick=openDatePicker;
+  applyTheme(document.documentElement.getAttribute('data-theme')||'light');
+  window.addEventListener('online',queueSync);
+  connectSync();
+
+}
+
+const SYNC_TXT={
+  local:'ذخیره فقط روی همین دستگاه است (اتصال آنلاین فعال نیست).',
+  busy:'در حال همگام‌سازی…',
+  ok:'همگام‌سازی آنلاین فعال است؛ داده‌ها روی همه دستگاه‌هایی که با همین حساب باز کنی یکسان است.',
+  err:'ذخیره آنلاین ناموفق بود؛ تغییرات روی این دستگاه مانده و با تغییر بعدی دوباره تلاش می‌شود.'
+};
+let syncMode='local';
+function setSync(m){
+  syncMode=m;
+  let b=document.getElementById('syncBadge');
+  b.className='sync '+({ok:'ok',busy:'busy',err:'err'}[m]||'');
+  b.lastElementChild.textContent={local:'محلی',busy:'…',ok:'آنلاین',err:'خطا'}[m];
+}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='dark'?'#0e1320':'#f5f7fb');
+  let b=document.getElementById('themeBtn');
+  if(!b)return;
+  const sv=p=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  b.innerHTML=t==='dark'
+    ?sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
+    :sv('<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>');
+}
+function toggleTheme(){
+  let t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  try{localStorage.setItem('focus_theme',t)}catch(e){}
+  applyTheme(t);
+}
+function openMenu(){
+  modal('داده‌ها و همگام‌سازی',`
+    <p style="margin:0 0 14px;color:#4e586e;line-height:1.9;font-size:12px">${esc(SYNC_TXT[syncMode])}</p>
+    <div class="modal-actions" style="margin-top:0">
+      <button class="btn" onclick="closeModal();exportData()">خروجی پشتیبان ↓</button>
+      <button class="btn" onclick="closeModal();document.getElementById('importFile').click()">بازیابی ↑</button>
+    </div>`);
+}
+function cacheLocal(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+const COLS=['projects','tasks','blocks','logs','meta','habits','hlogs','mlogs','pfiles','pnews'];
+const hasData=s=>s.projects.length||s.blocks.length||s.logs.length||(s.habits||[]).length;
+let base=null,remote={},got=new Set(),syncReady=false,chain=Promise.resolve();
+
+function toDocs(s){
+  let d={projects:{},tasks:{},blocks:{},logs:{},meta:{},habits:{},hlogs:{},mlogs:{},pfiles:{},pnews:{}};
+  s.projects.forEach(p=>{
+    let {tasks,...r}=p;
+    d.projects[p.id]=r;
+    (tasks||[]).forEach(t=>d.tasks[t.id]={...t,projectId:p.id});
+  });
+  s.blocks.forEach(b=>d.blocks[b.id]=b);
+  s.logs.forEach(l=>d.logs[l.id]=l);
+  (s.habits||[]).forEach(h=>d.habits[h.id]=h);
+  (s.hlogs||[]).forEach(l=>d.hlogs[l.id]=l);
+  (s.mlogs||[]).forEach(l=>d.mlogs[l.id]=l);
+  (s.pfiles||[]).forEach(l=>d.pfiles[l.id]=l);
+  (s.pnews||[]).forEach(l=>d.pnews[l.id]=l);
+  return d;
+}
+
+function fromRemote(){
+  const arr=c=>Object.values(remote[c]).map(x=>JSON.parse(x));
+  const byCreated=(a,b)=>String(a.created||'').localeCompare(String(b.created||''));
+  let tasks=arr('tasks').sort(byCreated);
+  let projects=arr('projects').sort(byCreated).map(p=>({...p,tasks:tasks.filter(t=>t.projectId===p.id)}));
+  return {projects,blocks:arr('blocks'),logs:arr('logs'),habits:arr('habits').sort(byCreated),hlogs:arr('hlogs'),mlogs:arr('mlogs'),pfiles:arr('pfiles'),pnews:arr('pnews'),logsMigrated:arr('mlogs').some(x=>x.from==='logs')};
+}
+
+function queueSync(){
+  if(!syncReady)return;
+  setSync('busy');
+  chain=chain.then(async()=>{
+    const want=toDocs(state);
+    let ops=[];
+    for(const c of COLS){
+      for(const [id,o] of Object.entries(want[c])){
+        const j=canon(JSON.parse(JSON.stringify(o)));
+        if(remote[c][id]!==j)ops.push(['set',c,id,j]);
+      }
+      for(const id of Object.keys(remote[c]))if(!(id in want[c]))ops.push(['del',c,id]);
+    }
+    for(const [op,c,id,j] of ops){
+      const ref=base.collection(c).doc(id);
+      if(op==='set'){await ref.set(JSON.parse(j));remote[c][id]=j;}
+      else{await ref.delete();delete remote[c][id];}
+    }
+  }).then(()=>setSync('ok')).catch(()=>{setSync('err');showToast('ذخیره آنلاین ناموفق بود');});
+}
+
+async function connectSync(){
+  try{
+    if(!window.claude||!claude.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    const uid=user&&await user.id();
+    if(!db||!uid)return;
+    base=db.doc('data/users/'+uid+'/app');
+    setSync('busy');
+    const slow=setTimeout(()=>{if(!syncReady)showToast('اتصال آنلاین کند است؛ فعلاً با داده‌های ذخیره‌شده کار می‌کنی')},10000);
+    COLS.forEach(c=>{
+      remote[c]={};
+      base.collection(c).onSnapshot(snap=>{
+        let m={};
+        snap.docs.forEach(d=>m[d.id]=canon(d.data()));
+        remote[c]=m;
+        got.add(c);
+        if(got.size<COLS.length)return;
+        clearTimeout(slow);
+        if(!syncReady){
+          syncReady=true;
+          // اولین اتصال: اگر آنلاین خالی است و داده محلی داریم، همان را آپلود کن
+          if(COLS.every(k=>!Object.keys(remote[k]).length)&&hasData(state)){queueSync();return;}
+        }
+        state=fromRemote();
+        cacheLocal();
+        renderAll();
+        setSync('ok');
+      },()=>setSync('err'));
+    });
+  }catch(e){setSync('local')}
+}
+
+window.onload=init;
+</script>
+</body>
+</html>

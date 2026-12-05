@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نمونه بازطراحی مراقبه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--s:#fff;--ink:#1f2638;--mu:#7d869b;--ln:#e6eaf2;--bl:#5a78e0;--blt:#eaf0ff;
+--hf:#dcf1e3;--hi:#2a6b3f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--s:#171d2d;--ink:#e7eaf3;--mu:#8d97ad;--ln:#273047;--bl:#7f9bf2;--blt:#222e52}}
+:root[data-theme="dark"]{--bg:#0e1320;--s:#171d2d;--ink:#e7eaf3;--mu:#8d97ad;--ln:#273047;--bl:#7f9bf2;--blt:#222e52}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 "Vazirmatn",Tahoma,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:1100px;margin:0 auto;padding:16px 16px 100px}
+.tabs{display:flex;gap:4px;background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:5px;width:max-content;max-width:100%;margin:0 0 22px;overflow:auto}
+.tabs span{padding:6px 16px;border-radius:11px;color:var(--mu);font-size:13px;white-space:nowrap}
+.tabs .on{background:var(--blt);color:var(--bl);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.hero{border-radius:26px;padding:26px 28px 22px;background:var(--hf);color:var(--hi);transition:background .3s,color .3s}
+.hero h1{margin:0;font-size:22px;font-weight:600;line-height:1.5}
+.hero .pj{font-size:13px;opacity:.75}
+.timer{font-size:clamp(52px,11vw,104px);font-weight:800;line-height:1.1;direction:ltr;text-align:right;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:10px 0 16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.go{border:0;background:var(--hi);color:var(--hf);border-radius:14px;padding:11px 22px;font-weight:700;font-size:15px}
+.stop{border:0;background:transparent;padding:11px 8px;font-weight:600;opacity:.8}
+.since{margin-right:auto;font-size:12px;opacity:.75}
+.hero.idle{background:var(--s);border:1px solid var(--ln);color:var(--ink)}
+.hero.idle .timer{color:var(--mu)}
+.news{display:flex;gap:10px;margin:18px 0 6px}
+.news input{flex:1;min-width:0;border:1px solid var(--ln);background:var(--s);color:var(--ink);border-radius:14px;padding:11px 16px;font:inherit}
+.news button{border:1px solid var(--ln);background:var(--s);border-radius:14px;padding:0 18px;font-weight:600}
+h2{font-size:14px;margin:26px 0 4px;font-weight:700}
+.it{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--ln)}
+.it i{width:9px;height:9px;border-radius:50%;flex:none}
+.it b{font-weight:500;flex:1}
+.it small{color:var(--mu);font-size:12px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.tl h2{margin-top:0}
+.cal{position:relative;margin-top:10px;border-top:1px solid var(--ln)}
+.hr{height:37.2px;border-bottom:1px solid var(--ln);font-size:10px;color:var(--mu);padding-top:2px}
+.ent{position:absolute;border-radius:9px;padding:2px 9px;font-size:12px;line-height:1.35;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid transparent;cursor:default}
+.ent.s{flex-direction:row;align-items:center;gap:6px;padding:0 8px;font-size:11px}
+.ent b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ent span{font-size:10px;opacity:.75;flex:none}
+.now{position:absolute;right:0;left:0;height:0;border-top:2px solid var(--bl);z-index:3}
+.now::before{content:"";position:absolute;right:-4px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--bl)}
+.sheet{position:fixed;inset:0;background:rgba(20,26,45,.35);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:72px 16px;z-index:20}
+.sheet.on{display:flex}
+.box{width:100%;max-width:440px;background:var(--s);border:1px solid var(--ln);border-radius:22px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.box h3{margin:0 0 14px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:flex;gap:6px;align-items:center;border:1px solid var(--ln);background:transparent;border-radius:99px;padding:6px 14px;font-size:13px}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.on,.opt.on{border-color:var(--bl);background:var(--blt);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;margin-bottom:16px}
+.opt{border:1px solid var(--ln);background:transparent;border-radius:12px;padding:9px 13px;text-align:right}
+.box .go{background:var(--bl);color:#fff;width:100%}
+.bar{display:none}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:8px}.lists{grid-template-columns:1fr}.hero{padding:22px 20px 18px}}
+@media(max-width:640px){.it b small{display:block;margin:0}.tabs{display:none}.bar{display:flex;position:fixed;right:12px;left:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--s);border:1px solid var(--ln);border-radius:20px;padding:8px;justify-content:space-around;font-size:11px;color:var(--mu);z-index:10}.bar span{padding:4px 10px;border-radius:12px}.bar .on{background:var(--blt);color:var(--bl);font-weight:700}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="tabs"><span class="on">مراقبه</span><span>مشارطه</span><span>محاسبه</span><span>پروژه‌ها</span><span>پرونده‌ها</span><span>بایگانی</span></div>
+  <div class="grid">
+    <main>
+      <section class="hero" id="hero"></section>
+      <div class="news"><input placeholder="چه خبر؟ چه اتفاقی افتاد یا چه کاری را پیش بردی؟"><button>ثبت خبر</button></div>
+      <h2>تعهدات امروز</h2><div id="commit"></div>
+      <div class="lists" style="margin-top:0">
+        <div><h2>پیگیری پرونده‌ها</h2>
+          <div class="it"><i style="background:#D4883A"></i><b>تمدید گذرنامه</b><small>موعد امروز</small></div>
+          <div class="it"><i style="background:#9aa3b5"></i><b>بیمه ماشین</b><small>۲ روز از موعد گذشته</small></div></div>
+        <div><h2>خلاصه روز</h2>
+          <div class="it"><b>ثبت‌شده تا حالا</b><small>۳ ساعت و ۳۳ دقیقه</small></div>
+          <div class="it"><b>طبق برنامه</b><small>۴۸٪</small></div></div>
+      </div>
+    </main>
+    <aside class="tl"><h2>روز من</h2><div class="cal" id="cal"></div></aside>
+  </div>
+</div>
+<div class="bar"><span class="on">مراقبه</span><span>مشارطه</span><span>محاسبه</span><span>پروژه‌ها</span><span>پرونده‌ها</span></div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="box" id="box"></div></div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const pad=n=>String(n).padStart(2,'0');
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const C={blue:['#dbe6ff','#3d5aa8'],green:['#dcf1e3','#2a6b3f'],orange:['#ffe8d1','#a8651f'],free:['#eceff5','#4a5368']};
+const P=[{n:'مهرآستان',c:'blue',t:['طراحی صفحه ورود','نوشتن مستندات API','بازبینی کد']},{n:'مطالعه',c:'green',t:['فصل سوم کتاب','خلاصه مقاله']},{n:'فوکوس',c:'orange',t:['رفع باگ تقویم','طراحی تب پرونده']}];
+const FREE=['استراحت','ناهار','ورزش','تماس','رفت و آمد'];
+let E=[{s:520,e:560,t:'ورزش',c:'free'},{s:565,e:670,t:'رفع باگ تقویم',c:'orange'},{s:670,e:674,t:'تماس',c:'free'},{s:674,e:710,t:'طراحی صفحه ورود',c:'blue'}];
+const T0=Date.now(),BASE=52*60+7;           // ساعت فرضی: ۱۲:۵۲
+let cur={s:720,ts:T0-BASE*1000,t:'فصل سوم کتاب',p:'مطالعه',c:'green'};
+const clk=()=>720*60+BASE+Math.floor((Date.now()-T0)/1000);
+const nowMin=()=>Math.floor(clk()/60);
+const sec=()=>Math.floor((Date.now()-cur.ts)/1000);
+function setTheme(c){const [f,i]=C[c]||[];if(f){document.documentElement.style.setProperty('--hf',f);document.documentElement.style.setProperty('--hi',i)}}
+function hero(){
+  const h=document.getElementById('hero');
+  if(!cur){h.className='hero idle';h.innerHTML=`<h1>کاری در جریان نیست</h1><div class="timer">--:--:--</div><div class="row"><button class="go" style="background:var(--bl);color:#fff" onclick="openSheet()">شروع کار</button></div>`;return}
+  setTheme(cur.c);h.className='hero';
+  h.innerHTML=`<h1>${cur.t} <span class="pj">· ${cur.p}</span></h1><div class="timer" id="tm"></div><div class="row"><button class="go" onclick="openSheet()">شروع کار بعدی</button><button class="stop" onclick="endCur()">پایان</button><span class="since">شروع: ${fa(hm(cur.s))}</span></div>`;tick();
+}
+function tick(){const el=document.getElementById('tm');if(!el||!cur)return;const s=sec();el.textContent=fa([Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(pad).join(':'))}
+function cal(){
+  const SC=.62,all=E.map(x=>({...x})).concat(cur?[{s:cur.s,e:nowMin(),t:cur.t,c:cur.c,live:1}]:[]);
+  all.forEach(x=>{x.top=(x.s-360)*SC;x.h=Math.max(20,(x.e-x.s)*SC-2);x.col=0;x.cols=1});
+  let grp=[],end=-1,ce=[];
+  all.sort((a,b)=>a.top-b.top).forEach(x=>{if(x.top>=end){grp.forEach(g=>g.cols=ce.length);grp=[];ce=[]}let k=ce.findIndex(b=>b<=x.top);if(k<0){k=ce.length;ce.push(0)}ce[k]=x.top+x.h;x.col=k;grp.push(x);end=Math.max(end,x.top+x.h)});
+  grp.forEach(g=>g.cols=ce.length);
+  let h='';for(let i=6;i<23;i++)h+=`<div class="hr">${fa(pad(i))}:۰۰</div>`;
+  all.forEach(x=>{const [f,i]=C[x.c];h+=`<div class="ent${x.h<34?' s':''}" style="top:${x.top}px;height:${x.h}px;right:calc(34px + (100% - 38px)*${x.col}/${x.cols});left:calc((100% - 38px)*${x.cols-x.col-1}/${x.cols});background:${f};color:${i};${x.live?'border-color:'+i:''}"><b>${x.t}</b><span>${fa(hm(x.s))}${x.live?'':'–'+fa(hm(x.e))}</span></div>`});
+  h+=`<div class="now" style="top:${(nowMin()-360)*SC}px;right:30px"></div>`;
+  document.getElementById('cal').innerHTML=h;
+}
+function commit(){
+  const rows=[['رفع باگ تقویم','orange','فوکوس','۲ ساعت','۱ ساعت و ۴۵ دقیقه'],['طراحی صفحه ورود','blue','مهرآستان','۳۰ دقیقه','۳۶ دقیقه'],['فصل سوم کتاب','green','مطالعه','۱ ساعت و ۳۰ دقیقه','در جریان']];
+  document.getElementById('commit').innerHTML=rows.map(r=>`<div class="it"><i style="background:${C[r[1]][1]}"></i><b>${r[0]}<small> · ${r[2]}</small></b><small>برنامه ${r[3]} · ${r[4]}</small></div>`).join('');
+}
+let sp=null,st=null;
+function openSheet(){sp=null;st=null;sheet();document.getElementById('sheet').classList.add('on')}
+function closeSheet(){document.getElementById('sheet').classList.remove('on')}
+function sheet(){
+  let h=`<h3>شروع کار بعدی</h3><div class="chips">${P.map((p,i)=>`<button class="chip ${sp===i?'on':''}" onclick="sp=${i};st=null;sheet()"><i style="background:${C[p.c][1]}"></i>${p.n}</button>`).join('')}<button class="chip ${sp==='f'?'on':''}" onclick="sp='f';st=null;sheet()"><i style="background:#9aa3b5"></i>آزاد</button></div>`;
+  if(sp!==null){const list=sp==='f'?FREE:P[sp].t;h+=`<div class="opts">${list.map((t,i)=>`<button class="opt ${st===i?'on':''}" onclick="st=${i};sheet()">${t}</button>`).join('')}</div>`}
+  h+=`<button class="go" onclick="startNext()">شروع از همین لحظه</button>`;
+  document.getElementById('box').innerHTML=h;
+}
+function startNext(){
+  if(sp===null||st===null)return;
+  const n=nowMin(),free=sp==='f';
+  if(cur)E.push({s:cur.s,e:n,t:cur.t,c:cur.c});
+  cur={s:n,ts:Date.now(),t:free?FREE[st]:P[sp].t[st],p:free?'آزاد':P[sp].n,c:free?'free':P[sp].c};
+  closeSheet();hero();cal();
+}
+function endCur(){if(cur){E.push({s:cur.s,e:nowMin(),t:cur.t,c:cur.c});cur=null;hero();cal()}}
+hero();cal();commit();setInterval(()=>{tick()},1000);setInterval(cal,30000);
+</script>
+</body>
+</html>

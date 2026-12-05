@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نمونه سه نمای بررسی روز</title>
+<style>
+:root{--bg:#f5f7fb;--s:#fff;--ink:#202638;--mu:#8991a3;--ln:#e9edf4;--c1:#378ADD;--c2:#1D9E75;--c3:#D4883A;--off:#9aa3b5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--s:#171d2d;--ink:#e7eaf3;--mu:#8d97ad;--ln:#273047;--c1:#6aa8ee;--c2:#4cc29a;--c3:#e6a35c;--off:#6b7590}}
+:root[data-theme="dark"]{--bg:#0e1320;--s:#171d2d;--ink:#e7eaf3;--mu:#8d97ad;--ln:#273047;--c1:#6aa8ee;--c2:#4cc29a;--c3:#e6a35c;--off:#6b7590}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.8 Tahoma,"Segoe UI",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:18px;margin:0 0 4px}.sub{color:var(--mu);font-size:12px;margin:0 0 18px}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 2px}.cap{color:var(--mu);font-size:12px;margin:0 0 14px}
+.lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:10px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.note{font-size:12px;color:var(--mu);margin-top:12px;border-top:1px solid var(--ln);padding-top:10px}
+.dn{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dn svg{width:220px;height:220px;flex:none}.t1{fill:var(--ink)}.t2{fill:var(--mu)}
+.dl{font-size:13px;min-width:200px}.dl div{padding:5px 0;border-top:1px solid var(--ln);display:flex;gap:8px;align-items:baseline}
+.dl div:first-child{border-top:0}.dl i{width:10px;height:10px;border-radius:3px;flex:none}.dl small{color:var(--mu);margin-right:auto;font-size:11px}
+.gb{display:flex;justify-content:space-around;align-items:flex-end;height:180px;border-bottom:1px solid var(--ln)}
+.gp{display:flex;align-items:flex-end;gap:5px}
+.gp i{width:26px;border-radius:6px 6px 0 0;position:relative;background:var(--c1)}
+.gp i.p{opacity:.35}
+.gp b{position:absolute;top:-17px;right:-6px;left:-6px;text-align:center;font-size:10px;font-weight:600;color:var(--ink)}
+.gl{display:flex;justify-content:space-around;font-size:12px;margin-top:6px}
+.ax,.dr{display:grid;grid-template-columns:84px 1fr 78px;gap:8px;align-items:center;font-size:13px}
+.ax{font-size:10px;color:var(--mu)}.ax div{position:relative;height:14px}.ax span{position:absolute;transform:translateX(50%)}
+.dr{padding:9px 0;border-top:1px solid var(--ln)}.dr em{font-style:normal;font-size:11px;color:var(--mu);text-align:left}
+.tk{position:relative;height:18px}
+.tk::before{content:"";position:absolute;right:0;left:0;top:8px;height:2px;background:var(--ln)}
+.tk u{position:absolute;top:8px;height:2px;background:var(--k);opacity:.5}
+.tk s{position:absolute;top:2px;width:14px;height:14px;border-radius:50%;margin-right:-7px;box-sizing:border-box}
+.tk s.p{border:2px solid var(--k);background:var(--s)}.tk s.a{background:var(--k)}
+.big{font-size:12px;background:var(--bg);border-radius:10px;padding:6px 12px;display:inline-block;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>نمونه سه نمای پیشنهادی برای «بررسی روز»</h1>
+  <p class="sub">همه ی عددها فرضی هستند و فقط برای نشان دادن شکل نماها ساخته شده اند. روز نمونه: برنامه ی ۶٫۵ ساعته، ثبت واقعی ۶ ساعت و ۲۵ دقیقه.</p>
+
+  <section class="card">
+    <h2>۱. دونات دوتایی (دسته بندی بر اساس پروژه)</h2>
+    <p class="cap">حلقه ی بیرونی برنامه، حلقه ی داخلی واقعیت. وسط، درصد پایبندی کل روز.</p>
+    <div class="dn" id="dn"></div>
+    <div class="note">با یک نگاه معلوم است که بخشی از وقت روز به کاری رفته که در برنامه نبوده (خاکستری) و سهم مطالعه از برنامه کمتر شده است.</div>
+  </section>
+
+  <section class="card">
+    <h2>۲. میله های گروهی (دسته بندی بر اساس بخش های روز)</h2>
+    <p class="cap">برای هر بخش از روز، میله ی کم رنگ برنامه و میله ی پررنگ واقعیت (دقیقه).</p>
+    <div class="gb" id="gb"></div><div class="gl" id="gl"></div>
+    <div class="lg"><span><i style="background:var(--c1);opacity:.35"></i>برنامه</span><span><i style="background:var(--c1)"></i>واقعیت</span></div>
+    <div class="note">صبح و ظهر کمتر از برنامه انجام شده و عصر و شب بیشتر؛ یعنی کارها به سمت آخر روز سر خورده اند.</div>
+  </section>
+
+  <section class="card">
+    <h2>۳. شروع و تاخیر (دسته بندی بر اساس دقت زمانی)</h2>
+    <p class="cap">دایره ی توخالی شروع برنامه ریزی شده، دایره ی پر شروع واقعی. فاصله ی بین آنها همان تاخیر است.</p>
+    <div class="big" id="big"></div>
+    <div class="ax"><span></span><div id="ax"></div><span></span></div>
+    <div id="dr"></div>
+    <div class="note">دسته ها: به موقع، دیر شروع شده، زود شروع شده، شروع نشده. کارهای خارج از برنامه فقط نقطه ی واقعی دارند.</div>
+  </section>
+</div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const fm=m=>{let h=Math.floor(m/60),r=m%60;return h&&!r?fa(h)+' ساعت':h?fa(h)+' ساعت و '+fa(r)+' دقیقه':fa(r)+' دقیقه'};
+const P=[{n:'مهرآستان',c:'--c1',p:180,a:150},{n:'مطالعه',c:'--c2',p:90,a:60},{n:'فوکوس',c:'--c3',p:120,a:135},{n:'خارج از برنامه',c:'--off',p:0,a:40}];
+function ring(r,k){let t=P.reduce((s,x)=>s+x[k],0),o=0,h='';P.forEach(x=>{let v=x[k]/t*100;if(v>0)h+=`<circle cx="110" cy="110" r="${r}" fill="none" style="stroke:var(${x.c})" stroke-width="22" pathLength="100" stroke-dasharray="${v-.8} ${100-v+.8}" stroke-dashoffset="${-o}" transform="rotate(-90 110 110)"/>`;o+=v});return h}
+document.getElementById('dn').innerHTML=`<svg viewBox="0 0 220 220">${ring(96,'p')}${ring(68,'a')}<text class="t1" x="110" y="112" text-anchor="middle" font-size="30" font-weight="700">${fa(74)}٪</text><text class="t2" x="110" y="132" text-anchor="middle" font-size="11">پایبندی به برنامه</text></svg><div class="dl">${P.map(x=>`<div><i style="background:var(${x.c})"></i>${x.n}<small>${x.p?'برنامه '+fm(x.p)+' · ':''}واقعی ${fm(x.a)}</small></div>`).join('')}</div>`;
+const G=[['صبح',180,150],['ظهر',60,40],['عصر',90,120],['شب',60,75]];
+document.getElementById('gb').innerHTML=G.map(g=>`<div class="gp"><i class="p" style="height:${g[1]/200*150}px"><b>${fa(g[1])}</b></i><i style="height:${g[2]/200*150}px"><b>${fa(g[2])}</b></i></div>`).join('');
+document.getElementById('gl').innerHTML=G.map(g=>`<span>${g[0]}</span>`).join('');
+const pc=m=>(m-480)/720*100;
+const D=[['مهرآستان','--c1',540,565],['مطالعه','--c2',840,910],['فوکوس','--c3',1020,1020],['تماس‌ها','--off',null,750]];
+document.getElementById('ax').innerHTML=[8,10,12,14,16,18,20].map(h=>`<span style="right:${pc(h*60)}%">${fa(String(h).padStart(2,'0'))}</span>`).join('');
+const L=D.filter(d=>d[2]!=null).map(d=>d[3]-d[2]);
+document.getElementById('big').textContent='میانگین تاخیر شروع کارها: '+fm(Math.round(L.reduce((a,b)=>a+b,0)/L.length));
+document.getElementById('dr').innerHTML=D.map(d=>{let [n,k,p,a]=d,lab=p==null?'بدون برنامه':a>p?fa(a-p)+' دقیقه دیرتر':a<p?fa(p-a)+' دقیقه زودتر':'به موقع';
+return `<div class="dr" style="--k:var(${k})"><span>${n}</span><div class="tk">${p!=null?`<u style="right:${pc(Math.min(p,a))}%;width:${Math.abs(a-p)/7.2}%"></u><s class="p" style="right:${pc(p)}%"></s>`:''}<s class="a" style="right:${pc(a)}%"></s></div><em>${lab}</em></div>`}).join('');
+</script>
+</body>
+</html>
