@@ -3583,8 +3583,10 @@ function connectSupabase(){
     document.addEventListener('visibilitychange',()=>{
       if(!sbUser)return;
       if(document.visibilityState==='hidden'){if(sbTimer){clearTimeout(sbTimer);sbTimer=null;sbPush();}}
-      else if(!sbMeta().dirty&&!sbTimer&&!sbBusy)sbPull(false).catch(()=>{});
+      else if(!sbTimer&&!sbBusy)sbPull(false).catch(()=>{});
     });
+    // هر ۳۰ ثانیه تغییرات دستگاه‌های دیگر را بگیر
+    setInterval(()=>{if(sbUser&&document.visibilityState==='visible'&&!sbTimer&&!sbBusy&&navigator.onLine)sbPull(false).catch(()=>{});},30000);
   };
   if(window.supabase)return go();
   let sc=document.createElement('script');
@@ -3601,7 +3603,12 @@ function sbAuthEvent(ev,session){
     if(sbUser&&ev!=='SIGNED_OUT')return;
     sbUser=null;setSync('local');
     let skip=false;try{skip=localStorage.getItem('focus_noauth')==='1'}catch(e){}
-    if(!skip)showAuth();
+    if(skip)return;
+    if(ev==='INITIAL_SESSION'){ // گاهی نشست ذخیره‌شده کمی دیرتر بازیابی می‌شود
+      sb.auth.getSession().then(({data})=>{const s2=data&&data.session;if(s2&&s2.user)sbAuthEvent('SIGNED_IN',s2);else if(!sbUser)showAuth();}).catch(()=>showAuth());
+      return;
+    }
+    showAuth();
     return;
   }
   if(sbUser&&sbUser.id===u.id){sbUser=u;return;}
@@ -3612,28 +3619,82 @@ function sbAuthEvent(ev,session){
   sbPull(true).catch(e=>{setSync('err');sbLastErr=sbErrText(e);showToast(sbLastErr);});
 }
 
+/* ادغام سه‌طرفه: base = آخرین نسخه‌ی مشترک، local = این دستگاه، remote = آنلاین.
+   هر مورد (پروژه، تسک، بلوک، ...) جداگانه با شناسه‌اش مقایسه می‌شود تا تغییرات هر دو دستگاه بماند. */
+const SB_BASE='focus_sync_base';
+const sbGetBase=()=>{try{return JSON.parse(localStorage.getItem(SB_BASE))}catch(e){return null}};
+const sbSetBase=d=>{try{localStorage.setItem(SB_BASE,JSON.stringify(d))}catch(e){}};
+const sameAt=(a,b)=>!!a&&!!b&&Date.parse(a)===Date.parse(b);
+function sbFlat(s){
+  s=normState(s);
+  let o={},ord={},extra={};
+  const put=(c,x,pid)=>{if(!x||x.id==null)return;(o[c]=o[c]||{});(ord[c]=ord[c]||[]);
+    let v=pid==null?x:{...x,__p:pid};o[c][x.id]=canon(v);ord[c].push(x.id);};
+  for(const k of Object.keys(s)){
+    if(k==='projects'){(s.projects||[]).forEach(p=>{let {tasks,...r}=p;put('projects',r);(tasks||[]).forEach(t=>put('tasks',t,p.id));});}
+    else if(Array.isArray(s[k]))s[k].forEach(x=>put(k,x));
+    else extra[k]=canon(s[k]===undefined?null:s[k]);
+  }
+  return {o,ord,extra};
+}
+function sbMerge(base,local,remote){
+  const B=sbFlat(base||{}),L=sbFlat(local),R=sbFlat(remote);
+  const pick=(b,l,r)=>{ // undefined = حذف/نبود
+    if(l===r)return l;
+    if(l===b)return r;
+    if(r===b)return l;
+    if(l===undefined)return r; // یکی حذف کرده، دیگری ویرایش: ویرایش بماند
+    if(r===undefined)return l;
+    return l;                  // هر دو ویرایش کرده‌اند: آخرین ویرایش (همین دستگاه)
+  };
+  let out={};
+  const cols=new Set([...Object.keys(L.o),...Object.keys(R.o),...Object.keys(B.o)]);
+  for(const c of cols){
+    const lo=L.o[c]||{},ro=R.o[c]||{},bo=B.o[c]||{};
+    let ids=[...(L.ord[c]||[])];
+    (R.ord[c]||[]).forEach(id=>{if(!ids.includes(id))ids.push(id)});
+    out[c]=[];
+    ids.forEach(id=>{const v=pick(bo[id],lo[id],ro[id]);if(v!==undefined)out[c].push(JSON.parse(v));});
+  }
+  let res={...emptyState()};
+  for(const k of new Set([...Object.keys(L.extra),...Object.keys(R.extra)])){
+    const v=pick(B.extra[k],L.extra[k],R.extra[k]);if(v!==undefined)res[k]=JSON.parse(v);
+  }
+  for(const c of Object.keys(out))if(c!=='tasks'&&c!=='projects')res[c]=out[c];
+  const tasks=out.tasks||[];
+  res.projects=(out.projects||[]).map(p=>({...p,tasks:tasks.filter(t=>t.__p===p.id).map(({__p,...t})=>t)}));
+  // تسکی که پروژه‌اش در دستگاه دیگر حذف شده، دور ریخته می‌شود (مثل حذف پروژه)
+  return res;
+}
+
 function sbApply(data,at){
   state=normState(data);
-  currentProject=null;
+  sbSetBase(data);
   sbSetMeta({uid:sbUser.id,at,dirty:false});
   cacheLocal();
   renderAll();
   setSync('ok');
 }
 
+async function sbFetch(){
+  const {data,error}=await sb.from(SB_TABLE).select('data,updated_at').eq('user_id',sbUser.id).maybeSingle();
+  if(error)throw error;
+  return data;
+}
+
 async function sbPull(first){
-  if(sbPulling)return;sbPulling=true;
+  if(sbPulling||sbBusy)return;sbPulling=true;
+  const rev=sbRev;
   try{
-    const {data,error}=await sb.from(SB_TABLE).select('data,updated_at').eq('user_id',sbUser.id).maybeSingle();
-    if(error)throw error;
+    const data=await sbFetch();
     const m=sbMeta(),mine=m.uid===sbUser.id,owner=!m.uid; // owner: داده‌ی محلیِ قبل از ورود
     if(!data){
       if(mine||(owner&&hasData(state))){sbSetMeta({uid:sbUser.id});if(hasData(state))return sbPushNow();setSync('ok');return;}
       return sbApply(emptyState(),null);
     }
-    if(!first&&mine&&m.at===data.updated_at){setSync('ok');return;}
-    if(mine&&m.dirty)return sbPushNow();             // تغییرات آفلاینِ همین حساب را بفرست
-    if(owner&&hasData(state)&&canon(normState(data.data))!==canon(state)){
+    if(mine&&sameAt(m.at,data.updated_at)){if(!m.dirty)setSync('ok');else sbPush();return;}
+    if(mine&&(m.dirty||rev!==sbRev))return sbPush(); // تغییرات محلی داریم: هنگام ارسال با آنلاین ادغام می‌شود
+    if(owner&&hasData(state)&&canon(normState(data.data))!==canon(normState(state))){
       return sbChoose(data);                          // هم محلی داده دارد هم آنلاین: بپرس
     }
     sbApply(data.data,data.updated_at);
@@ -3643,11 +3704,11 @@ async function sbPull(first){
 function sbChoose(row){
   window._sbRow=row;
   modal('کدام داده‌ها نگه داشته شود؟',`
-    <p style="margin:0 0 14px;line-height:1.9;font-size:13px">روی این دستگاه داده‌هایی هست و حساب آنلاینت هم داده دارد. کدام را نگه داریم؟ (آن یکی جایگزین می‌شود. اگر مطمئن نیستی، اول از داده‌های این دستگاه «خروجی پشتیبان» بگیر.)</p>
+    <p style="margin:0 0 14px;line-height:1.9;font-size:13px">روی این دستگاه داده‌هایی هست و حساب آنلاینت هم داده دارد. کدام را نگه داریم؟ («ترکیب هر دو» همه‌ی موارد هر دو طرف را نگه می‌دارد.)</p>
     <div class="modal-actions">
-      <button class="btn primary" onclick="closeModal();sbApply(_sbRow.data,_sbRow.updated_at)">داده‌های آنلاین</button>
-      <button class="btn" onclick="closeModal();sbSetMeta({uid:sbUser.id});sbPushNow()">داده‌های این دستگاه</button>
-      <button class="btn" onclick="exportData()">خروجی پشتیبان ↓</button>
+      <button class="btn primary" onclick="closeModal();sbSetMeta({uid:sbUser.id});sbSetBase(null);sbPushNow()">ترکیب هر دو</button>
+      <button class="btn" onclick="closeModal();sbApply(_sbRow.data,_sbRow.updated_at)">فقط آنلاین</button>
+      <button class="btn" onclick="closeModal();sbSetMeta({uid:sbUser.id,at:_sbRow.updated_at});sbSetBase(_sbRow.data);sbPushNow()">فقط این دستگاه</button>
     </div>`);
 }
 
@@ -3664,13 +3725,38 @@ async function sbPush(){
   if(!sbUser)return;
   if(sbBusy){sbAgain=true;return;}
   sbBusy=true;
-  const rev=sbRev,at=new Date().toISOString();
   try{
-    const {error}=await sb.from(SB_TABLE).upsert({user_id:sbUser.id,data:state,updated_at:at});
-    if(error)throw error;
-    sbLastErr='';
-    sbSetMeta(rev===sbRev?{at,dirty:false}:{at});
-    setSync(rev===sbRev?'ok':'busy');
+    for(let tries=0;;tries++){
+      const rev=sbRev,at=new Date().toISOString(),m=sbMeta();
+      const snap=JSON.parse(JSON.stringify(state));
+      let res;
+      if(m.at){ // فقط اگر آنلاین از آخرین همگام‌سازی ما عوض نشده باشد، بنویس
+        res=await sb.from(SB_TABLE).update({data:snap,updated_at:at}).eq('user_id',sbUser.id).eq('updated_at',m.at).select('updated_at');
+      }else{
+        res=await sb.from(SB_TABLE).insert({user_id:sbUser.id,data:snap,updated_at:at}).select('updated_at');
+        if(res.error&&res.error.code==='23505')res={data:[]}; // ردیف از قبل هست: ادغام کن
+      }
+      if(res.error)throw res.error;
+      if(res.data&&res.data.length){
+        sbLastErr='';
+        sbSetBase(snap);
+        sbSetMeta(rev===sbRev?{at:res.data[0].updated_at,dirty:false}:{at:res.data[0].updated_at});
+        setSync(rev===sbRev?'ok':'busy');
+        if(rev!==sbRev&&!sbTimer)sbAgain=true;
+        break;
+      }
+      if(tries>=4)throw new Error('sync conflict');
+      // دستگاه دیگری در این فاصله ذخیره کرده: ادغام و تلاش دوباره
+      const row=await sbFetch();
+      if(!row){sbSetMeta({at:null});continue;}
+      const merged=sbMerge(sbGetBase(),state,row.data);
+      const changed=canon(merged)!==canon(normState(state));
+      state=merged;
+      sbSetBase(row.data);
+      sbSetMeta({at:row.updated_at});
+      cacheLocal();
+      if(changed)renderAll();
+    }
   }catch(e){
     setSync('err');
     sbLastErr=sbErrText(e);
@@ -3685,7 +3771,7 @@ function sbLogout(){
     closeModal();
     try{await sb.auth.signOut()}catch(e){}
     sbUser=null;
-    try{localStorage.removeItem(KEY);localStorage.removeItem(SB_META)}catch(e){}
+    try{localStorage.removeItem(KEY);localStorage.removeItem(SB_META);localStorage.removeItem(SB_BASE)}catch(e){}
     state=emptyState();currentProject=null;
     renderAll();setSync('local');showAuth();
   };
@@ -3723,6 +3809,7 @@ async function authSubmit(e){
   if(!sb){authMsg('اتصال به سرور برقرار نشد؛ اینترنت را بررسی کن.','err');return;}
   const email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPass').value;
   const btn=document.getElementById('authBtn');
+  if(btn.disabled)return;
   if(authM!=='reset'&&pass.length<6){authMsg('رمز باید حداقل ۶ کاراکتر باشد.','err');return;}
   const back=location.origin+location.pathname;
   btn.disabled=true;authMsg('لطفاً صبر کن…');
@@ -3741,7 +3828,12 @@ async function authSubmit(e){
       if(error)throw error;
       authMsg('اگر این ایمیل ثبت‌نام شده باشد، لینک تغییر رمز برایش فرستاده شد.','ok');
     }
-  }catch(err){authMsg(authErr(err),'err');}
+  }catch(err){
+    // اگر با وجود خطا، ورود انجام شده بود (مثلاً درخواست تکراری)، خطا نشان نده
+    let ok=false;
+    try{const {data}=await sb.auth.getSession();if(data&&data.session&&data.session.user){ok=true;authMsg('');sbAuthEvent('SIGNED_IN',data.session);}}catch(_){}
+    if(!ok)authMsg(authErr(err),'err');
+  }
   btn.disabled=false;
 }
 function sbNewPassword(){
