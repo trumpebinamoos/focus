@@ -843,6 +843,44 @@ html[data-theme=dark] .cdot,html[data-theme=dark] .dot{filter:brightness(1.55) s
 .block.xs small{flex:none;font-size:10px;white-space:nowrap}
 .block.xxs small{display:none}
 .block.free.xs{border-width:2px}
+
+/* صفحه پروژه‌ها: ردیف‌های مقایسه‌ای (مدل ب) */
+:root{--track:#eef1f7}
+html[data-theme=dark]{--track:#222a40}
+.pr-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:0 2px 10px}
+.pr-legend span{display:flex;align-items:center;gap:5px}
+.pr-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;box-sizing:border-box}
+.pr-legend i.d{border-radius:50%;border:2px solid #8a93a6;background:var(--surface)}
+.pr-legend i.d.imp{background:#c42a3a;border-color:#c42a3a}
+.pr-card{padding:4px 20px}
+.pr-head,.pr-row{display:grid;grid-template-columns:250px minmax(0,1fr) 280px;gap:24px;align-items:center}
+.pr-head{font-size:12px;color:var(--muted);padding:12px 0 8px}
+.pr-tlh{position:relative;height:20px}
+.pr-tlh span{position:absolute;white-space:nowrap}
+.pr-tlh span.c{transform:translateX(50%)}
+.pr-row{padding:18px 20px;margin:0 -20px;border-top:1px solid var(--line);cursor:pointer}
+.pr-row:hover{background:var(--bg)}
+.pr-nm{display:flex;flex-direction:column;gap:4px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--pf) 70%,var(--surface));border:1px solid color-mix(in srgb,var(--pb) 60%,var(--surface));color:var(--pi)}
+.pr-nm b{display:block;font-size:19px;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-nm small{font-size:12px;opacity:.8}
+html[data-theme=dark] .pr-nm{background:color-mix(in srgb,var(--pi) 20%,#171d2d);border-color:color-mix(in srgb,var(--pi) 40%,#171d2d);color:color-mix(in srgb,var(--pi) 28%,#fff)}
+.pr-bars{display:flex;flex-direction:column;gap:7px}
+.pr-mix{height:22px;display:flex;gap:2px;border-radius:7px;overflow:hidden}
+.pr-mix i{display:block;height:100%}
+.pr-pct{height:4px;border-radius:2px;background:var(--track)}
+.pr-pct i{display:block;height:100%;border-radius:2px;background:#2f7a46}
+html[data-theme=dark] .pr-pct i{background:#4fae6c}
+.pr-tl{position:relative;height:40px}
+.pr-tl .ln{position:absolute;top:19px;inset-inline:0;height:2px;background:var(--line)}
+.pr-tl .past{position:absolute;top:8px;bottom:8px;inset-inline-start:0;width:15%;background:#fdeef0;border-radius:6px}
+html[data-theme=dark] .pr-tl .past{background:#3a1f26}
+.pr-tl .now{position:absolute;top:6px;bottom:6px;inset-inline-start:15%;width:2px;background:var(--blue)}
+.pr-dot{position:absolute;top:14px;margin-inline-start:-6px;width:12px;height:12px;border-radius:50%;box-sizing:border-box;background:var(--surface);border:2px solid #8a93a6}
+.pr-dot.imp{background:#c42a3a;border-color:#c42a3a}
+@media(max-width:700px){
+  .pr-head{display:none}
+  .pr-row{grid-template-columns:minmax(0,1fr);gap:12px}
+}
 html[data-theme=dark] .wk-bar i,html[data-theme=dark] .wk-row .trk i{background:color-mix(in srgb,var(--bi) 50%,#171d2d);box-shadow:none}
 /* ورود / ثبت‌نام (نسخه وب با Supabase) */
 .auth-back{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
@@ -2016,6 +2054,33 @@ function createProject(){
   showToast('پروژه ساخته شد');
 }
 
+const PST=[['done','تکمیل‌شده','#4fae6c'],['doing','در حال انجام','#e8b923'],['ready','آماده','#e88aae'],['inbox','ورودی / ایده‌ها','#b9c0cd'],['waiting','منتظر / مسدود','#7fa6e8'],['later','بعداً','#f0a35e']];
+function projectRowsHTML(ps){
+  let today=fromKey(keyDate(new Date()));
+  const pos=d=>(Math.max(-3,Math.min(14,d))+3)/17*100;
+  const when=d=>d<0?fa(-d)+' روز گذشته':d===0?'امروز':d===1?'فردا':fa(d)+' روز دیگر';
+  const imp=t=>['iu','in'].includes(priKey(t.priority));
+  let legend=PST.map(([,l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')+'<span><i class="d imp"></i>سررسید مهم</span><span><i class="d"></i>سررسید عادی</span>';
+  let rows=ps.map(p=>{
+    let t=p.tasks.length,cnt={};
+    PST.forEach(([k])=>cnt[k]=0);
+    p.tasks.forEach(x=>{if(cnt[x.status]!=null)cnt[x.status]++});
+    let pct=t?Math.round(cnt.done/t*100):0,pc=pcol(p);
+    let segs=t?PST.filter(([k])=>cnt[k]).map(([k,l,c])=>`<i style="flex:${cnt[k]};background:${c}" title="${l}: ${fa(cnt[k])}"></i>`).join(''):'<i style="flex:1;background:var(--track)"></i>';
+    let dots=p.tasks.filter(x=>x.due&&x.status!=='done')
+      .map(x=>({x,d:Math.round((fromKey(x.due)-today)/864e5)}))
+      .filter(o=>o.d<=14)
+      .sort((a,b)=>imp(a.x)-imp(b.x))
+      .map(o=>`<i class="pr-dot${imp(o.x)?' imp':''}" style="inset-inline-start:${pos(o.d)}%" title="${esc(o.x.title)} · ${when(o.d)}"></i>`).join('');
+    return `<div class="pr-row" onclick="currentProject='${p.id}';renderProjects()" title="${esc(p.desc||'')}">
+      <div class="pr-nm" style="--pf:${pc.fill};--pb:${pc.border};--pi:${pc.ink}"><b>${esc(p.name)}</b><small>${fa(cnt.done)} از ${fa(t)} تکمیل · ${fa(pct)}٪</small></div>
+      <div class="pr-bars"><div class="pr-mix">${segs}</div><div class="pr-pct"><i style="width:${pct}%"></i></div></div>
+      <div class="pr-tl"><span class="past"></span><span class="ln"></span><span class="now"></span>${dots}</div>
+    </div>`;
+  }).join('');
+  return `<div class="pr-legend">${legend}</div><div class="card pr-card"><div class="pr-head"><span>پروژه</span><span>سهم هر وضعیت از کل تسک‌ها</span><div class="pr-tlh"><span class="c" style="inset-inline-start:15%">امروز</span><span class="c" style="inset-inline-start:59%">یک هفته</span><span style="inset-inline-end:0">دو هفته</span></div></div>${rows}</div>`;
+}
+
 function renderProjects(){
   let list=document.getElementById('projectList');
   list.classList.toggle('hidden',!!currentProject);
@@ -2035,39 +2100,9 @@ function renderProjects(){
     return;
   }
 
-  list.innerHTML='';
   let ps=activeProjects();
-
-  if(!ps.length){
-    list.innerHTML='<div class="empty card">هنوز پروژه‌ای نساخته‌ای. برای شروع یک پروژه جدید بساز.</div>';
-  }
-
-  ps.forEach(p=>{
-    let done=p.tasks.filter(t=>t.status==='done').length;
-    let el=document.createElement('div');
-    el.className='card project-card colored';
-    let pc=pcol(p);
-    el.style.background=pc.fill;
-    el.style.borderColor=pc.border;
-    el.style.color=pc.ink;
-
-    el.innerHTML=`
-      <h3><span class="cdot" style="background:${pcol(p).ink}"></span>${esc(p.name)}</h3>
-      <p>${esc(p.desc||'بدون توضیح')}</p>
-      <div class="project-meta">
-        <span>${fa(p.tasks.length)} تسک</span>
-        <span>${fa(done)} تکمیل‌شده</span>
-        <span>${fmtTime(p.tasks.reduce((s,t)=>s+totalTaskTime(t.id),0))}</span>
-      </div>
-    `;
-
-    el.onclick=()=>{
-      currentProject=p.id;
-      renderProjects();
-    };
-
-    list.appendChild(el);
-  });
+  list.className=ps.length?'':'project-grid';
+  list.innerHTML=ps.length?projectRowsHTML(ps):'<div class="empty card">هنوز پروژه‌ای نساخته‌ای. برای شروع یک پروژه جدید بساز.</div>';
 }
 
 function closeBoard(){
